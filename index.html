@@ -2,9 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="Mon futur métier : une application gratuite, sans inscription, pour découvrir des métiers et des formations après la 4e et la 3e. Informations indicatives.">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mon futur métier</title>
+<meta name="description" content="Découvre des métiers qui te ressemblent et le chemin pour y arriver, de la 3e jusqu’au diplôme : un outil gratuit, sans inscription, pour les élèves de 4e et de 3e.">
 <style>.cta.map{background:#FFD3CD;color:#16163A;border:2px solid var(--coral)}.capmap{background:#FFE4E0;border-color:var(--coral)}.capform{background:#ECEAFF;border-color:var(--violet)}.capmap,.capmap h3,.capmap b,.capform,.capform h3,.capform b,.capform .chip{color:#16163A}.capmap input,.capmap select{width:100%;margin-top:8px;padding:12px;border-radius:14px;border:2px solid #E1DFF5;font-size:1rem;background:#fff;color:#16163A}.capmap input::placeholder{color:#5B5B80}.capmap .res,.capform .res{background:#fff;color:#16163A}.capmap .res{border-color:var(--coral)}.capform .res{border-color:var(--violet)}.capmap .res small,.capmap .note,.capform .note,.capform .res small{color:#4A4A6A}.capmap .lim{background:#FFF1C9;color:#16163A}.capmap .lim b{color:#16163A}.ico{width:22px;height:22px;vertical-align:-5px;flex:none}.icomap{width:30px;height:30px;vertical-align:-9px}.hand .ico{width:26px;height:26px;color:var(--coral)}.rip{transform-box:fill-box;transform-origin:center;animation:rip 1.3s ease-out infinite}.rip2{animation-delay:.45s}@keyframes rip{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}@keyframes tap{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,5px)}}.mapi{display:inline-block;animation:mapb 1.6s ease-in-out infinite}.hand{display:inline-block;margin-left:8px;vertical-align:middle}.hand .ico{animation:tap 1.1s ease-in-out infinite}.hl{background:var(--sun);color:#16163A;padding:0 8px;border-radius:8px;animation:blink 1.1s steps(2,start) infinite}@keyframes mapb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes handp{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}@keyframes blink{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.mapi,.hand .ico,.rip,.hl{animation:none}}
 .pas{margin-left:auto;display:flex;align-items:center;gap:4px;flex-shrink:0}.nv{width:11px;height:11px;border-radius:50%;border:2px solid var(--muted);display:inline-block}.nv.on{background:var(--ink,#2b2b3a);border-color:var(--ink,#2b2b3a)}.ia{width:26px;height:26px;border-radius:50%;display:inline-block;vertical-align:middle;margin-left:4px;color:#fff;font-weight:700;font-size:.62rem;line-height:26px;text-align:center}.pas{gap:10px}.pg{display:flex;flex-direction:column;align-items:center;gap:3px}.rg{display:flex;gap:4px;height:26px;align-items:center}.pg .lb{font-size:.58rem;color:var(--muted);line-height:1}.pg .ia{margin-left:0}.ia.g{background:#2e9e5b}.ia.o{background:#f0900f}.ia.r{background:#d63a3a}
 
@@ -82,6 +83,188 @@ input[type=search]{width:100%;margin-top:16px;padding:14px 16px;border-radius:16
 .card.capmap{background:#FFE4E0;border-color:var(--coral);color:#16163A}.card.capform{background:#ECEAFF;border-color:var(--violet);color:#16163A}.card.capmap input[type="search"],.card.capmap input,.card.capmap select{background:#fff;color:#16163A;border:2px solid #C9C6E8;-webkit-text-fill-color:#16163A;opacity:1}.card.capmap input::placeholder{color:#5B5B80;opacity:1;-webkit-text-fill-color:#5B5B80}.card.capmap input:focus,.card.capmap select:focus{outline:3px solid var(--violet);outline-offset:1px}.card.capmap .res,.card.capform .res{background:#fff;color:#16163A}.card.capmap .res b,.card.capform .res b,.card.capmap h3,.card.capform h3{color:#16163A}.card.capmap .res small,.card.capform .res small,.card.capmap .note,.card.capform .note{color:#4A4A6A}.card.capmap .lim{background:#FFF1C9;color:#16163A}.card.capmap .lim b{color:#16163A}
 .card.capmap,.card.capmap input,.card.capmap select{color-scheme:light}.card.capmap select,.card.capmap select option{color:#16163A;background:#fff;-webkit-text-fill-color:#16163A}.card.capmap select:invalid{color:#4A4A6A}.hl2{background:#FFF1C9;color:#16163A;padding:0 6px;border-radius:8px;border-bottom:2px solid var(--sun)}.fillb{display:inline-block;margin:4px 0 0;padding:6px 12px;border-radius:999px;border:2px solid var(--coral);background:#fff;color:#16163A;font-weight:700;cursor:pointer;font-size:.9rem}
 .hl3{background:var(--sun);color:#16163A;padding:0 8px;border-radius:8px}.mapi,.hand .ico{animation:none!important}
+
+/* ===== LOT A : ergonomie (navigation, accueil, fiche, pastilles) ===== */
+:root{--nvs:16px;--ias:32px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+
+/* Barre du haut collante */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);margin:0 -18px 8px;padding:0 18px;transition:box-shadow .2s}
+body.scrolled .top{box-shadow:0 1px 0 var(--line),0 8px 14px -12px rgba(0,0,0,.45)}
+
+/* Recherche collante (Je connais mon métier) */
+input#q{position:sticky;top:calc(env(safe-area-inset-top,0px) + 50px);z-index:40;box-shadow:0 0 0 10px var(--bg);margin-top:12px}
+
+/* Accueil : les trois choix d'abord */
+.hero{padding:4px 0 16px}
+.hero p{margin-top:10px}
+.keynote{margin-top:16px;font-size:.95rem;line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.info{margin-top:14px;border:2px solid var(--line);border-radius:18px;background:var(--card)}
+.info>summary,details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 16px;font-weight:700}
+.info>summary::-webkit-details-marker,details.acc>summary::-webkit-details-marker{display:none}
+.info>summary::after,details.acc>summary::after{content:"";flex:none;width:10px;height:10px;border-right:3px solid var(--violet);border-bottom:3px solid var(--violet);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .2s}
+.info[open]>summary::after,details.acc[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.info .in{padding:0 14px 2px}
+.info .lim{margin-bottom:12px}
+
+/* Pastilles agrandies (réglables : --nvs et --ias, ex. 14px et 24px) */
+.nv{width:var(--nvs);height:var(--nvs)}
+.ia{width:var(--ias);height:var(--ias);line-height:var(--ias);font-size:calc(var(--ias)*.4)}
+.rg{height:var(--ias);gap:5px}
+.pas{gap:12px}
+.pg{cursor:pointer;padding:2px 4px;border-radius:12px;gap:4px}
+.pg .lb{font-size:.7rem}
+.lim .ia{width:26px;height:26px;line-height:26px;font-size:.7rem}
+@media (hover:hover){.pg:hover{background:color-mix(in srgb,var(--violet) 12%,transparent)}}
+
+/* Lignes de métiers : pastilles sous le texte sur petit écran */
+.row{display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:center}
+.row .pas{margin-left:0}
+@media (max-width:440px){.row .pas{grid-column:2/-1;margin-top:8px;justify-self:start}}
+
+/* Bulle d'explication des pastilles */
+#tip{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:616px;margin:0 auto;z-index:70;background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 18px;font-size:.95rem;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .2s,opacity .2s}
+#tip.on{transform:none;opacity:1;pointer-events:auto}
+
+/* Fiche métier : résumé, ancres, accordéons */
+.fhead{display:flex;gap:14px;align-items:center;margin-top:4px}
+.fhead h2{font-size:1.55rem}
+.fem{flex:none;width:68px;height:68px;border-radius:22px;display:grid;place-items:center;font-size:2.3rem;background:color-mix(in srgb,var(--violet) 16%,var(--card));border:2px solid var(--line)}
+.fbadges{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;padding:10px 14px;background:var(--card);border:2px solid var(--line);border-radius:18px}
+.fbadges .pas{margin:0}.fbadges .cap{flex:1 1 140px;font-size:.85rem;color:var(--muted);line-height:1.35}
+.anc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 47px);z-index:45;display:flex;gap:8px;overflow-x:auto;padding:8px 18px;margin:14px -18px 0;background:var(--bg);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.anc::-webkit-scrollbar{display:none}
+.anc button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;font-weight:700;font-size:.92rem;min-height:42px;cursor:pointer;white-space:nowrap}
+.anc button.on{background:var(--violet);border-color:var(--violet);color:var(--onv)}
+[data-sec]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 118px)}
+.card.acc{padding:0;overflow:hidden}
+details.acc>summary{padding:14px 18px}
+details.acc>summary h3{margin:0}
+details.acc .sub{display:block;font-size:.88rem;color:var(--muted);font-weight:400;margin-top:2px}
+details.acc .accb{padding:0 18px 18px}
+
+/* ===== LOT B : quiz, résultats, domaines, filtres, retours d'état ===== */
+
+/* Pastilles encadrées : on voit qu'on peut les toucher */
+.pg{position:relative;border:2px solid var(--line);background:color-mix(in srgb,var(--violet) 8%,var(--card));border-radius:14px;padding:5px 10px 6px;transition:transform .08s}
+.pg::after{content:"i";position:absolute;top:-8px;right:-8px;width:17px;height:17px;border-radius:50%;background:var(--violet);color:var(--onv);font:700 .68rem/17px system-ui,sans-serif;text-align:center}
+.pg:active{transform:scale(.94)}
+.fbadges{background:none;border:0;padding:0;margin-top:16px;gap:12px 18px}
+
+/* Pastille de domaine sur les lignes de métiers */
+.row{--dc:var(--violet)}
+.row .em{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--dc) 22%,var(--card));font-size:1.6rem}
+.dband{width:64px;height:7px;border-radius:99px;background:var(--dc);margin-top:10px}
+.fem{background:color-mix(in srgb,var(--dc,var(--violet)) 24%,var(--card));border-color:color-mix(in srgb,var(--dc,var(--violet)) 50%,var(--line))}
+
+/* Domaines : tuiles colorées en 3D, elles s'enfoncent au toucher */
+.grid{row-gap:18px}
+.tile{--dc:var(--violet);position:relative;color:var(--ink);font-size:.88rem;line-height:1.2;margin-bottom:6px;
+border:2px solid color-mix(in srgb,var(--dc) 60%,var(--card));border-radius:22px;
+background:radial-gradient(circle at 30% 14%,rgba(255,255,255,.26),transparent 58%),linear-gradient(180deg,color-mix(in srgb,var(--dc) 36%,var(--card)),color-mix(in srgb,var(--dc) 20%,var(--card)));
+box-shadow:inset 0 3px 0 rgba(255,255,255,.3),inset 0 -9px 14px color-mix(in srgb,var(--dc) 28%,transparent),0 6px 0 color-mix(in srgb,var(--dc) 72%,#000),0 12px 16px -6px rgba(0,0,0,.3);
+transition:transform .09s ease-out,box-shadow .09s ease-out}
+.tile .em{font-size:2.1rem;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+.tile:active{transform:translateY(5px);box-shadow:inset 0 3px 6px rgba(0,0,0,.18),inset 0 -4px 8px color-mix(in srgb,var(--dc) 20%,transparent),0 1px 0 color-mix(in srgb,var(--dc) 72%,#000),0 3px 6px -3px rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile{background:radial-gradient(circle at 30% 14%,rgba(255,255,255,.1),transparent 58%),linear-gradient(180deg,color-mix(in srgb,var(--dc) 40%,var(--card)),color-mix(in srgb,var(--dc) 24%,var(--card)))}}
+
+/* Quiz */
+.bar{position:relative;overflow:visible}
+.bar::after{content:"";position:absolute;left:50%;top:-3px;width:3px;height:14px;border-radius:2px;background:var(--muted);opacity:.45}
+.bar div{position:relative;z-index:1}
+.mile{margin-left:8px;padding:2px 10px;border-radius:99px;background:var(--sun);color:#16163A;font-size:.85rem}
+.opt{transition:transform .1s,background .15s,border-color .15s}
+.opt.picked{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 20%,var(--card));transform:scale(.98)}
+#app.busy .opt{pointer-events:none}
+.qprev{min-height:48px;margin-top:18px}
+.view.qr{animation:qin .28s ease-out}
+.view.ql{animation:qinl .28s ease-out}
+@keyframes qin{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes qinl{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@media (min-width:560px){
+.opts{grid-template-columns:1fr 1fr}
+.opt{flex-direction:column;justify-content:center;text-align:center;min-height:132px;font-size:1.05rem}
+.opt .em{font-size:2.6rem}
+}
+
+/* Résultats : cartes plus riches */
+.row.rich{padding:14px;align-items:start;animation:rin .45s ease-out both;animation-delay:calc(var(--i,0)*100ms)}
+.row.rich .em{width:56px;height:56px;border-radius:18px;font-size:2rem}
+.why{display:block;margin-top:8px;font-size:.9rem;line-height:1.4;color:var(--ink)}
+@keyframes rin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Filtres de « Je connais mon métier » */
+.filt{margin-top:14px;border:2px solid var(--line);border-radius:18px;background:var(--card)}
+.filt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 16px;font-weight:700}
+.filt>summary::-webkit-details-marker{display:none}
+.filt>summary::before{content:"⚙️";font-size:1.1rem}
+.filt>summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:3px solid var(--violet);border-bottom:3px solid var(--violet);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.filt[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.fcount{font-weight:600;font-size:.9rem;color:var(--muted)}
+.fin{padding:0 16px 16px}
+.fl{margin:12px 0 6px;font-size:.88rem;color:var(--muted);font-weight:700}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fc{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:42px;font-weight:600;font-size:.92rem;cursor:pointer}
+.fc[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--onv)}
+.fclear{background:none;border:0;color:var(--violet);font-weight:700;margin-top:12px;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline}
+.empty{text-align:center;padding:26px 6px}
+.empty .eb{font-size:2.6rem;display:block;margin-bottom:6px}
+
+/* Retours d'état : appui visible, survol seulement avec une souris */
+.choice,.row,.opt,.cta,.res,.fc,.anc button,.back{-webkit-tap-highlight-color:transparent}
+.choice:active,.row:active,.cta:active,.res:active{transform:scale(.98)}
+.fc:active,.anc button:active{transform:scale(.95)}
+@media (hover:none){
+.choice:not(.main):hover,.row:hover{border-color:var(--line);transform:none}
+.opt:hover{border-color:var(--line);background:var(--card)}
+.opt.picked{border-color:var(--violet);background:color-mix(in srgb,var(--violet) 20%,var(--card))}
+}
+@media (prefers-reduced-motion:reduce){.view.qr,.view.ql,.row.rich{animation:none}.tile,.opt,.pg{transition:none}}
+
+/* ===== Corrections couleurs des pastilles (téléphone) ===== */
+.nv{border:2.5px solid var(--ink);background:transparent}
+.nv.on{background:var(--ink);border-color:var(--ink)}
+.ia.g{background:#1E8E4E;color:#fff}
+.ia.o{background:#FFA726;color:#16163A}
+.ia.r{background:#C8102E;color:#fff}
+
+/* Mode sombre : orange devient jaune, rouge plus vif, pour bien les distinguer */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .ia.o{background:#FFD83D;color:#16163A}
+:root:not([data-theme="light"]) .ia.r{background:#E5304C;color:#fff}
+}
+:root[data-theme="dark"] .ia.o{background:#FFD83D;color:#16163A}
+:root[data-theme="dark"] .ia.r{background:#E5304C;color:#fff}
+
+/* Page « Où te former ? » en mode sombre : lisibilité des boutons, pastilles et étapes */
+.capmap .sc{background:#fff;color:#16163A;border-color:#C9C6E8}
+.capmap .sc[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--onv)}
+.capmap .steps li{color:#16163A;border-color:#E3B5AE}
+.capmap .steps li:last-child{border-color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip{background:#FFE08A;color:#16163A}}
+:root[data-theme="dark"] .chip{background:#FFE08A;color:#16163A}
+
+/* Pastille IA vide */
+.ia.n{background:transparent;color:var(--muted);border:2.5px dashed var(--muted);line-height:calc(var(--ias) - 5px)}
+.lim .ia.n{line-height:21px}
+
+/* ===== LOT C : lecture et accessibilité ===== */
+body{line-height:1.6}
+h1{font-size:clamp(1.9rem,8vw,2.7rem)}
+h2{font-size:clamp(1.45rem,6vw,1.7rem)}
+.muted{line-height:1.55}
+[tabindex="-1"]:focus{outline:none}
+.card p,.card li{line-height:1.55}
+
+/* ===== CHANTIER 2 : cartes ===== */
+.capmap select{width:100%;margin-top:4px}
+.capmap:not(.ready) .mapbtn{opacity:.7}
+.capmap .mapbtn small{overflow-wrap:anywhere}
+.capmap .chip{display:inline-block;margin-top:16px}
+.scope{display:flex;gap:8px;margin-top:10px}
+.sc{flex:1;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 10px;min-height:44px;font-weight:700;font-size:.92rem;cursor:pointer}
+.sc[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--onv)}
+.sc:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -149,7 +332,7 @@ liens:[["Fiche métier : électricien installateur",O+"ressources/univers-metier
 verif:[["CAP électricien 2 ans, BP ou BTM 2 ans, bac pro MELEC 3 ans","Onisep, fiche métier","sourcé"],["Salaire débutant entre 1867 et 2500 € brut","Onisep, fiche métier","sourcé"],["Statuts : salarié ou artisan","Onisep, fiche métier","sourcé"],["Enseignements : câblage, essais et mesures, dessin technique","Onisep, page du CAP","sourcé"],["Poursuites : BTS électrotechnique, mention complémentaire","Sites de branche et Onisep, à confirmer","à valider"],["Conditions de travail : physique, hauteur, sécurité","Makesense, source non officielle","à valider"],["Niveau attendu en maths et en français","Aucune","manquant"],["Vidéos et articles de la section Voir et écouter","Contenus repérés, à visionner avant publication","à valider"],["Témoignages d’apprentis en bac pro MELEC","Onisep, à lire avant publication","à valider"],["Au quotidien : repérage, installation, mise en service","Onisep, fiche métier","sourcé"],["Fiche WorldSkills avec le témoignage d’un jeune électricien","WorldSkills France, à lire avant publication","à valider"],["Podcast d’un électricien en poste","Aucun trouvé qui convienne","manquant"]]}
 };
 function chips(m){return m.t.map(function(t){return '<span class="chip">'+TAGS[t][0]+' '+TAGS[t][1]+'</span>'}).join("")}
-function ficheC(id){var m=M.filter(function(x){return x.id===id})[0],f=F[id];return '<h2>'+m.e+' '+esc(m.n)+'</h2><p class="muted" style="margin-top:8px">'+esc(m.desc)+'</p><div class="chips">'+chips(m)+'<span class="chip" style="background:color-mix(in srgb,var(--mint) 30%,var(--card))">'+VL[V[id]]+'</span></div><div class="stats">'+f.c.map(function(c){return '<div class="stat"><b>'+esc(c[0])+'</b>'+esc(c[1])+'</div>'}).join("")+'</div><p class="note" style="margin-top:10px">Les salaires peuvent varier d’une région à l’autre et d’un établissement ou d’un employeur à l’autre. Salaires, évolutions et lieux de formation sont des repères : ils peuvent aussi changer selon l’année, et d’autres lieux de formation peuvent exister.</p><div class="card"><h3>Où on l’exerce</h3><div class="chips">'+f.ou.map(function(o){return '<span class="chip">'+esc(o)+'</span>'}).join("")+'</div></div><div class="card"><h3>Le chemin à partir de la 3e</h3><ol class="steps">'+f.voie.map(function(v){return '<li><b>'+esc(v[0])+'</b><br>'+esc(v[1])+'</li>'}).join("")+'</ol></div><div class="card"><h3>Au quotidien</h3>'+qC(id)+'</div><div class="card"><h3>Ce qu’on apprend</h3><p>'+esc(f.form)+'</p></div><div class="card"><h3>La réalité du métier</h3><ul style="margin:0;padding-left:20px">'+f.real.map(function(r){return '<li>'+esc(r)+'</li>'}).join("")+'</ul></div><div class="card"><h3>Voir et écouter</h3><p class="muted" style="margin-bottom:4px">Des témoignages et des vidéos pour te projeter.</p>'+resC(id)+'</div><div class="card"><h3>Aller plus loin</h3>'+f.liens.map(function(l){return '<a class="res" href="'+l[1]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'<span class="badge">'+esc(l[2])+'</span></b><small>'+esc(l[3])+'</small></a>'}).join("")+'</div><p class="note">Pour en parler : ton professeur principal ou le ou la psychologue de l’Éducation nationale (PsyEN) de ton collège. Cette fiche est un repère pour découvrir un métier : elle ne remplace pas un conseil personnalisé et ne doit pas servir à décider seul.</p><button class="cta map" data-go="proche" data-p="'+id+'"><span class="mapi" aria-hidden="true"><svg class="ico icomap" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="22" ry="3" fill="#000" opacity=".2"/><path d="M5 31 22 26v28L5 59z" fill="#E6E6EC"/><path d="M22 26l18 6v28l-18-6z" fill="#F7F7FB"/><path d="M40 32l19-6v28l-19 6z" fill="#D9D9E2"/><path d="M5 31 22 26l18 6 19-6v28l-19 6-18-6L5 59z" fill="none" stroke="#B9B9C6" stroke-width="1.2" stroke-linejoin="round"/><rect x="9" y="37" width="8" height="6" fill="#A4A4B2"/><rect x="26" y="41" width="9" height="7" fill="#A4A4B2"/><rect x="45" y="43" width="10" height="6" fill="#A4A4B2"/><rect x="45" y="33" width="8" height="4" fill="#A4A4B2"/><rect x="26" y="33" width="8" height="4" fill="#A4A4B2"/><path d="M45 33c5 5-4 9 1 14s8 4 11 3" fill="none" stroke="#5B9BD5" stroke-width="2.6" stroke-linecap="round"/><path d="M32 3C24 3 18.500 9 18.500 16.500 18.500 27 32 43 32 43S45.500 27 45.500 16.500C45.500 9 40 3 32 3z" fill="#E8473F"/><path d="M32 3C24 3 18.500 9 18.500 16.500c0 3 .8 6 2.200 8.800C22 14 26 6 32 3z" fill="#FF7A6E" opacity=".7"/><circle cx="32" cy="16.500" r="5.500" fill="#fff"/></svg></span> Où me former près de chez moi ?</button><button class="cta alt" data-go="domaines">Explorer d’autres métiers</button>'}
+function ficheC(id){var m=M.filter(function(x){return x.id===id})[0],f=F[id];return '<h2>'+m.e+' '+esc(m.n)+'</h2><p class="muted" style="margin-top:8px">'+esc(m.desc)+'</p><div class="chips">'+chips(m)+'<span class="chip" style="background:color-mix(in srgb,var(--mint) 30%,var(--card))">'+VL[V[id]]+'</span></div><div class="stats">'+f.c.map(function(c){return '<div class="stat"><b>'+esc(c[0])+'</b>'+esc(c[1])+'</div>'}).join("")+'</div><p class="note" style="margin-top:10px">Les salaires peuvent varier d’une région à l’autre et d’un établissement ou d’un employeur à l’autre. Salaires, évolutions et lieux de formation sont des repères : ils peuvent aussi changer selon l’année, et d’autres lieux de formation peuvent exister.</p><div class="card"><h3>Où on l’exerce</h3><div class="chips">'+f.ou.map(function(o){return '<span class="chip">'+esc(o)+'</span>'}).join("")+'</div></div><div class="card"><h3>Le chemin à partir de la 3e</h3><ol class="steps">'+f.voie.map(function(v){return '<li><b>'+esc(v[0])+'</b><br>'+esc(v[1])+'</li>'}).join("")+'</ol></div><div class="card"><h3>Au quotidien</h3>'+qC(id)+'</div><div class="card"><h3>Ce qu’on apprend</h3><p>'+esc(f.form)+'</p></div><div class="card"><h3>La réalité du métier</h3><ul style="margin:0;padding-left:20px">'+f.real.map(function(r){return '<li>'+esc(r)+'</li>'}).join("")+'</ul></div><div class="card"><h3>Voir et écouter</h3><p class="muted" style="margin-bottom:4px">Des témoignages et des vidéos pour te projeter.</p>'+resC(id)+'</div><div class="card"><h3>Aller plus loin</h3>'+f.liens.map(function(l){return '<a class="res" href="'+l[1]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'<span class="badge">'+esc(l[2])+'</span></b><small>'+esc(l[3])+'</small></a>'}).join("")+'</div><p class="note">Pour en parler : ton professeur principal ou le ou la psychologue de l’Éducation nationale (PsyEN) de ton collège. Cette fiche est un repère pour découvrir un métier : elle ne remplace pas un conseil personnalisé et ne doit pas servir à décider seul.</p><button class="cta map" data-go="proche" data-p="'+id+'"><span class="mapi" aria-hidden="true"><svg class="ico icomap" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="58" rx="22" ry="3" fill="#000" opacity=".2"/><path d="M5 31 22 26v28L5 59z" fill="#E6E6EC"/><path d="M22 26l18 6v28l-18-6z" fill="#F7F7FB"/><path d="M40 32l19-6v28l-19 6z" fill="#D9D9E2"/><path d="M5 31 22 26l18 6 19-6v28l-19 6-18-6L5 59z" fill="none" stroke="#B9B9C6" stroke-width="1.2" stroke-linejoin="round"/><rect x="9" y="37" width="8" height="6" fill="#A4A4B2"/><rect x="26" y="41" width="9" height="7" fill="#A4A4B2"/><rect x="45" y="43" width="10" height="6" fill="#A4A4B2"/><rect x="45" y="33" width="8" height="4" fill="#A4A4B2"/><rect x="26" y="33" width="8" height="4" fill="#A4A4B2"/><path d="M45 33c5 5-4 9 1 14s8 4 11 3" fill="none" stroke="#5B9BD5" stroke-width="2.6" stroke-linecap="round"/><path d="M32 3C24 3 18.500 9 18.500 16.500 18.500 27 32 43 32 43S45.500 27 45.500 16.500C45.500 9 40 3 32 3z" fill="#E8473F"/><path d="M32 3C24 3 18.500 9 18.500 16.500c0 3 .8 6 2.200 8.800C22 14 26 6 32 3z" fill="#FF7A6E" opacity=".7"/><circle cx="32" cy="16.500" r="5.500" fill="#fff"/></svg></span> Où me former près de chez moi ?</button><button class="cta alt" data-go="domaines">Explorer d’autres métiers</button><button class="cta alt" data-go="verif" data-p="'+id+'">Page de vérification (enseignant)</button>'}
 function verif(id){var ok=okGet(),m=M.filter(function(x){return x.id===id})[0],f=F[id],col={"sourcé":"var(--mint)","à valider":"var(--sun)","manquant":"var(--coral)"},n={};f.verif.forEach(function(v){n[v[2]]=(n[v[2]]||0)+1});return '<h2>Vérification : '+esc(m.n)+'</h2><p class="muted" style="margin-top:8px">'+(n["sourcé"]||0)+' information(s) sourcée(s), '+(n["à valider"]||0)+' à valider, '+(n["manquant"]||0)+' manquante(s). Coche « Validé » quand tu as vérifié une information : ton choix est conservé sur cet appareil.</p>'+f.verif.map(function(v,i){return '<div class="card"><b>'+esc(v[0])+'</b><p class="muted" style="margin:4px 0 10px">Source : '+esc(v[1])+'</p><span class="badge" style="margin:0;background:'+col[v[2]]+';color:#16163A">'+esc(v[2])+'</span><label class="okl"><input type="checkbox" data-ok="'+id+'|'+i+'"'+(ok[id+'|'+i]?' checked':'')+'> Validé par l’enseignant</label></div>'}).join("")+'<button class="cta alt" onclick="window.print()">Imprimer cette page</button>'}
 var R={infirmier:[["Podcast","Enola, infirmière, raconte son métier","https://podcast.ausha.co/et-si-c-etait-moi/enola-infirmiere","Et si c’était moi : une jeune infirmière parle de son parcours"],["Vidéo","Ce qu’il faut savoir sur les études et le métier","https://www.letudiant.fr/etudes/medecine-sante/ce-que-vous-devez-savoir-sur-les-etudes-et-le-metier-d-infirmier.html","L’Étudiant : cinq idées reçues et ce qui compte pour réussir"],["Vidéos","Chercher le métier sur ParcoursMétiers.tv","https://www.parcoursmetiers.tv/","Des jeunes qui parlent aux jeunes, des milliers de vidéos"],["Vidéos","OnisepTV : infirmier à l’hôpital ou en libéral","https://oniseptv.onisep.fr/recherche?context=tv","Web TV de l’Onisep : cherche « infirmier » pour voir des professionnels au travail"]],electricien:[["Vidéo","Le métier d’électricien installateur en film animé","https://www.onisep.fr/les-metiers-animes/btp/electricien-installateur-electricienne-installatrice","Onisep : les missions du métier en quelques minutes"],["Témoignage","Apprentis en bac pro MELEC : pourquoi ils l’ont choisi","https://www.onisep.fr/formation/apres-la-3-la-voie-professionnelle/ma-1-annee-en-voie-professionnelle/ma-1-annee-en-bac-professionnel/bac-pro-metiers-de-l-electricite-et-de-ses-environnements-connectes","Onisep : deux jeunes de 16 et 17 ans racontent leur première année"],["Vidéo","Présentation du bac pro MELEC","https://www.letudiant.fr/lycee/lycee-pro-cap/le-bac-pro-melec-metiers-de-lelectricite-et-de-ses-environnements-connectes.html","L’Étudiant : le programme, les matières et la suite des études"],["Témoignage","Fiche métier WorldSkills : un électricien raconte sa passion","https://worldskills2024.com/wp-content/uploads/2024/07/installation-electriques-FICHE-METIER.pdf","WorldSkills France : le métier et le parcours d’un jeune électricien"],["Vidéo","Vidéo métier : électricien","https://www.pmebtp.com/metiers-btp-video/8/electricien","PMEBTP : le métier vu par des professionnels du bâtiment"],["Article","7 bonnes raisons de devenir électricien","https://www.francetravail.fr/actualites/le-dossier/energie/autres-metiers/7-bonnes-raisons-de-devenir-elec.html","France Travail : emploi, évolution, micro-trottoir de professionnels"],["Article","Électricien, un métier manuel devenu ultraconnecté","https://www.francetravail.fr/actualites/le-dossier/energie/autres-metiers/electricien-un-metier-manuel-dev.html","France Travail : comment le métier évolue avec le numérique"],["Vidéos","Chercher le métier sur ParcoursMétiers.tv","https://www.parcoursmetiers.tv/","Des jeunes qui parlent aux jeunes, des milliers de vidéos"]]};
 function resC(id){return R[id].map(function(r){return '<a class="res" href="'+r[2]+'" target="_blank" rel="noopener"><b>'+esc(r[1])+'<span class="badge">'+esc(r[0])+'</span></b><small>'+esc(r[3])+'</small></a>'}).join("")}
@@ -717,14 +900,14 @@ function fsFor(id){return FS.filter(function(f){return f.m.indexOf(id)>-1})}
 function fsAlert(){return '<div class="lim"><b>Avant de t’y intéresser</b><ul><li><b>Un outil de découverte, pas de décision.</b> Parles-en avec ta famille, ton professeur principal et le ou la PsyEN.</li><li><b>Des informations indicatives :</b> les lieux de formation et les conditions peuvent changer ; d’autres lieux de formation peuvent exister. Vérifie sur le site officiel.</li><li><b>Peut-être une autre région.</b> '+esc(FSALERT)+'</li></ul></div>'}
 function fsCard(f,full){return '<div class="card"><span class="chip">'+esc(f.ty)+'</span><span class="badge" style="margin:0 0 0 6px;background:var(--sun);color:#16163A">à vérifier</span><h3 style="margin-top:10px">'+esc(f.n)+'</h3><p style="margin-top:6px">'+esc(f.q)+'</p><p class="note" style="margin-top:8px"><b>Où :</b> '+esc(f.lieu)+'</p>'+(full&&f.m.length?'<p class="note"><b>Métiers liés :</b> '+f.m.map(function(id){var m=M.filter(function(x){return x.id===id})[0];return '<button class="back" style="display:inline;padding:0 2px;text-decoration:underline" data-go="fiche" data-p="'+id+'">'+esc(m.n)+'</button>'}).join(", ")+'</p>':'')+f.l.map(function(l){return '<a class="res" href="'+l[1]+'" target="_blank" rel="noopener"><b>'+esc(l[0])+'<span class="badge">'+esc(l[2])+'</span></b><small>Lien officiel, à vérifier avant de t’y fier</small></a>'}).join("")+'</div>'}
 function fsBloc(id){var L=fsFor(id);if(!L.length)return "";return '<div class="card"><h3>Formations liées à une entreprise ou à un secteur</h3><p class="note" style="margin-top:6px">'+esc(FSALERT)+'</p><p class="note"><b>« Embauche directe » ne veut pas dire « emploi garanti ».</b> Une entreprise qui forme peut proposer un contrat à la fin ; ce n’est pas une garantie.</p></div>'+L.map(function(f){return fsCard(f,false)}).join("")}
-function fs(){return '<h2>🏭 Formations spécifiques</h2><p class="muted" style="margin-top:8px">Des formations liées à une entreprise, à un campus ou à une école particulière.</p>'+fsAlert()+'<div class="card"><h3>« Embauche directe » ne veut pas dire « emploi garanti »</h3><p class="note" style="margin-top:6px">Une entreprise ou une école peut annoncer des promesses d’embauche ou un CDI à la fin de la formation. C’est un plus, pas une garantie : cela dépend des places, de ta réussite et de la situation de l’entreprise.</p></div>'+FS.map(function(f){return fsCard(f,true)}).join("")+''}
+function fs(){return '<h2>🏭 Formations spécifiques</h2><p class="muted" style="margin-top:8px">Des formations liées à une entreprise, à un campus ou à une école particulière.</p>'+fsAlert()+'<div class="card"><h3>« Embauche directe » ne veut pas dire « emploi garanti »</h3><p class="note" style="margin-top:6px">Une entreprise ou une école peut annoncer des promesses d’embauche ou un CDI à la fin de la formation. C’est un plus, pas une garantie : cela dépend des places, de ta réussite et de la situation de l’entreprise.</p></div>'+FS.map(function(f){return fsCard(f,true)}).join("")+'<button class="cta alt" data-go="fsv">Page de vérification (enseignant)</button>'}
 function fsv(){var col={"sourcé":"var(--mint)","à valider":"var(--sun)","manquant":"var(--coral)"},ok=okGet();return '<h2>Vérification : formations spécifiques</h2><p class="muted" style="margin-top:8px">Coche « Validé » quand tu as vérifié une information : ton choix est conservé sur cet appareil.</p>'+FS.map(function(f){return '<h3 style="margin-top:18px">'+esc(f.n)+'</h3>'+f.v.map(function(v,i){return '<div class="card"><b>'+esc(v[0])+'</b><p class="muted" style="margin:4px 0 10px">Source : '+esc(v[1])+'</p><span class="badge" style="margin:0;background:'+col[v[2]]+';color:#16163A">'+esc(v[2])+'</span><label class="okl"><input type="checkbox" data-ok="fs-'+f.id+'|'+i+'"'+(ok["fs-"+f.id+"|"+i]?' checked':'')+'> Validé par l’enseignant</label></div>'}).join("")}).join("")+'<button class="cta alt" onclick="window.print()">Imprimer cette page</button>'}
 var _dom=domaines,_pro=proche,_fic=fiche;
 domaines=function(){return _dom().replace('</div>','<button class="tile" data-go="fs"><span class="em">🏭</span>Formations spécifiques</button></div>')};
 proche=function(id){var h=_pro(id),b=fsBloc(id);return b?h.replace('<div class="card"><h3>Comment',b+'<div class="card"><h3>Comment'):h};
 fiche=function(id){var h=_fic(id);if(!fsFor(id).length)return h;return h.replace('</h2>','</h2><div class="lim"><b>Des formations liées à une entreprise existent pour ce métier</b><ul><li>'+esc(FSALERT)+' <button class="back" style="display:inline;padding:0 2px;text-decoration:underline" data-go="proche" data-p="'+id+'">Voir « Où me former ? »</button></li></ul></div>')};
 
-var NV={"infirmier": 2, "maintenance": 2, "developpeur": 2, "graphiste": 2, "journaliste": 2, "comptable": 2, "educspe": 2, "laboratoire": 2, "dessinateur": 2, "chantier": 2, "eje": 2, "techchimie": 2, "techlogi": 2, "avocat": 3, "cyber": 3, "ecologue": 3, "veterinaire": 3, "prof": 3, "sagefemme": 3, "medecin": 3, "pharmacien": 3, "ingenieur": 3, "aidesoignant": 1, "policier": 1, "electricien": 1, "commercial": 1, "gestion": 1, "agriculteur": 1, "macon": 1, "conducteur": 1, "soudeur": 1, "paysagiste": 1, "cuisinier": 1, "boulanger": 1, "mecanicien": 1, "coiffeur": 1, "employe": 1, "sport": 1, "aes": 1, "proprete": 1, "magasinier": 1, "serveur": 1, "agentsecu": 1, "plombier": 1, "menuisier": 1, "couvreur": 1, "agro": 1, "chaudron": 1, "animateur": 1, "maraicher": 1};var IAV={"infirmier": "g", "aidesoignant": "g", "avocat": "o", "policier": "g", "electricien": "g", "maintenance": "o", "developpeur": "o", "cyber": "o", "graphiste": "r", "journaliste": "r", "ecologue": "g", "veterinaire": "g", "commercial": "o", "gestion": "r", "comptable": "r", "educspe": "g", "laboratoire": "o", "agriculteur": "g", "dessinateur": "o", "macon": "g", "conducteur": "o", "soudeur": "g", "paysagiste": "g", "cuisinier": "g", "boulanger": "g", "mecanicien": "g", "coiffeur": "g", "employe": "o", "prof": "o", "sport": "g", "aes": "g", "proprete": "g", "magasinier": "o", "serveur": "g", "agentsecu": "o", "plombier": "g", "menuisier": "g", "couvreur": "g", "agro": "o", "chaudron": "g", "animateur": "g", "chantier": "o", "eje": "g", "sagefemme": "g", "medecin": "o", "maraicher": "g", "techchimie": "o", "techlogi": "o", "pharmacien": "o", "ingenieur": "o"};
+var NV={"infirmier": 2, "maintenance": 2, "developpeur": 2, "graphiste": 2, "journaliste": 2, "comptable": 2, "educspe": 2, "laboratoire": 2, "dessinateur": 2, "chantier": 2, "eje": 2, "techchimie": 2, "techlogi": 2, "avocat": 3, "cyber": 3, "ecologue": 3, "veterinaire": 3, "prof": 3, "sagefemme": 3, "medecin": 3, "pharmacien": 3, "ingenieur": 3, "aidesoignant": 1, "policier": 1, "electricien": 1, "commercial": 1, "gestion": 1, "agriculteur": 1, "macon": 1, "conducteur": 1, "soudeur": 1, "paysagiste": 1, "cuisinier": 1, "boulanger": 1, "mecanicien": 1, "coiffeur": 1, "employe": 1, "sport": 1, "aes": 1, "proprete": 1, "magasinier": 1, "serveur": 1, "agentsecu": 1, "plombier": 1, "menuisier": 1, "couvreur": 1, "agro": 1, "chaudron": 1, "animateur": 1, "maraicher": 1};var IAV={"infirmier": "g", "aidesoignant": "g", "avocat": "o", "policier": "g", "electricien": "g", "maintenance": "o", "developpeur": "o", "cyber": "o", "graphiste": "r", "journaliste": "r", "ecologue": "g", "veterinaire": "g", "commercial": "o", "gestion": "r", "comptable": "r", "educspe": "g", "laboratoire": "o", "agriculteur": "g", "dessinateur": "o", "macon": "g", "conducteur": "o", "soudeur": "g", "paysagiste": "g", "cuisinier": "g", "boulanger": "g", "mecanicien": "g", "coiffeur": "g", "employe": "o", "prof": "g", "sport": "g", "aes": "g", "proprete": "g", "magasinier": "o", "serveur": "g", "agentsecu": "o", "plombier": "g", "menuisier": "g", "couvreur": "g", "agro": "o", "chaudron": "g", "animateur": "g", "chantier": "o", "eje": "g", "sagefemme": "g", "medecin": "o", "maraicher": "g", "techchimie": "o", "techlogi": "o", "pharmacien": "o", "ingenieur": "o"};
 var NVL=["","CAP ou bac pro (jusqu’au bac)","Bac + 2 à bac + 3","Bac + 5 ou plus"],IAL={g:"IA : peu ou pas d’impact sur le métier",o:"IA : métier impacté mais résiste",r:"IA : métier impacté, recrutements pouvant baisser"};
 function dots(id){var n=NV[id]||1,a=IAV[id]||"o",h="";for(var i=1;i<=3;i++)h+='<i class="nv'+(i<=n?" on":"")+'"></i>';return '<span class="pas" role="img" aria-label="Études : '+NVL[n]+'. '+IAL[a]+' (à valider)"><span class="pg"><span class="lb">Études</span><span class="rg">'+h+'</span></span><span class="pg"><span class="lb">IA</span><span class="ia '+a+'">IA</span></span></span>'}
 var _row=rowM;rowM=function(m){return _row(m).replace("</span></button>","</span>"+dots(m.id)+"</button>")};
@@ -887,7 +1070,7 @@ LF.receptionniste=[["Bac pro métiers de l’accueil", "ressources/univers-forma
 var FEALERT="Se former à l’étranger demande de la préparation. Vérifie la reconnaissance du diplôme en France (centre ENIC-NARIC), le coût des études et de la vie sur place, le niveau de langue demandé, le logement, l’âge minimum et l’accord de tes parents, et les règles du pays, qui peuvent changer. Tout est à vérifier sur les sites officiels avant de t’y intéresser.";
 var FE=[{"id": "erasmuspro", "ty": "Mobilité en voie professionnelle", "n": "Erasmus+ : partir pendant un CAP, un bac pro ou en apprentissage", "lieu": "Pays participant au programme Erasmus+ (Union européenne, Islande, Liechtenstein, Norvège, Serbie, Turquie…), selon l’établissement partenaire", "q": "Les élèves et apprentis de la voie professionnelle peuvent faire tout ou partie de leur formation en entreprise ou en établissement à l’étranger. Le séjour est reconnu dans le cursus et une bourse peut aider à le financer. Cela peut être un atout pour un CV.", "m": ["cuisinier", "electricien", "mecanicien", "serveur", "receptionniste", "coiffeur"], "l": [["Voie pro et mobilité européenne", "https://www.onisep.fr/la-voie-professionnelle/voie-pro-et-mobilite-europeenne", "Onisep"], ["Le programme Erasmus+", "https://www.education.gouv.fr/le-programme-erasmus-9890", "Ministère de l’Éducation nationale"]], "v": [["Ouvert aux élèves et apprentis de la voie pro, à tout moment du cursus", "Onisep, Éducation nationale", "sourcé"], ["Établissement inscrit dans le programme Erasmus+ (charte) obligatoire", "Onisep", "sourcé"], ["Durée de 15 jours à 1 an", "Académie de Grenoble (fiche), à comparer à l’Onisep", "à valider"], ["Montant de la bourse et pays accessibles selon l’année", "Non repris : voir l’Agence Erasmus+ France", "manquant"]]}, {"id": "erasmuslycee", "ty": "Mobilité au lycée", "n": "Erasmus+ au lycée général et technologique", "lieu": "L’un des 32 autres pays européens participant au programme, selon le lycée partenaire", "q": "Les lycéens peuvent faire une période d’études dans un établissement partenaire ou un stage en entreprise à l’étranger, à titre individuel ou en groupe. Le séjour dépend du lycée et de ses partenaires.", "m": [], "l": [["Lycéen : partir étudier en Europe avec Erasmus+", "https://www.education.gouv.fr/reussir-au-lycee/lyceen-partir-etudier-en-europe-avec-erasmus-326963", "Ministère de l’Éducation nationale"]], "v": [["Mobilité d’études ou de stage ouverte à tous les lycéens, vers 32 autres pays", "Éducation nationale", "sourcé"], ["Durée : 10 jours à 1 an (individuel), 2 à 30 jours (groupe)", "Académie de Grenoble (fiche)", "à valider"], ["Disponibilité dans le lycée de l’élève", "Non connue : à demander à l’établissement", "manquant"]]}, {"id": "santeetranger", "ty": "Études de santé", "n": "Études de santé à l’étranger (médecine, pharmacie, odontologie, maïeutique)", "lieu": "Universités d’autres pays de l’Union européenne (des réponses ministérielles citent la Belgique, la Roumanie et la Croatie)", "q": "Des étudiants français font des études de santé dans un autre pays européen puis reviennent exercer en France. Pour plusieurs professions de santé, les diplômes de l’Union européenne sont reconnus automatiquement, mais l’inscription à l’Ordre reste obligatoire. Les règles d’accès en France ont changé depuis : à vérifier avant de choisir.", "m": ["medecin", "pharmacien", "sagefemme", "veterinaire"], "l": [["Les études à l’étranger : faire reconnaître son diplôme", "https://www.onisep.fr/formation/partir-a-l-etranger/les-etudes-a-l-etranger/faire-reconnaitre-son-diplome-prepare-a-l-etranger", "Onisep"], ["Étudier à l’étranger (ENIC-NARIC France)", "https://www.enseignementsup-recherche.gouv.fr/fr/etudier-l-etranger-49853?lang=en", "Ministère de l’Enseignement supérieur"]], "v": [["Reconnaissance automatique des diplômes de santé de l’Union européenne (directive 2005/36/CE)", "Réponses ministérielles à l’Assemblée nationale (2014 à 2016)", "à valider"], ["Inscription obligatoire à l’Ordre pour exercer en France", "Assemblée nationale (réponse sur la Belgique)", "à valider"], ["Sources de 2014 à 2016 : accès aux études en France réformé depuis", "À mettre à jour auprès du ministère de la Santé", "à valider"], ["Coûts, places, langue d’enseignement par université", "Non repris : à chercher sur chaque site officiel", "manquant"]]}, {"id": "bachelor", "ty": "Études supérieures", "n": "Études supérieures à l’étranger après le bac (bachelor)", "lieu": "Universités et écoles de l’Europe et d’autres continents, au choix de l’élève", "q": "Partir étudier à l’étranger après le bac suppose de choisir un établissement, de vérifier la reconnaissance du diplôme visé et d’évaluer son niveau de langue. Dans le système anglo-saxon, le bachelor dure au moins 3 ans : une équivalence bac + 2 n’est pas toujours possible.", "m": ["traducteur", "guideconf", "chercheur", "architecte"], "l": [["Partir étudier en solo", "https://www.onisep.fr/formation/partir-a-l-etranger/les-etudes-a-l-etranger/partir-etudier-en-solo", "Onisep"], ["Faire reconnaître son diplôme", "https://www.onisep.fr/formation/partir-a-l-etranger/les-etudes-a-l-etranger/faire-reconnaitre-son-diplome-prepare-a-l-etranger", "Onisep"]], "v": [["Démarches : établissement, reconnaissance du diplôme, niveau de langue", "Onisep", "sourcé"], ["Centre ENIC-NARIC France : attestations de comparabilité et profession réglementée", "Onisep ; ministère de l’Enseignement supérieur", "sourcé"], ["Test de langue autour de 200 € ; frais de scolarité d’environ 20 000 $ par an dans le public aux États-Unis", "Fiche d’un lycée (2018), à ne pas reprendre sans vérification", "à valider"], ["Coûts de scolarité et de logement actuels par pays", "Non repris", "manquant"]]}, {"id": "avantbac", "ty": "Séjour avant le bac", "n": "Étudier à l’étranger avant le bac", "lieu": "Lycée français à l’étranger, séjour dans un lycée partenaire ou séjour linguistique, selon l’organisme", "q": "Une année ou une partie de l’année à l’étranger avant le bac permet de progresser en langues et d’être plus autonome. Un organisme définit le profil de l’élève pour proposer le séjour le plus adapté.", "m": [], "l": [["Étudier à l’étranger avant le bac", "https://www.onisep.fr/formation/apres-la-3-la-voie-generale-et-technologique/etudier-a-l-etranger-avant-le-bac", "Onisep"]], "v": [["Séjours possibles avant le bac, par un organisme", "Onisep (publié le 23 septembre 2025)", "sourcé"], ["Coût du séjour, âge minimum, autorisation des parents", "Non repris : à vérifier auprès de l’organisme", "manquant"]]}, {"id": "transfront", "ty": "Alternance", "n": "Apprentissage transfrontalier", "lieu": "En alternance entre la France et un pays voisin", "q": "L’apprentissage transfrontalier permet de suivre sa formation en alternance entre la France et un pays voisin.", "m": [], "l": [["Aides à la mobilité internationale pour apprentis", "https://www.euroguidance-france.org/financer-sa-mobilite/bourses-statut/apprentissage/", "Euroguidance France"]], "v": [["Existence de l’apprentissage transfrontalier", "Euroguidance France", "sourcé"], ["Pays, métiers, conditions et places pour les Hauts-de-France", "Non trouvé", "manquant"]]}];
 function feAlert(){return '<div class="lim"><b>Avant de t’y intéresser</b><ul><li><b>Un outil de découverte, pas de décision.</b> Parles-en avec ta famille, ton professeur principal et le ou la PsyEN.</li><li><b>Des informations indicatives :</b> d’autres lieux de formation peuvent exister. Vérifie sur le site officiel.</li><li>'+esc(FEALERT)+'</li></ul></div><div class="card"><h3>Les alertes à connaître</h3><ul class="note" style="margin:8px 0 0 18px"><li><b>Diplôme :</b> sera-t-il reconnu en France ? Certaines professions sont réglementées.</li><li><b>Coûts :</b> frais de scolarité, vie sur place, voyages.</li><li><b>Langue :</b> niveau demandé et tests éventuels.</li><li><b>Logement :</b> à chercher tôt.</li><li><b>Âge :</b> âge minimum, autorisation des responsables légaux.</li><li><b>Changement de pays :</b> les règles et les conditions d’accès peuvent évoluer.</li></ul></div>'}
-function fe(){return '<h2>🌍 Se former à l’étranger</h2><p class="muted" style="margin-top:8px">Des formations et des séjours qui peuvent ouvrir des portes, surtout si tu aimes les langues et les expériences nouvelles.</p>'+feAlert()+FE.map(function(f){return fsCard(f,true)}).join("")+''}
+function fe(){return '<h2>🌍 Se former à l’étranger</h2><p class="muted" style="margin-top:8px">Des formations et des séjours qui peuvent ouvrir des portes, surtout si tu aimes les langues et les expériences nouvelles.</p>'+feAlert()+FE.map(function(f){return fsCard(f,true)}).join("")+'<button class="cta alt" data-go="fev">Page de vérification (enseignant)</button>'}
 function fev(){var col={"sourcé":"var(--mint)","à valider":"var(--sun)","manquant":"var(--coral)"},ok=okGet();return '<h2>Vérification : se former à l’étranger</h2><p class="muted" style="margin-top:8px">Coche « Validé » quand tu as vérifié une information : ton choix est conservé sur cet appareil.</p>'+FE.map(function(f){return '<h3 style="margin-top:18px">'+esc(f.n)+'</h3>'+f.v.map(function(v,i){return '<div class="card"><b>'+esc(v[0])+'</b><p class="muted" style="margin:4px 0 10px">Source : '+esc(v[1])+'</p><span class="badge" style="margin:0;background:'+col[v[2]]+';color:#16163A">'+esc(v[2])+'</span><label class="okl"><input type="checkbox" data-ok="fe-'+f.id+'|'+i+'"'+(ok["fe-"+f.id+"|"+i]?' checked':'')+'> Validé par l’enseignant</label></div>'}).join("")}).join("")+'<button class="cta alt" onclick="window.print()">Imprimer cette page</button>'}
 var _dom2=domaines;domaines=function(){return _dom2().replace('</div>','<button class="tile" data-go="fe"><span class="em">🌍</span>Se former à l’étranger</button></div>')};
 
@@ -900,7 +1083,7 @@ var _qz=quiz;quiz=function(i){var h=_qz(i);if(+i===0){h=h.replace("samedi",'<spa
 (function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}})(M);
 
 IAV.dessinateur="r";
-var IAN={"developpeur": "Exposition très forte à l’IA générative (OIT-NASK 2025), mais les employeurs prévoient une hausse de la demande d’ici 2030 (Forum économique mondial, Future of Jobs 2025) : classé orange. Les premiers emplois pourraient être plus touchés : à valider.", "cyber": "Les métiers de la sécurité figurent parmi ceux à plus forte croissance d’ici 2030 (Forum économique mondial, Future of Jobs 2025) : classé orange, à valider.", "dessinateur": "Classé rouge : la conception assistée par IA touche le dessin technique. Aucune source chiffrée propre à ce métier n’a été trouvée : à valider."};
+var IAN={"prof": "Classé vert : le métier repose sur la présence d’un adulte auprès d’élèves de 3 à 11 ans, et les méthodes de l’école primaire sont peu impactées par l’IA (appréciation de l’application, à valider).", "developpeur": "Exposition très forte à l’IA générative (OIT-NASK 2025), mais les employeurs prévoient une hausse de la demande d’ici 2030 (Forum économique mondial, Future of Jobs 2025) : classé orange. Les premiers emplois pourraient être plus touchés : à valider.", "cyber": "Les métiers de la sécurité figurent parmi ceux à plus forte croissance d’ici 2030 (Forum économique mondial, Future of Jobs 2025) : classé orange, à valider.", "dessinateur": "Classé rouge : la conception assistée par IA touche le dessin technique. Aucune source chiffrée propre à ce métier n’a été trouvée : à valider."};
 var _vf2=verif;verif=function(id){var h=_vf2(id);return IAN[id]?h+'<div class="lim"><b>Pastille IA, précision (à valider)</b><p style="margin:6px 0 0">'+esc(IAN[id])+'</p></div>':h};
 var CHOIX='<div class="lim"><b>Choisir un métier, ce n’est pas seulement une question de salaire</b><p style="margin:6px 0 0">Pense aussi à la pénibilité, aux offres d’emploi, aux possibilités d’évolution et de développement, à ton bien-être, à tes ambitions, à tes convictions et à tes engagements.</p></div>';
 var _hm2=home;home=function(){return _hm2().replace('<div class="lim"><b>À savoir avant de commencer</b>',CHOIX+'<div class="lim"><b>À savoir avant de commencer</b>')};
@@ -928,6 +1111,611 @@ if(b.dataset.ans!==undefined){ans.push(+b.dataset.ans);var n=ans.length;return n
 if(b.dataset.go)go(b.dataset.go,b.dataset.p)});
 app.addEventListener("change",function(e){var k=e.target.dataset&&e.target.dataset.ok;if(!k)return;var o=okGet();if(e.target.checked)o[k]=1;else delete o[k];okSet(o)});
 app.addEventListener("input",function(e){if(e.target.id==="ville"||e.target.id==="dep"){var c=(document.getElementById("ville").value||"").trim(),d=document.getElementById("dep").value||"";app.querySelectorAll("a[data-q]").forEach(function(a){a.href=mapUrl(a.dataset.q,c,d)});var sg=document.getElementById("sugg");if(sg){var p=prefOf(d);sg.innerHTML=d&&!c&&p?'Pas sûr ? Essaie la grande ville de ton département : <button type="button" class="fillb" data-fill="'+esc(p)+'">'+esc(p)+'</button>':"Choisis ton département : cela évite de confondre des villes qui portent le même nom."}return}if(e.target.id!=="q")return;var v=e.target.value.trim().toLowerCase();var r=M.filter(function(m){return m.n.toLowerCase().indexOf(v)>-1||(D.filter(function(d){return d.id===m.d})[0].n.toLowerCase().indexOf(v)>-1)});document.getElementById("res").innerHTML=r.length?r.map(rowM).join(""):'<p class="muted">Aucun résultat pour l’instant. Essaie un autre mot ou choisis un domaine.</p>'});
+/* ===== LOT A : ergonomie (navigation, accueil, fiche, pastilles) ===== */
+(function(){
+var scrolls={},fut=[],HOK=true,
+TOUCH=window.matchMedia&&matchMedia("(pointer:coarse)").matches,
+RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+try{history.scrollRestoration="manual"}catch(e){}
+
+/* 1. Historique : le bouton Retour du téléphone ou du navigateur fonctionne */
+go=function(v,p){
+  scrolls[stack.length-1]=window.scrollY||0;
+  var first=!stack.length;
+  stack.push({v:v,p:p});fut.length=0;
+  try{
+    if(first)history.replaceState({i:stack.length-1},"");
+    else history.pushState({i:stack.length-1},"");
+  }catch(e){HOK=false}
+  draw();
+};
+back=function(){
+  if(stack.length<=1)return;
+  if(HOK)history.back();
+  else{stack.pop();draw(scrolls[stack.length-1]||0)}
+};
+window.addEventListener("popstate",function(e){
+  var i=(e.state&&typeof e.state.i==="number")?e.state.i:0,cur=stack.length-1;
+  if(i===cur)return;
+  if(i>cur){
+    var nx=fut.length?fut[fut.length-1]:null;
+    if(i===cur+1&&nx&&nx.v!=="quiz"&&nx.v!=="resultats"){stack.push(fut.pop())}
+    else if(fut.length){history.go(cur-i);return}
+    else{stack.length=0;stack.push({v:"home"});try{history.replaceState({i:0},"")}catch(x){}}
+  }else{
+    while(stack.length>i+1)fut.push(stack.pop());
+    if(!stack.length)stack.push({v:"home"});
+  }
+  draw(scrolls[stack.length-1]||0);
+});
+
+/* 2. Le défilement est retrouvé au retour ; 6. pas de clavier qui s'ouvre tout seul sur téléphone */
+var _draw=draw;
+draw=function(y){
+  hideTip();
+  _draw();
+  var a=document.activeElement;
+  if(TOUCH&&a&&a.tagName==="INPUT")a.blur();
+  window.scrollTo(0,y>0?y:0);
+  spy();
+};
+
+/* 3. Accueil : les trois choix d'abord, le reste est repliable */
+var _home3=home;
+home=function(){
+  var t=document.createElement("div");t.innerHTML=_home3();
+  var hero=t.querySelector(":scope > .hero"),ch=t.querySelector(":scope > .choices"),note=t.querySelector(":scope > p.note"),
+  lims=[].slice.call(t.querySelectorAll(":scope > .lim")).reverse();
+  if(!hero||!ch)return t.innerHTML;
+  return hero.outerHTML+ch.outerHTML+
+  '<p class="keynote"><span aria-hidden="true">ℹ️</span><span><b>Un outil de découverte, pas de décision.</b> Parles-en avec ta famille, ton professeur principal et le ou la psychologue de l’Éducation nationale (PsyEN).</span></p>'+
+  '<details class="info"><summary>À savoir avant de commencer</summary><div class="in">'+lims.map(function(l){return l.outerHTML}).join("")+'</div></details>'+
+  (note?note.outerHTML:"");
+};
+
+/* 5. Pastilles : explication au toucher */
+dots=function(id){
+  var n=NV[id]||1,a=IAV[id]||"o",h="";
+  for(var i=1;i<=3;i++)h+='<i class="nv'+(i<=n?" on":"")+'"></i>';
+  return '<span class="pas" role="img" aria-label="Études : '+NVL[n]+'. '+IAL[a]+' (à valider)">'+
+  '<span class="pg" data-tip="'+esc("Niveau d’études : "+NVL[n]+" (indicatif).")+'"><span class="lb">Études</span><span class="rg">'+h+'</span></span>'+
+  '<span class="pg" data-tip="'+esc(IAL[a]+" (classement indicatif, à valider).")+'"><span class="lb">IA</span><span class="ia '+a+'">IA</span></span></span>';
+};
+var tip=document.createElement("div");tip.id="tip";tip.setAttribute("role","status");document.body.appendChild(tip);
+var tt;
+function showTip(txt){tip.textContent=txt;tip.classList.add("on");clearTimeout(tt);tt=setTimeout(hideTip,6000)}
+function hideTip(){tip.classList.remove("on")}
+
+document.addEventListener("click",function(e){
+  var el=e.target;if(!el||!el.closest)return;
+  var r=el.closest("[data-restart]");
+  if(r){
+    e.stopPropagation();e.preventDefault();ans=[];
+    if(stack.length>1){if(HOK)history.go(-(stack.length-1));else{stack=[{v:"home"}];draw()}}
+    else draw();
+    return;
+  }
+  var g=el.closest(".pg[data-tip]");
+  if(g){e.preventDefault();e.stopPropagation();showTip(g.getAttribute("data-tip"));return}
+  if(!el.closest("#tip"))hideTip();
+},true);
+
+/* 4. Fiche métier : résumé, barre d'ancres, accordéons */
+function norm(s){return (s||"").replace(/\s+/g," ").trim()}
+function accord(c,sec,sub){
+  var h3=c.querySelector("h3"),title=h3.textContent;h3.parentNode.removeChild(h3);
+  return '<details class="card acc" data-sec="'+sec+'"><summary><span><h3>'+esc(title)+'</h3><span class="sub">'+sub+'</span></span></summary><div class="accb">'+c.innerHTML+'</div></details>';
+}
+var _fiche3=fiche;
+fiche=function(id){
+  var h=_fiche3(id);
+  if(h.indexOf('class="stats"')<0)return h;
+  var t=document.createElement("div");t.innerHTML=h;
+  var m=M.filter(function(x){return x.id===id})[0];
+  if(!m)return h;
+  var h2=t.querySelector(":scope > h2"),desc=t.querySelector(":scope > p.muted"),chipsD=t.querySelector(":scope > .chips"),
+  stats=t.querySelector(":scope > .stats"),fsal=t.querySelector(":scope > .lim"),
+  sal=stats&&stats.nextElementSibling&&stats.nextElementSibling.classList.contains("note")?stats.nextElementSibling:null;
+  if(!h2||!stats)return h;
+  var used=[h2,desc,chipsD,stats,fsal,sal],cardsHtml="",secs=[];
+  [].slice.call(t.querySelectorAll(":scope > .card")).forEach(function(c){
+    used.push(c);
+    var k=norm(c.querySelector("h3")?c.querySelector("h3").textContent:"");
+    if(k.indexOf("Le chemin")===0){c.setAttribute("data-sec","chemin");secs.push(["chemin","Chemin"]);cardsHtml+=c.outerHTML}
+    else if(k.indexOf("Au quotidien")===0){c.setAttribute("data-sec","quotidien");secs.push(["quotidien","Au quotidien"]);cardsHtml+=c.outerHTML}
+    else if(k.indexOf("Ce qu")===0){cardsHtml+=accord(c,"appris","Ce qui s’apprend dans la formation")}
+    else if(k.indexOf("La réalité")===0){secs.push(["real","Réalité"]);cardsHtml+=accord(c,"real","Ce qu’il faut savoir avant de choisir")}
+    else if(k.indexOf("Voir et écouter")===0){c.setAttribute("data-sec","media");secs.push(["media","Voir et écouter"]);cardsHtml+=c.outerHTML}
+    else if(k.indexOf("Aller plus loin")===0){c.setAttribute("data-sec","liens");secs.push(["liens","Liens"]);cardsHtml+=c.outerHTML}
+    else cardsHtml+=c.outerHTML;
+  });
+  var rest="";
+  [].slice.call(t.children).forEach(function(n){if(used.indexOf(n)<0)rest+=n.outerHTML});
+  return '<div class="fhead"><span class="fem" aria-hidden="true">'+m.e+'</span><h2>'+esc(m.n)+'</h2></div>'+
+  (desc?desc.outerHTML:"")+(fsal?fsal.outerHTML:"")+
+  '<div class="fbadges">'+dots(id)+'<span class="cap">Touche une pastille pour la comprendre.</span></div>'+(chipsD?chipsD.outerHTML:"")+
+  stats.outerHTML+(sal?sal.outerHTML:"")+
+  '<nav class="anc" aria-label="Aller à une partie de la fiche">'+secs.map(function(s){return '<button type="button" data-to="'+s[0]+'">'+s[1]+'</button>'}).join("")+'</nav>'+
+  cardsHtml+rest;
+};
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".anc button");if(!b)return;
+  var c=app.querySelector('[data-sec="'+b.getAttribute("data-to")+'"]');if(!c)return;
+  if(c.tagName==="DETAILS")c.open=true;
+  c.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});
+});
+
+/* Défilement : ombre de la barre + ancre active */
+function spy(){
+  document.body.classList.toggle("scrolled",(window.scrollY||0)>4);
+  var s=stack[stack.length-1];if(!s||s.v!=="fiche")return;
+  var bar=app.querySelector(".anc");if(!bar)return;
+  var cur=null;
+  [].forEach.call(app.querySelectorAll("[data-sec]"),function(c){if(c.getBoundingClientRect().top<=140)cur=c.getAttribute("data-sec")});
+  [].forEach.call(bar.querySelectorAll("button"),function(b){
+    var on=b.getAttribute("data-to")===cur;
+    if(on!==b.classList.contains("on")){
+      b.classList.toggle("on",on);
+      if(on){var l=b.offsetLeft-(bar.clientWidth-b.offsetWidth)/2;if(bar.scrollTo)bar.scrollTo({left:l,behavior:RM?"auto":"smooth"});else bar.scrollLeft=l}
+    }
+  });
+}
+var tk=false;
+window.addEventListener("scroll",function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;spy()})},{passive:true});
+})();
+
+/* ===== LOT B : quiz, résultats, domaines, filtres ===== */
+(function(){
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function box(h){var t=document.createElement("div");t.innerHTML=h;return t}
+function plain(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function metier(id){return M.filter(function(x){return x.id===id})[0]}
+
+/* Une couleur par domaine */
+var PAL={sante:"#E85D75",justice:"#5B6EE1",industrie:"#6C8096",numerique:"#12A5DE",creation:"#B565D9",nature:"#3FAE5A",
+commerce:"#F2994A",educ:"#E8B923",restauration:"#E8704A",services:"#E86BB4",btp:"#C99A3C",transport:"#3D8BEB",
+energie:"#22B59A",mobilite:"#6F8FE8",culture:"#C0704F",sciences:"#7B61E0",architecture:"#4FA3A5",artisanat:"#C98AA0",
+tourisme:"#F28B82",fs:"#8E7DFF",fe:"#2FA7E0"};
+function dc(id){return PAL[id]||"#5B4BFF"}
+
+var _row4=rowM;
+rowM=function(m){return _row4(m).replace('<button class="row"','<button class="row" style="--dc:'+dc(m.d)+'"')};
+
+var _dom4=domaines;
+domaines=function(){
+  var t=box(_dom4());
+  [].forEach.call(t.querySelectorAll(".tile"),function(b){
+    var k=b.getAttribute("data-p")||b.getAttribute("data-go");
+    b.style.setProperty("--dc",dc(k));
+  });
+  return t.innerHTML;
+};
+var _ls4=liste;
+liste=function(id){
+  var h=_ls4(id);
+  return h.indexOf("</h2>")<0?h:h.replace("</h2>",'</h2><div class="dband" style="--dc:'+dc(id)+'"></div>');
+};
+var _fi4=fiche;
+fiche=function(id){
+  var h=_fi4(id),m=metier(id);
+  return m?h.replace('<span class="fem"','<span class="fem" style="--dc:'+dc(m.d)+'"'):h;
+};
+
+/* Sens de l'animation : vers l'avant ou vers l'arrière */
+var prevLen=0,_go4=go;
+var _draw4=draw;
+draw=function(y){
+  var dir=stack.length>=prevLen?1:-1;prevLen=stack.length;
+  _draw4(y);
+  var s=stack[stack.length-1];
+  if(s&&s.v==="quiz"&&!RM){var v=app.querySelector(".view");if(v)v.classList.add(dir>0?"qr":"ql")}
+};
+
+/* Quiz : paliers, bouton précédent, retour visuel au choix */
+var _qz4=quiz;
+quiz=function(i){
+  var t=box(_qz4(i));i=+i;
+  var p=t.querySelector("p.muted"),
+  msg={4:"Déjà la moitié !",6:"Plus que 2 questions !",7:"Dernière question !"}[i];
+  if(p&&msg)p.insertAdjacentHTML("beforeend",'<b class="mile">'+msg+'</b>');
+  if(i>0){
+    var o=t.querySelector(".opts");
+    if(o)o.insertAdjacentHTML("afterend",'<button type="button" class="cta alt qprev" data-back>← Question précédente</button>');
+  }
+  return t.innerHTML;
+};
+document.addEventListener("click",function(e){
+  var o=e.target.closest&&e.target.closest(".opt");if(!o)return;
+  if(o._ok){o._ok=false;return}
+  e.stopPropagation();e.preventDefault();
+  if(app.classList.contains("busy"))return;
+  app.classList.add("busy");o.classList.add("picked");
+  setTimeout(function(){app.classList.remove("busy");o._ok=true;o.click()},RM?0:220);
+},true);
+
+/* Résultats : pourquoi ce métier ? */
+var ENVL={D:"dehors",A:"en atelier ou sur un chantier",B:"devant un écran",P:"au contact du public"};
+var _rs4=resultats;
+resultats=function(){
+  var t=box(_rs4()),tally={};
+  ans.forEach(function(a,i){if(Q[i]&&Q[i].o[a])Q[i].o[a][2].forEach(function(k){tally[k]=(tally[k]||0)+1})});
+  var e4=ans.length>3?E4[ans[3]]:null;
+  [].forEach.call(t.querySelectorAll(".list > .row"),function(r,n){
+    var m=metier(r.getAttribute("data-p"));if(!m)return;
+    var tg=(m.t||[]).filter(function(k){return tally[k]&&TAGS[k]}).sort(function(a,b){return tally[b]-tally[a]}).slice(0,2),why="";
+    if(tg.length)why+="Il rejoint ce que tu as choisi : "+tg.map(function(k){return TAGS[k][0]+" "+TAGS[k][1].toLowerCase()}).join(" et ")+". ";
+    if(e4&&ENV[m.id]&&String(ENV[m.id]).indexOf(e4)>=0&&ENVL[e4])why+="Il s’exerce aussi "+ENVL[e4]+", comme tu le voulais.";
+    if(why){var sp=r.children[1];if(sp)sp.insertAdjacentHTML("beforeend",'<span class="why"><b>Pourquoi ce métier ?</b> '+why.trim()+'</span>')}
+    r.classList.add("rich");r.style.setProperty("--i",n);
+  });
+  return t.innerHTML;
+};
+
+/* « Je connais mon métier » : recherche sans accents + filtres */
+var FIL={v:[],n:[],a:[]},QS="";
+var _go5=go;
+go=function(v,p){if(v==="connu"){FIL={v:[],n:[],a:[]};QS=""}_go5(v,p)};
+function dname(id){var d=D.filter(function(x){return x.id===id})[0];return d?d.n:""}
+function filtered(){
+  var q=plain(QS.trim());
+  return M.filter(function(m){
+    if(q&&plain(m.n).indexOf(q)<0&&plain(dname(m.d)).indexOf(q)<0)return false;
+    if(FIL.v.length&&FIL.v.indexOf(V[m.id])<0)return false;
+    if(FIL.n.length&&FIL.n.indexOf(String(NV[m.id]||1))<0)return false;
+    if(FIL.a.length&&FIL.a.indexOf(IAV[m.id]||"o")<0)return false;
+    return true;
+  });
+}
+function listHtml(l){
+  if(l.length)return l.map(rowM).join("");
+  return '<div class="empty"><span class="eb" aria-hidden="true">🔍</span><p><b>Aucun métier ne correspond.</b></p><p class="muted">Essaie un autre mot, enlève un filtre ou explore par domaine.</p><button type="button" class="cta alt" data-clear>Tout effacer</button><button type="button" class="cta alt" data-go="domaines">Voir les domaines</button></div>';
+}
+function count(n){return n+" métier"+(n>1?"s":"")}
+function chips(g,arr){
+  return '<div class="fchips">'+arr.map(function(a){
+    return '<button type="button" class="fc" data-g="'+g+'" data-v="'+a[0]+'" aria-pressed="'+(FIL[g].indexOf(a[0])>=0)+'">'+a[1]+'</button>';
+  }).join("")+'</div>';
+}
+var _cn4=connu;
+connu=function(){
+  var t=box(_cn4()),inp=t.querySelector("#q"),l=filtered(),any=FIL.v.length+FIL.n.length+FIL.a.length>0;
+  if(!inp)return t.innerHTML;
+  inp.setAttribute("value",QS);
+  var f='<details class="filt"'+(any?" open":"")+'><summary>Filtrer <span class="fcount" id="fcount">'+count(l.length)+'</span></summary><div class="fin">'+
+  '<p class="fl">Voie la plus courante</p>'+chips("v",[["pro","Professionnelle"],["techno","Technologique"],["gen","Générale"]])+
+  '<p class="fl">Niveau d’études</p>'+chips("n",[["1","CAP ou bac pro"],["2","Bac + 2 à bac + 3"],["3","Bac + 5 ou plus"]])+
+  '<p class="fl">Impact de l’IA (indicatif)</p>'+chips("a",[["g","Peu ou pas d’impact"],["o","Impacté mais résiste"],["r","Recrutements pouvant baisser"],["n","Pas assez d’informations"]])+
+  '<button type="button" class="fclear" data-clear>Tout effacer</button></div></details>';
+  inp.insertAdjacentHTML("afterend",f);
+  var res=t.querySelector("#res");if(res)res.innerHTML=listHtml(l);
+  return t.innerHTML;
+};
+function render(){
+  var l=filtered(),res=document.getElementById("res"),c=document.getElementById("fcount");
+  if(res)res.innerHTML=listHtml(l);
+  if(c)c.textContent=count(l.length);
+}
+document.addEventListener("input",function(e){
+  if(!e.target||e.target.id!=="q")return;
+  e.stopPropagation();QS=e.target.value;render();
+},true);
+document.addEventListener("click",function(e){
+  var el=e.target;if(!el||!el.closest)return;
+  var c=el.closest(".fc");
+  if(c){
+    var g=c.getAttribute("data-g"),v=c.getAttribute("data-v"),k=FIL[g].indexOf(v);
+    if(k>=0)FIL[g].splice(k,1);else FIL[g].push(v);
+    c.setAttribute("aria-pressed",k<0);render();return;
+  }
+  if(el.closest("[data-clear]")){
+    FIL={v:[],n:[],a:[]};QS="";
+    var q=document.getElementById("q");if(q)q.value="";
+    [].forEach.call(document.querySelectorAll(".fc"),function(b){b.setAttribute("aria-pressed","false")});
+    render();
+  }
+});
+})();
+
+/* ===== LOT C : lecture et accessibilité ===== */
+(function(){
+/* Plus de lecture automatique de tout l'écran : on place le focus sur le titre de la nouvelle page */
+app.removeAttribute("aria-live");
+var first=true,_draw5=draw;
+draw=function(y){
+  _draw5(y);
+  if(first){first=false;return}
+  var h=app.querySelector("h1,h2");
+  if(h){h.setAttribute("tabindex","-1");try{h.focus({preventScroll:true})}catch(e){h.focus()}}
+};
+/* Textes plus courts */
+var _row5=rowM;
+rowM=function(m){return _row5(m).replace(", fiche complète","")};
+var _cn5=connu;
+connu=function(){return _cn5().replace("Les métiers sont présentés dans un ordre différent à chaque visite, pour ne favoriser aucun d’entre eux.","Ordre différent à chaque visite, pour ne favoriser aucun métier.")};
+/* Un salaire se négocie */
+var _fi5=fiche;
+fiche=function(id){
+  return _fi5(id).replace("Les salaires peuvent varier d’une région","Un salaire se négocie : ces chiffres sont des repères, pas un tarif fixe. Les salaires peuvent varier d’une région");
+};
+})();
+
+/* ===== CHANTIER 2 : cartes larges par département ===== */
+(function(){
+var PIST={"cuisinier": [["3", "Lycées hôteliers", "lycée hôtelier cuisine restauration"], ["3", "Lycées professionnels (cuisine)", "lycée professionnel cuisine"], ["3", "CFA de l’hôtellerie-restauration", "CFA hôtellerie restauration"]], "serveur": [["3", "Lycées hôteliers", "lycée hôtelier restauration service"], ["3", "Lycées professionnels (restauration)", "lycée professionnel restauration service"], ["3", "CFA de l’hôtellerie-restauration", "CFA hôtellerie restauration"]], "receptionniste": [["3", "Lycées professionnels (accueil)", "lycée professionnel métiers de l’accueil"], ["b", "Lycées hôteliers", "lycée hôtelier"], ["b", "CFA hôtellerie et tourisme", "CFA hôtellerie tourisme"]], "boulanger": [["3", "CFA boulangerie-pâtisserie", "CFA boulangerie pâtisserie"], ["3", "Lycées professionnels (boulangerie)", "lycée professionnel boulangerie pâtisserie"]], "gestion": [["3", "Lycées professionnels (gestion-administration)", "lycée professionnel gestion administration"], ["b", "Lycées avec BTS (gestion, administration)", "lycée BTS gestion administration"]], "comptable": [["b", "Lycées avec BTS (comptabilité, gestion)", "lycée BTS comptabilité gestion"], ["b", "IUT (BUT gestion)", "IUT BUT gestion des entreprises et des administrations"]], "commercial": [["3", "Lycées professionnels (commerce, vente)", "lycée professionnel commerce vente"], ["b", "Lycées avec BTS (management commercial)", "lycée BTS management commercial"], ["3", "CFA commerce et vente", "CFA commerce vente"]], "employe": [["3", "Lycées professionnels (commerce, vente)", "lycée professionnel commerce vente"], ["3", "CFA commerce et vente", "CFA commerce vente"], ["b", "Lycées avec BTS (management commercial)", "lycée BTS management commercial"]], "chaudron": [["3", "Lycées professionnels (chaudronnerie)", "lycée professionnel chaudronnerie industrielle"], ["3", "CFA de l’industrie, métallurgie", "CFA métallurgie industrie chaudronnerie"]], "soudeur": [["3", "Lycées professionnels (soudage, chaudronnerie)", "lycée professionnel soudage chaudronnerie"], ["3", "CFA de l’industrie, métallurgie", "CFA soudage métallurgie"]], "techchimie": [["3", "Lycées professionnels (chimie, procédés)", "lycée professionnel procédés de la chimie"], ["b", "Lycées avec BTS (chimie)", "lycée BTS métiers de la chimie"], ["b", "IUT (BUT chimie)", "IUT BUT chimie"]], "infirmier": [["b", "Instituts de formation en soins infirmiers", "institut de formation en soins infirmiers IFSI"], ["3", "Lycées professionnels (soins, services à la personne)", "lycée professionnel accompagnement soins services à la personne"]], "aidesoignant": [["3", "Lycées professionnels (soins, services à la personne)", "lycée professionnel accompagnement soins services à la personne"], ["b", "Instituts de formation d’aides-soignants", "institut de formation d’aides-soignants IFAS"]], "aes": [["3", "Lycées professionnels (soins, services à la personne)", "lycée professionnel accompagnement soins services à la personne"], ["b", "Centres de formation accompagnant éducatif et social", "centre de formation accompagnant éducatif et social AES"]], "policier": [["b", "Écoles de police", "école nationale de police"]], "developpeur": [["b", "Lycées avec BTS (informatique)", "lycée BTS informatique SIO"], ["b", "IUT (BUT informatique)", "IUT BUT informatique"], ["s", "Universités (informatique)", "université informatique licence"]], "cyber": [["b", "IUT (réseaux, télécoms)", "IUT BUT réseaux et télécommunications"], ["s", "Universités (cybersécurité)", "université master cybersécurité"], ["s", "Écoles d’ingénieurs (informatique)", "école d’ingénieurs informatique"]], "medecin": [["s", "Facultés de médecine", "faculté de médecine UFR santé"]], "eaudechets": [["b", "Lycées avec BTS (eau, environnement)", "lycée BTS eau environnement"], ["b", "IUT (environnement)", "IUT environnement"], ["s", "Universités (licence pro environnement)", "université licence pro protection gestion environnement"]], "opticien": [["b", "Lycées avec BTS (opticien lunetier)", "lycée BTS opticien lunetier"]], "maraicher": [["3", "Lycées agricoles (horticulture)", "lycée agricole production horticole"], ["3", "Maisons familiales rurales", "maison familiale rurale agriculture horticulture"]], "prof": [["s", "Universités (professorat des écoles)", "université licence professorat des écoles"], ["s", "INSPÉ", "INSPÉ professorat des écoles"]], "conducteur": [["3", "Lycées professionnels (transport routier)", "lycée professionnel conducteur routier transport"], ["3", "CFA transport et logistique", "CFA transport logistique"]], "sagefemme": [["s", "Écoles de sages-femmes", "école de sages-femmes"], ["s", "Facultés de médecine (maïeutique)", "faculté de médecine maïeutique"]], "educspe": [["s", "Instituts de formation en travail social", "institut de formation en travail social"], ["s", "IRTS", "IRTS institut régional du travail social"]], "orthophoniste": [["s", "Centres de formation en orthophonie", "centre de formation en orthophonie"], ["s", "Universités (orthophonie)", "université orthophonie"]], "agro": [["3", "Lycées professionnels (industries alimentaires)", "lycée professionnel industries alimentaires conduite d’installations"], ["3", "CFA des industries alimentaires", "CFA industries alimentaires"]], "couvreur": [["3", "Lycées professionnels (couverture, bâtiment)", "lycée professionnel couverture bâtiment"], ["3", "CFA du bâtiment et des travaux publics", "CFA bâtiment travaux publics"]], "psychologue": [["s", "Universités (psychologie)", "université psychologie"]], "journaliste": [["s", "Écoles de journalisme", "école de journalisme"], ["b", "IUT (information-communication)", "IUT BUT information-communication"]], "proprete": [["3", "Lycées professionnels (propreté, hygiène)", "lycée professionnel propreté hygiène"], ["3", "CFA de la propreté", "CFA propreté"]], "geometre": [["b", "Lycées avec BTS (géomètre-topographe)", "lycée BTS géomètre topographe"]], "maroquinier": [["3", "Lycées professionnels (maroquinerie)", "lycée professionnel maroquinerie cuir"], ["3", "Écoles de maroquinerie", "école de maroquinerie"]], "kine": [["s", "Instituts de masso-kinésithérapie", "institut de formation en masso-kinésithérapie IFMK"], ["s", "Universités (kinésithérapie)", "université kinésithérapie"]], "eje": [["s", "Instituts de formation d’éducateurs de jeunes enfants", "institut de formation éducateur de jeunes enfants"], ["s", "IRTS", "IRTS institut régional du travail social"]], "maintenance": [["3", "Lycées professionnels (maintenance industrielle)", "lycée professionnel maintenance industrielle"], ["3", "CFA de l’industrie", "CFA industrie maintenance"]], "dessinateur": [["b", "Lycées avec BTS (bâtiment)", "lycée BTS bâtiment"], ["b", "Lycées avec BTS (travaux publics)", "lycée BTS travaux publics"]], "pharmacien": [["s", "Facultés de pharmacie", "faculté de pharmacie"]], "ecologue": [["s", "Universités (écologie, biodiversité)", "université écologie biodiversité master"], ["s", "Facultés des sciences (environnement)", "faculté des sciences environnement"]], "electricien": [["3", "Lycées professionnels (électricité)", "lycée professionnel électricité"], ["3", "CFA du bâtiment, électricité", "CFA électricité bâtiment"]], "eolien": [["b", "Lycées avec BTS (maintenance, éolien)", "lycée BTS maintenance des systèmes éolien"]], "veterinaire": [["s", "Écoles vétérinaires (il y en a peu en France)", "école nationale vétérinaire"]], "avocat": [["s", "Universités (droit)", "université droit licence"], ["s", "Écoles des avocats", "école des avocats"]], "graphiste": [["b", "Lycées et écoles (DN MADE graphisme)", "lycée école DN MADE graphisme"], ["b", "Écoles d’arts appliqués", "école d’arts appliqués design graphique"], ["b", "IUT (multimédia, internet)", "IUT BUT métiers du multimédia et de l’internet"]], "magasinier": [["3", "Lycées professionnels (logistique)", "lycée professionnel logistique"], ["3", "CFA transport et logistique", "CFA transport logistique"]], "techlogi": [["3", "Lycées professionnels (logistique)", "lycée professionnel logistique"], ["b", "Lycées avec BTS (transport, logistique)", "lycée BTS gestion des transports et logistique"]], "menuisier": [["3", "Lycées professionnels (menuiserie, bois)", "lycée professionnel menuiserie bois"], ["3", "CFA du bâtiment (menuiserie)", "CFA bâtiment menuiserie"]], "chantier": [["b", "Lycées avec BTS (bâtiment, travaux publics)", "lycée BTS bâtiment travaux publics"], ["b", "IUT (génie civil)", "IUT génie civil construction durable"]], "bijoutier": [["3", "Lycées et écoles de bijouterie-joaillerie", "lycée école bijouterie joaillerie"], ["3", "CFA des métiers d’art", "CFA bijouterie joaillerie"]], "paysagiste": [["3", "Lycées agricoles (aménagements paysagers)", "lycée agricole aménagements paysagers"], ["3", "Maisons familiales rurales", "maison familiale rurale paysage horticulture"]], "agentsecu": [["3", "Lycées professionnels (sécurité)", "lycée professionnel métiers de la sécurité"], ["3", "Centres de formation agent de sécurité", "centre de formation agent de sécurité"]], "agriculteur": [["3", "Lycées agricoles", "lycée agricole conduite entreprise agricole"], ["3", "Maisons familiales rurales", "maison familiale rurale agriculture"], ["b", "Lycées agricoles avec BTSA", "lycée agricole BTSA"]], "coiffeur": [["3", "CFA de la coiffure", "CFA coiffure"], ["3", "Lycées professionnels (coiffure)", "lycée professionnel coiffure"]], "ingenieur": [["s", "Écoles d’ingénieurs (mécanique, production)", "école d’ingénieurs mécanique production"], ["s", "Écoles d’ingénieurs (génie industriel)", "école d’ingénieurs génie industriel"]], "laboratoire": [["b", "Lycées avec BTS (biologie médicale)", "lycée BTS analyses de biologie médicale"], ["b", "Instituts de formation de technicien de laboratoire", "institut de formation technicien de laboratoire médical"]], "mecanicien": [["3", "Lycées professionnels (maintenance automobile)", "lycée professionnel maintenance des véhicules"], ["3", "CFA de l’automobile", "CFA automobile maintenance"], ["b", "Lycées avec BTS (maintenance des véhicules)", "lycée BTS maintenance des véhicules"]], "animateur": [["b", "Centres de formation (animation, BPJEPS)", "centre de formation animation BPJEPS"], ["b", "Organismes d’éducation populaire (animation)", "formation animateur socioculturel éducation populaire"]], "macon": [["3", "Lycées professionnels (maçonnerie, gros œuvre)", "lycée professionnel maçonnerie gros œuvre"], ["3", "CFA du bâtiment et des travaux publics", "CFA bâtiment travaux publics"]], "sport": [["b", "Centres de formation (sport, BPJEPS)", "centre de formation BPJEPS sport"], ["s", "Universités (STAPS)", "université STAPS"]], "plombier": [["3", "Lycées professionnels (sanitaire, thermique)", "lycée professionnel installations sanitaires thermiques"], ["3", "CFA du bâtiment (plomberie, chauffage)", "CFA plomberie chauffage"]], "traducteur": [["s", "Universités (traduction, interprétation)", "université master traduction interprétation"], ["s", "Écoles de traduction et d’interprétation", "école de traduction interprétation"]], "marine": [["b", "École nationale supérieure maritime (ENSM)", "école nationale supérieure maritime"], ["3", "Lycées professionnels maritimes", "lycée professionnel maritime"], ["b", "Lycées maritimes (BTS maritimes)", "lycée maritime BTS"]], "architecte": [["b", "Écoles nationales supérieures d’architecture", "école nationale supérieure d’architecture"], ["b", "Écoles d’architecture", "école d’architecture"]], "pompier": [["3", "Service départemental d’incendie et de secours (SDIS)", "SDIS service départemental d’incendie et de secours"]], "aeronautique": [["3", "Lycées professionnels (aéronautique)", "lycée professionnel aéronautique"], ["3", "CFA des métiers de l’aérien", "CFA aéronautique maintenance aéronefs"]], "bibliothecaire": [["b", "Universités (métiers du livre, bibliothèques, documentation)", "université métiers du livre bibliothèques documentation"], ["s", "ENSSIB (école des bibliothécaires)", "ENSSIB école nationale supérieure des sciences de l’information et des bibliothèques"]], "guideconf": [["b", "Universités (licence pro guide-conférencier)", "université licence professionnelle guide-conférencier"], ["s", "Universités (master patrimoine, histoire de l’art)", "université master patrimoine histoire de l’art"]], "chercheur": [["s", "Universités et laboratoires de recherche", "université laboratoire de recherche"]], "spectacle": [["b", "Lycées avec DMA ou BTS (régie, audiovisuel)", "lycée DMA régie du spectacle BTS métiers de l’audiovisuel"], ["b", "Lycées d’arts appliqués (DN MADE spectacle)", "lycée DN MADE spectacle"], ["b", "CFA du spectacle vivant et de l’audiovisuel", "CFA spectacle vivant audiovisuel"]]},GR={"3":"Après la 3e","b":"Après le bac","s":"Études supérieures longues"},GO=["3","b","s"],
+DEPSEL="",RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function box(h){var t=document.createElement("div");t.innerHTML=h;return t}
+function depName(d){return (d||"").replace(/^\S+\s/,"")}
+var RG={"Auvergne-Rhône-Alpes":"01 03 07 15 26 38 42 43 63 69 73 74","Bourgogne-Franche-Comté":"21 25 39 58 70 71 89 90","Bretagne":"22 29 35 56","Centre-Val de Loire":"18 28 36 37 41 45","Corse":"2A 2B","Grand Est":"08 10 51 52 54 55 57 67 68 88","Hauts-de-France":"02 59 60 62 80","Île-de-France":"75 77 78 91 92 93 94 95","Normandie":"14 27 50 61 76","Nouvelle-Aquitaine":"16 17 19 23 24 33 40 47 64 79 86 87","Occitanie":"09 11 12 30 31 32 34 46 48 65 66 81 82","Pays de la Loire":"44 49 53 72 85","Provence-Alpes-Côte d’Azur":"04 05 06 13 83 84","Guadeloupe":"971","Martinique":"972","Guyane":"973","La Réunion":"974","Mayotte":"976"},RGM={};
+Object.keys(RG).forEach(function(r){RG[r].split(" ").forEach(function(c){RGM[c]=r})});
+function regOf(d){return RGM[(d||"").split(" ")[0]]||""}
+var SCOPE="dep";
+
+/* Plus de ville : la recherche porte sur tout le département */
+mapUrl=function(q,c,d){
+  var dn=depName(d),zone=dn?((SCOPE==="reg"&&regOf(d))?regOf(d):"département "+dn):"";
+  return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((q+(zone?" "+zone:"")+" France").replace(/\s+/g," ").trim());
+};
+var _pr6=proche;
+proche=function(id){
+  var h=_pr6(id),L=PIST[id];
+  if(!L)return h;
+  var t=box(h),old=t.querySelector(":scope > .card.capmap");
+  if(!old)return h;
+  var ic=old.querySelector(".mapi"),ico=ic?ic.outerHTML:"";
+  var opts='<option value="">Choisis ton département</option>'+DEPS.map(function(d){return '<option value="'+esc(d)+'"'+(d===DEPSEL?" selected":"")+'>'+esc(d)+'</option>'}).join("");
+  var groups=GO.map(function(g){
+    var l=L.filter(function(x){return x[0]===g});if(!l.length)return "";
+    return '<span class="chip">'+GR[g]+'</span>'+l.map(function(x){
+      return '<a class="res mapbtn" data-q="'+esc(x[2])+'" href="'+mapUrl(x[2],"",DEPSEL)+'" target="_blank" rel="noopener"><b>'+ico+' '+esc(x[1])+'</b><small>Cherche : '+esc(x[2])+'</small></a>';
+    }).join("");
+  }).join("");
+  var card='<div class="card capmap'+(DEPSEL?" ready":"")+'"><h3>'+ico+' Cherche près de chez toi</h3>'+
+  '<p class="note" style="margin:0 0 8px"><b class="hl3">Choisis ton département</b> : chaque carte s’ouvre sur tout le département. Pas besoin d’indiquer ta ville.</p>'+
+  '<select id="dep" aria-label="Ton département">'+opts+'</select>'+
+  '<div class="scope" role="group" aria-label="Zone de recherche"><button type="button" class="sc" data-scope="dep" aria-pressed="'+(SCOPE==="dep")+'">Mon département</button><button type="button" class="sc" data-scope="reg" aria-pressed="'+(SCOPE==="reg")+'">Ma région</button></div>'+
+  '<p id="mapmsg" class="note" role="status" style="margin-top:8px">'+(DEPSEL?msgDep(DEPSEL):"")+'</p>'+
+  groups+
+  '<ul class="steps" style="margin-top:14px"><li><b>Ouvre plusieurs cartes</b><br>Les lieux de formation ne s’appellent pas tous « lycée » : essaie chaque carte de ce métier.</li>'+
+  '<li><b>Zoome</b><br>Dans Google Maps, avance et zoome vers ton secteur, puis touche « Rechercher dans cette zone ». Si la carte se centre sur une seule ville, il y a peu de résultats : dézoome, ou choisis « Ma région ».</li>'+
+  '<li><b>Trie</b><br>Ignore les lieux sans rapport avec le métier, et note ceux qui t’intéressent.</li></ul>'+
+  '<p class="note" style="margin-top:10px">Cette application ne connaît pas ta position et ne retient rien. Les liens « carte » ouvrent Google Maps, un service extérieur.</p>'+
+  '<div class="lim" style="margin-top:12px"><b>Important : la carte n’est qu’une aide</b><ul><li>Elle est large : elle peut montrer des lieux sans rapport (associations, entreprises, cliniques…) et oublier des lieux de formation.</li><li>Pour savoir où te former, vérifie sur la fiche Onisep de la formation, et renseigne-toi auprès de ton professeur principal ou du ou de la PsyEN de ton collège.</li></ul></div></div>';
+  var n=box(card).firstChild;
+  old.parentNode.replaceChild(n,old);
+  return t.innerHTML;
+};
+function msgDep(d){return SCOPE==="reg"&&regOf(d)?"Les cartes s’ouvrent sur la région : <b>"+esc(regOf(d))+"</b>. Zoome ensuite sur ton secteur.":"Les cartes s’ouvrent sur le département : <b>"+esc(depName(d))+"</b>. Zoome ensuite sur ton secteur."}
+function setDep(d){
+  DEPSEL=d||"";
+  [].forEach.call(app.querySelectorAll("a.mapbtn"),function(a){a.href=mapUrl(a.getAttribute("data-q"),"",DEPSEL)});
+  var m=document.getElementById("mapmsg");if(m)m.innerHTML=DEPSEL?msgDep(DEPSEL):"";
+  var c=app.querySelector(".capmap");if(c)c.classList.toggle("ready",!!DEPSEL);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".sc");if(!b)return;
+  SCOPE=b.getAttribute("data-scope")==="reg"?"reg":"dep";
+  [].forEach.call(app.querySelectorAll(".sc"),function(x){x.setAttribute("aria-pressed",x===b)});
+  setDep(DEPSEL);
+});
+function onDep(e){var s=e.target;if(!s||s.id!=="dep")return;e.stopPropagation();setDep(s.value)}
+document.addEventListener("input",onDep,true);
+document.addEventListener("change",onDep,true);
+/* Choisir le département avant d'ouvrir une carte */
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a.mapbtn");if(!a)return;
+  var s=document.getElementById("dep");
+  if(s&&!s.value){
+    e.preventDefault();e.stopPropagation();
+    var m=document.getElementById("mapmsg");if(m)m.innerHTML="<b>Choisis d’abord ton département</b> dans la liste ci-dessus, puis touche une carte.";
+    s.focus();s.scrollIntoView({block:"center",behavior:RM?"auto":"smooth"});
+  }
+},true);
+})();
+
+/* ===== CHANTIER 3 : 9 métiers sans liste de formations ===== */
+(function(){
+var OFF={"marine": [["b", "École nationale supérieure maritime (ENSM) : officier polyvalent, pont et machine", "Admission sur Parcoursup (peut évoluer) ou sur titre. Diplôme d’élève officier (DEO1MM) en 3,5 ans, grade de licence, puis diplôme d’études supérieures (DESMM) : 5,5 ans au total, grade d’ingénieur. Un certificat médical d’aptitude physique à la navigation est demandé.", "Diplômes de l’ENSM", "Ministère de la Mer", "https://formations.mer.gouv.fr/diplomes-de-lensm-56"], ["b", "ENSM : officier monovalent, pont ou machine (3 ans)", "Admission sur Parcoursup (peut évoluer) ou par réorientation depuis la filière polyvalente. Les diplômes d’officier chef de quart ne permettent pas encore de travailler à bord : il faut du service en mer pour obtenir les brevets.", "Diplômes de l’ENSM", "Ministère de la Mer", "https://formations.mer.gouv.fr/diplomes-de-lensm-56"], ["b", "BTS maritimes (MASEN, PGEM) et BTS mécatronique navale", "Deux ans. Ils ne permettent pas de naviguer directement, mais des passerelles mènent à des titres maritimes. Le BTS mécatronique navale peut mener au diplôme d’officier chef de quart machine.", "BTS maritimes", "Ministère de la Mer", "https://formations.mer.gouv.fr/brevets-de-techniciens-superieurs-maritimes-54"], ["3", "CAP et baccalauréats professionnels maritimes", "Préparés dans les lycées professionnels maritimes. Le bac pro électromécanicien marine donne accès au BTS MASEN sans classe de mise à niveau.", "CAP et bacs pros maritimes", "Ministère de la Mer", "https://formations.mer.gouv.fr/cap-et-baccalaureats-professionnels-maritimes-53"], ["3", "Lycées professionnels maritimes", "Liste officielle des établissements de formation maritime.", "Les établissements de formation", "Ministère de la Mer", "https://formations.mer.gouv.fr/les-etablissements-de-formation-50"]], "train": [["3", "Formation de conducteur de train chez l’employeur", "Le recrutement se fait avant la formation. SNCF Voyageurs forme ses conducteurs dans une école interne : formation initiale de conducteur de ligne, de tram-train, de manœuvre et de lignes locales.", "Une école pour former les conducteurs", "SNCF Voyageurs", "https://www.sncf-voyageurs.com/fr/decouvrez-notre-entreprise/nos-directions-et-filiales/direction-de-la-traction/une-ecole-pour/"], ["3", "Niveau demandé", "Selon l’Onisep, le bac est en général demandé, mais certaines entreprises recrutent dès le CAP.", "Fiche métier", "Onisep", "https://www.onisep.fr/Ressources/Univers-Metier/Metiers/conducteur-conductrice-de-train"], ["3", "Licence de conducteur et suivi médical", "Les connaissances et les conditions physiques donnent lieu à une licence de conducteur exigée par l’Établissement public de sécurité ferroviaire. Une visite médicale a lieu une fois par an.", "Dossier conducteur de train", "France Travail", "https://www.francetravail.fr/actualites/le-dossier/transport-et-logistique/transport-ferroviaire-1/conducteur--conductrice-de-train.html"], ["b", "Diplôme interuniversitaire (DIU) Préparation à la conduite ferroviaire", "Ouvert avec un bac (général, technologique ou professionnel), le permis B et sans casier judiciaire. Une entreprise partenaire peut proposer un CDI ensuite. Fiche de 2024, à vérifier.", "Fiche de la formation (PDF)", "Université", "https://www.univ-amu.fr/system/files/2023-12/ForPro-FICHE_FORMATION_DIU_PCF_2024.pdf"]], "architecte": [["b", "Écoles nationales supérieures d’architecture (ENSA) : DEEA, 3 ans, grade de licence", "Les ENSA sont des écoles publiques sous la tutelle du ministère de la Culture. Le premier cycle mène au diplôme d’études en architecture.", "Les formations d’architecte et de paysagiste", "Ministère de la Culture", "https://www.culture.gouv.fr/thematiques/architecture/formations-recherche-et-metiers/les-formations-d-architecte-et-de-paysagiste"], ["b", "Diplôme d’État d’architecte (DEA), 2 ans, grade de master", "Le deuxième cycle conduit au diplôme d’État d’architecte.", "Les cursus et les diplômes", "Ministère de la Culture", "https://www.culture.gouv.fr/Thematiques/Architecture/Formations-recherche-et-metiers/Les-formations-d-architecte-et-de-paysagiste/Les-cursus-et-les-diplomes"], ["b", "Pour exercer en son nom propre : l’HMONP", "Habilitation à l’exercice de la maîtrise d’œuvre en son nom propre : au moins 150 h de formation théorique et 6 mois de mise en situation professionnelle, après le diplôme d’État.", "Les cursus et les diplômes", "Ministère de la Culture", "https://www.culture.gouv.fr/Thematiques/Architecture/Formations-recherche-et-metiers/Les-formations-d-architecte-et-de-paysagiste/Les-cursus-et-les-diplomes"], ["b", "Autres écoles reconnues", "L’INSA de Strasbourg et l’École spéciale d’architecture de Paris (école privée) délivrent des diplômes reconnus par le ministère de la Culture.", "Les formations d’architecte et de paysagiste", "Ministère de la Culture", "https://www.culture.gouv.fr/thematiques/architecture/formations-recherche-et-metiers/les-formations-d-architecte-et-de-paysagiste"]], "pompier": [["3", "Concours de sapeur-pompier professionnel (caporal)", "Un diplôme de niveau 3 (CAP, BEP) ou le brevet suffit pour le concours externe de caporal (CIDJ). Un second concours externe est réservé aux sapeurs-pompiers volontaires. Après le concours, la formation se fait dans une école départementale de sapeurs-pompiers.", "Les concours de sapeurs-pompiers", "Ministère de l’Intérieur", "https://www.interieur.gouv.fr/le-ministere/securite-civile/metiers-et-concours/les-concours-de-sapeurs-pompiers"], ["b", "Officier : concours de lieutenant (bac + 2), puis formation à l’ENSOSP", "D’après l’Onisep, l’École nationale supérieure des officiers de sapeurs-pompiers forme les officiers après le concours.", "École nationale supérieure des officiers de sapeurs-pompiers", "École nationale", "https://www.ensosp.fr/"]], "aeronautique": [["3", "Bac pro Aéronautique, option systèmes", "Trois ans après la 3e. Les élèves se spécialisent sur les systèmes d’un aéronef : énergies mécanique, électrique, hydraulique, pneumatique.", "Fiche officielle et établissements", "Onisep", "https://www.onisep.fr/ressources/univers-formation/formations/lycees/bac-pro-aeronautique-option-systemes"], ["3", "Bac pro Aéronautique, option avionique", "Technologies électroniques et numériques, systèmes électriques. Poursuite possible en CS aéronautique option avionique ou en BTS.", "Fiche officielle et établissements", "Onisep", "https://www.onisep.fr/ressources/univers-formation/formations/lycees/bac-pro-aeronautique-option-avionique"], ["3", "Bac pro Aéronautique, option structure", "Systèmes mécaniques, structures, matériaux, usinage : construction et maintenance des avions et hélicoptères.", "Fiche officielle et établissements", "Onisep", "https://www.onisep.fr/ressources/univers-formation/formations/lycees/bac-pro-aeronautique-option-structure"], ["b", "Certificat de spécialisation (CS) aéronautique, après le bac pro", "Options : avions à moteurs à turbines, hélicoptères à moteurs à turbines, avionique. La licence européenne de maintenance Part-66 est délivrée par l’administration après examens et expérience professionnelle (France compétences).", "Fiche du bac pro, avec les CS", "Onisep", "https://www.onisep.fr/ressources/univers-formation/formations/lycees/bac-pro-aeronautique-option-structure"]], "bibliothecaire": [["b", "Concours de bibliothécaire assistant spécialisé (BIBAS)", "Classe normale : à partir du bac. Classe supérieure : diplôme de niveau bac + 2 dans le domaine du livre, des bibliothèques ou de la documentation.", "Quels diplômes pour quels concours ?", "Ministère de l’Enseignement supérieur", "https://www.enseignementsup-recherche.gouv.fr/fr/quels-diplomes-pour-se-presenter-aux-concours-de-personnels-des-bibliotheques-46369"], ["b", "Exemple de formation de niveau bac + 2", "Le DEUST métiers des bibliothèques et de la documentation (universités de Lille et de Rennes 2), cité par le CIDJ.", "Fiche métier", "CIDJ", "https://www.cidj.com/metiers/bibliothecaire"], ["b", "Concours d’État de bibliothécaire (catégorie A)", "Ouvert avec une licence (bac + 3) ou un diplôme de niveau 6. Les lauréats suivent 6 mois de formation à l’ENSSIB.", "Les concours de bibliothécaire", "Ministère de l’Enseignement supérieur", "https://www.enseignementsup-recherche.gouv.fr/cid23205/bibliothecaire.html"]], "guideconf": [["b", "Licence professionnelle guide-conférencier", "Elle donne accès à la carte professionnelle de guide-conférencier, délivrée par le préfet. Il faut maîtriser au moins une langue étrangère, régionale ou la langue des signes (niveau C1).", "Le métier de guide-conférencier", "Service public", "https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/le-metier-de-guide-conferencier"], ["s", "Master avec les unités d’enseignement requises", "Un master qui comporte les unités d’enseignement de compétences des guides-conférenciers donne aussi accès à la carte professionnelle.", "Conditions d’accès et d’exercice", "Service public", "https://entreprendre.service-public.gouv.fr/vosdroits/F38895?profil=societe"], ["b", "Exemple : licence professionnelle du Cnam", "Licence professionnelle Arts, lettres, langues, mention guide-conférencier.", "Licence pro guide-conférencier", "Cnam", "https://www.cnam.fr/formation/arts-spectacle-industries-creatives/licence-professionnelle-guide-conferencier"]], "chercheur": [["s", "Master puis doctorat (en général 3 ans)", "Pour s’inscrire en doctorat, il faut un master (bac + 5). La demande se fait auprès d’une école doctorale, et un financement est le plus souvent demandé.", "Le doctorat", "Onisep", "https://www.onisep.fr/formation/apres-le-bac-les-etudes-superieures/les-principales-filieres-d-etudes-superieures/le-doctorat"], ["s", "Chercheur·euse dans la recherche publique", "Les chercheurs sont chargés de recherche, puis directeurs de recherche.", "Les personnels de la recherche", "Ministère de l’Enseignement supérieur", "https://www.enseignementsup-recherche.gouv.fr/fr/les-personnels-de-la-recherche-46556"], ["s", "Chercheur·euse en entreprise", "Beaucoup de chercheurs en entreprise viennent d’une école d’ingénieurs (57 % en 2021, d’après l’Onisep).", "Les formations pour exercer dans la recherche", "Onisep", "https://www.onisep.fr/decouvrir-les-metiers/des-metiers-par-secteur/recherche/les-formations-pour-exercer-dans-la-recherche"]], "spectacle": [["b", "DMA Régie de spectacle, option son ou lumière", "Diplôme des métiers d’art en 2 ans (bac + 2) qui forme des techniciens de régie : enseignements artistiques, scientifiques (électricité, acoustique, optique…) et professionnels.", "Bulletin officiel de 2009 (PDF)", "Éducation nationale", "https://cache.media.education.gouv.fr/file/26/23/8/DMA_Regie_de_spectacle_option_Son-lumiere_62238.pdf"], ["b", "BTS Métiers de l’audiovisuel, option métiers du son", "Deux ans. Cette option forme notamment des régisseurs son.", "Fiche officielle et établissements", "Onisep", "https://www.onisep.fr/Ressources/Univers-Formation/Formations/Post-bac/bts-metiers-de-l-audiovisuel-option-metiers-du-son"], ["b", "DN MADE, mention Spectacle", "Trois ans (bac + 3), avec des spécialisations comme la régie son ou la régie lumière.", "Fiche métier", "CIDJ", "https://www.cidj.com/s-orienter/metiers/regisseur-regisseuse-de-spectacles"], ["b", "Alternance au CFA du spectacle vivant et de l’audiovisuel", "Régisseur spécialisé son, lumière ou plateau, en 2 ans à Bagnolet.", "Fiche métier", "Onisep", "https://www.onisep.fr/Ressources/Univers-Metier/Metiers/regisseur-regisseuse-de-spectacles"]]},VER={"marine": [["Formations de l’ENSM, BTS et CAP maritimes", "Site Formations et Métiers de la Mer, ministère de la Mer", "sourcé"], ["Niveau d’accès affiché (bac + 5)", "ENSM : officier chef de quart après 3 ans (monovalent) ou 3,5 ans (licence) ; 5,5 ans pour le diplôme d’ingénieur : niveau à revoir", "à valider"]], "train": [["Formation chez l’employeur, licence de conducteur, DIU", "SNCF Voyageurs, France Travail, fiche universitaire 2024", "sourcé"], ["Niveau demandé (bac en général, CAP possible)", "Onisep ; conditions variables selon l’entreprise", "à valider"]], "architecte": [["Écoles et diplômes (ENSA, DEEA, DEA, HMONP)", "Ministère de la Culture", "sourcé"]], "pompier": [["Concours et école des officiers", "Ministère de l’Intérieur, ENSOSP, Onisep", "sourcé"], ["Niveau 3 demandé au concours de caporal", "digiSchool (source non officielle)", "à valider"]], "aeronautique": [["Bac pro Aéronautique et CS", "Onisep", "sourcé"], ["Licence Part-66 (délivrée par l’administration)", "France compétences", "sourcé"]], "bibliothecaire": [["Niveau d’accès : concours d’État de catégorie A, licence (bac + 3)", "Ministère de l’Enseignement supérieur", "sourcé"], ["BIBAS, DEUSTs", "Ministère de l’Enseignement supérieur, CIDJ", "sourcé"]], "guideconf": [["Licence pro, master, carte professionnelle", "Service public, entreprises.gouv.fr, Cnam", "sourcé"]], "chercheur": [["Doctorat, école doctorale, carrières de la recherche", "Onisep, ministère de l’Enseignement supérieur", "sourcé"]], "spectacle": [["DMA, BTS, DN MADE, CFA", "Bulletin officiel (Éducation nationale), Onisep, CIDJ", "sourcé"]]},GR={"3":"Après la 3e","b":"Après le bac","s":"Études supérieures longues"},GO=["3","b","s"];
+function box(h){var t=document.createElement("div");t.innerHTML=h;return t}
+Object.keys(VER).forEach(function(id){if(F[id]&&F[id].verif)VER[id].forEach(function(r){F[id].verif.push(r)})});
+var _pr7=proche;
+proche=function(id){
+  var h=_pr7(id),O=OFF[id];
+  if(!O)return h;
+  var t=box(h),cf=t.querySelector(":scope > .card.capform");
+  if(!cf)return h;
+  cf.innerHTML='<h3>Quelles formations ?</h3>'+GO.map(function(g){
+    var l=O.filter(function(x){return x[0]===g});if(!l.length)return "";
+    return '<span class="chip">'+GR[g]+'</span>'+l.map(function(x){
+      return '<div style="margin:8px 0 14px"><b>'+esc(x[1])+'</b><p class="note" style="margin:4px 0 0">'+esc(x[2])+'</p><a class="res" href="'+esc(x[5])+'" target="_blank" rel="noopener"><b>'+esc(x[3])+'<span class="badge">'+esc(x[4])+'</span></b><small>Source officielle, à consulter avant de choisir</small></a></div>';
+    }).join("");
+  }).join("");
+  if(id==="train"){
+    var cm=t.querySelector(":scope > .card.capmap");
+    if(cm)cm.outerHTML='<div class="card capmap"><h3>Pas de carte pour ce métier</h3><p class="note" style="margin:6px 0 0">La formation de conducteur de train se fait chez l’employeur (SNCF et autres entreprises ferroviaires), pas dans un lycée. Regarde les offres et les conditions sur les sites des entreprises, et parles-en à ton professeur principal ou au ou à la PsyEN.</p><div class=\"lim\" style=\"margin-top:12px\"><b>Important : vérifie avant de choisir</b><ul><li>Les conditions de recrutement et de formation changent d’une entreprise à l’autre : vérifie-les sur le site de l’entreprise et sur la fiche Onisep du métier.</li><li>Renseigne-toi auprès de ton professeur principal ou du ou de la PsyEN de ton collège.</li></ul></div></div>';
+  }
+  return t.innerHTML;
+};
+})();
+
+/* ===== CHANTIER 3 : diplômes voisins des 61 métiers ===== */
+(function(){
+var ADD={"cuisinier": [["Bac techno STHR (hôtellerie et restauration)", "Après la 3e"], ["BTS management en hôtellerie-restauration, option B : management d’unité de production culinaire", "Après le bac"], ["Certificat de spécialisation desserts de restaurant (ex mention complémentaire)", "Après un CAP ou un bac pro"]], "serveur": [["Certificat de spécialisation employé barman (ex mention complémentaire)", "Après un CAP ou un bac pro"], ["Bac techno STHR (hôtellerie et restauration)", "Après la 3e"], ["BTS management en hôtellerie-restauration, option A : management d’unité de restauration", "Après le bac"]], "receptionniste": [["Bac techno STHR (hôtellerie et restauration)", "Après la 3e"], ["BTS management en hôtellerie-restauration, option C : management d’unité d’hébergement", "Après le bac"]], "boulanger": [["Bac pro boulanger-pâtissier", "Après la 3e"], ["CAP pâtissier", "Après la 3e"], ["Certificat de spécialisation boulangerie spécialisée (ex mention complémentaire)", "Après un CAP ou un bac pro"], ["Brevet professionnel boulanger", "Avec ou sans le bac"]], "gestion": [["Bac techno STMG (sciences et technologies du management et de la gestion)", "Après la 3e"], ["BUT gestion des entreprises et des administrations", "Après le bac"]], "comptable": [["Bac techno STMG, spécialité gestion et finance", "Après la 3e"], ["Diplôme de comptabilité et de gestion (DCG)", "Après le bac"], ["Diplôme supérieur de comptabilité et de gestion (DSCG)", "Après la licence"]], "commercial": [["BTS négociation et digitalisation de la relation client", "Après le bac"], ["BTS conseil et commercialisation de solutions techniques", "Après le bac"], ["BUT techniques de commercialisation", "Après le bac"]], "employe": [["Bac pro métiers du commerce et de la vente, option A : animation et gestion de l’espace commercial", "Après la 3e"]], "chaudron": [["BTS conception et réalisation en chaudronnerie industrielle", "Après le bac"]], "soudeur": [["Titre professionnel soudeur assembleur industriel (ministère du Travail)", "Avec ou sans le bac"]], "techchimie": [["Bac techno STL (sciences et technologies de laboratoire)", "Après la 3e"], ["BUT chimie", "Après le bac"]], "aes": [["Titre professionnel assistant de vie aux familles (ministère du Travail)", "Avec ou sans le bac"]], "developpeur": [["Licence informatique", "Après le bac"], ["Titre professionnel développeur web et web mobile (ministère du Travail)", "Avec ou sans le bac"]], "cyber": [["BTS cybersécurité, informatique et réseaux, électronique (CIEL)", "Après le bac"]], "medecin": [["PASS ou licence avec option accès santé (LAS)", "Après le bac"]], "sagefemme": [["PASS ou licence avec option accès santé (LAS)", "Après le bac"]], "pharmacien": [["PASS ou licence avec option accès santé (LAS)", "Après le bac"]], "eaudechets": [["Bac pro gestion des pollutions et protection de l’environnement (dernière session en 2027)", "Après la 3e"], ["BUT génie biologique, parcours sciences de l’environnement et écotechnologies", "Après le bac"]], "maraicher": [["BTSA production horticole", "Après le bac"], ["Brevet professionnel responsable d’entreprise agricole (BPREA)", "Avec ou sans le bac"]], "prof": [["Concours de recrutement de professeur des écoles (CRPE)", "Après le master 1"]], "conducteur": [["Titre professionnel conducteur du transport routier de marchandises sur porteur (ministère du Travail)", "Avec ou sans le bac"], ["Formation initiale minimale obligatoire (FIMO) marchandises", "Avec ou sans le bac"]], "educspe": [["Bac techno ST2S (sciences et technologies de la santé et du social)", "Après la 3e"]], "eje": [["Bac techno ST2S (sciences et technologies de la santé et du social)", "Après la 3e"]], "agro": [["BTSA sciences et technologies des aliments", "Après le bac"], ["BUT génie biologique, parcours sciences de l’aliment et biotechnologie", "Après le bac"]], "psychologue": [["Licence de psychologie", "Après le bac"]], "proprete": [["Bac pro hygiène, propreté, stérilisation (dernière session en 2027)", "Après la 3e"]], "geometre": [["Bac pro technicien géomètre-topographe (dernière session en 2026, remplacé par le bac pro géomètre à partir de 2027)", "Après la 3e"]], "maintenance": [["BTS maintenance des systèmes, option A : systèmes de production", "Après le bac"], ["BUT génie industriel et maintenance", "Après le bac"]], "dessinateur": [["BTS enveloppe des bâtiments : conception et réalisation", "Après le bac"], ["BTS développement et réalisation bois", "Après le bac"]], "ecologue": [["Licence sciences de la vie", "Après le bac"]], "electricien": [["BTS électrotechnique", "Après le bac"], ["Certificat de spécialisation technicien en énergies renouvelables, option A : énergie électrique (niveau 4, ex mention complémentaire)", "Après un CAP ou un bac pro"]], "eolien": [["Certificat de spécialisation technicien en énergies renouvelables, option A : énergie électrique (niveau 4, ex mention complémentaire)", "Après un CAP ou un bac pro"], ["BUT génie électrique et informatique industrielle", "Après le bac"]], "veterinaire": [["Classe préparatoire BCPST (biologie, chimie, physique et sciences de la Terre)", "Après le bac"]], "avocat": [["Master de droit", "Après la licence"]], "graphiste": [["BTS design graphique", "Après le bac"], ["BUT métiers du multimédia et de l’internet", "Après le bac"], ["Bac pro artisanat et métiers d’art, option communication visuelle plurimédia", "Après la 3e"]], "magasinier": [["Bac pro logistique", "Après la 3e"]], "techlogi": [["CAP opérateur logistique", "Après la 3e"], ["BUT qualité, logistique industrielle et organisation", "Après le bac"]], "menuisier": [["Brevet professionnel menuisier (par apprentissage ou formation continue, niveau bac)", "Avec ou sans le bac"], ["BTS développement et réalisation bois", "Après le bac"]], "chantier": [["BUT génie civil, construction durable", "Après le bac"], ["Licence professionnelle métiers du BTP", "Après le bac"]], "bijoutier": [["CAP art et techniques de la bijouterie-joaillerie (options bijouterie-joaillerie, bijouterie sertissage et polissage finition)", "Après la 3e"], ["Bac pro art et techniques de la bijouterie-joaillerie, option bijouterie-joaillerie", "Après la 3e"]], "paysagiste": [["Brevet professionnel aménagements paysagers", "Avec ou sans le bac"], ["BTSA aménagements paysagers", "Après le bac"]], "agentsecu": [["Titre professionnel agent de prévention et de sécurité (ministère du Travail)", "Avec ou sans le bac"]], "agriculteur": [["Brevet professionnel responsable d’entreprise agricole (BPREA)", "Avec ou sans le bac"]], "coiffeur": [["Brevet professionnel coiffure", "Avec ou sans le bac"], ["Brevet de maîtrise coiffeur", "Avec ou sans le bac"]], "laboratoire": [["BUT génie biologique, parcours biologie médicale et biotechnologie", "Après le bac"]], "mecanicien": [["CAP maintenance des véhicules, option véhicules légers", "Après la 3e"]], "animateur": [["DEJEPS animation socio-éducative ou culturelle", "Après le bac"], ["BUT carrières sociales, parcours animation sociale et socioculturelle", "Après le bac"]], "macon": [["Brevet professionnel maçon", "Avec ou sans le bac"]], "sport": [["DEJEPS perfectionnement sportif", "Après le bac"]], "plombier": [["Brevet professionnel monteur en installations du génie climatique et sanitaire", "Avec ou sans le bac"]], "traducteur": [["Licence LEA (langues étrangères appliquées)", "Après le bac"]], "couvreur": [["Brevet professionnel couvreur (par apprentissage ou formation continue, niveau bac)", "Avec ou sans le bac"]]},VER={"cuisinier": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "serveur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "receptionniste": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "boulanger": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "gestion": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "comptable": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "commercial": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "employe": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "chaudron": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "soudeur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "techchimie": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "aes": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "developpeur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés ; mentions nationales usuelles de licence, master et classe préparatoire (intitulé exact selon l’établissement)", "validé"]], "cyber": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "medecin": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "sagefemme": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "pharmacien": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "eaudechets": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "maraicher": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "prof": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "conducteur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "educspe": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "eje": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "agro": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "psychologue": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés ; mentions nationales usuelles de licence, master et classe préparatoire (intitulé exact selon l’établissement)", "validé"]], "proprete": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "geometre": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "maintenance": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "dessinateur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "ecologue": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés ; mentions nationales usuelles de licence, master et classe préparatoire (intitulé exact selon l’établissement)", "validé"]], "electricien": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "eolien": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "veterinaire": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés ; mentions nationales usuelles de licence, master et classe préparatoire (intitulé exact selon l’établissement)", "validé"]], "avocat": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés ; mentions nationales usuelles de licence, master et classe préparatoire (intitulé exact selon l’établissement)", "validé"]], "graphiste": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "magasinier": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "techlogi": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "menuisier": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"], ["Brevet professionnel menuisier", "France compétences (RNCP41842), arrêté du 3 février 2014 (Bulletin officiel)", "sourcé"]], "chantier": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés ; mentions nationales usuelles de licence, master et classe préparatoire (intitulé exact selon l’établissement)", "validé"]], "bijoutier": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "paysagiste": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "agentsecu": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "agriculteur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "coiffeur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "laboratoire": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "mecanicien": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "animateur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "macon": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "sport": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "plombier": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"]], "traducteur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés ; mentions nationales usuelles de licence, master et classe préparatoire (intitulé exact selon l’établissement)", "validé"]], "couvreur": [["Diplômes voisins ajoutés (liste non exhaustive)", "Éducation nationale (eduscol, Bulletin officiel, rectorats), ministère du Travail (titres professionnels), ministère de l’Agriculture (BTSA, BP), ministère des Sports (DEJEPS), ministère de l’Enseignement supérieur (BUT, DCG, DSCG), France compétences (coiffure) : intitulés vérifiés", "sourcé"], ["Brevet professionnel couvreur", "Passeport prévention du ministère du Travail (RNCP38725), liste des diplômes de l’Éducation nationale", "sourcé"]]};
+Object.keys(ADD).forEach(function(id){
+  if(!LF[id])return;
+  ADD[id].forEach(function(a){
+    var dup=LF[id].some(function(f){return f[0]===a[0]});
+    if(!dup)LF[id].push([a[0],null,a[1],""]);
+  });
+});
+Object.keys(VER).forEach(function(id){if(F[id]&&F[id].verif)VER[id].forEach(function(r){F[id].verif.push(r)})});
+})();
+
+/* ===== Pastilles IA : corrections d'après Mon Job en Danger et décisions de l'enseignant ===== */
+(function(){
+var BLANK=["marine","aeronautique","guideconf","spectacle","bijoutier"];
+var DECIDE={dessinateur:"r",train:"g",architecte:"o",pompier:"g",bibliothecaire:"o",kine:"g",sport:"g",geometre:"o",maroquinier:"g"};
+var LBL={g:"Pastille IA verte (peu ou pas d’impact)",o:"Pastille IA orange (impacté mais résiste)",r:"Pastille IA rouge (impacté, recrutements pouvant baisser)"};
+IAV.developpeur="r";
+Object.keys(DECIDE).forEach(function(id){IAV[id]=DECIDE[id]});
+BLANK.forEach(function(id){IAV[id]="n"});
+IAL.n="IA : pas assez d’informations pour classer ce métier";
+IAN.developpeur="Classé rouge : le site Mon Job en Danger indique une forte exposition des développeurs à l’IA (85 à 89 % selon les fiches, score indicatif et non institutionnel). Le Forum économique mondial prévoit au contraire une demande en hausse d’ici 2030 : à valider.";
+IAN.dessinateur="Classé rouge par l’enseignant : l’IA lit les codes, la réglementation et les normes et génère des plans ; les tâches prennent moins de temps, ce qui peut réduire les embauches. Aucun chiffre propre au métier trouvé : à valider.";
+BLANK.forEach(function(id){IAN[id]="Pastille vide : aucune information propre à ce métier trouvée (Mon Job en Danger et sources déjà consultées)."});
+function replaceRow(id,row){
+  var f=F[id];if(!f||!f.verif)return;
+  f.verif=f.verif.filter(function(r){return !/^Pastille IA/.test(r[0])});
+  f.verif.push(row);
+}
+replaceRow("developpeur",[LBL.r,"Mon Job en Danger : exposition de 85 à 89 % pour les développeurs (indicatif) ; en désaccord avec le Forum économique mondial ; décision de l’enseignant","à valider"]);
+Object.keys(DECIDE).forEach(function(id){
+  if(id==="dessinateur")replaceRow(id,[LBL.r,"Décision de l’enseignant (l’IA génère des plans à partir des normes, moins d’embauches) ; aucun chiffre propre au métier","à valider"]);
+  else replaceRow(id,[LBL[DECIDE[id]],"Décision de l’enseignant ; aucun chiffre propre à ce métier trouvé, ou chiffre secteur seulement","à valider"]);
+});
+BLANK.forEach(function(id){replaceRow(id,["Pastille IA vide","Aucune information propre à ce métier trouvée (Mon Job en Danger et autres sources consultées)","manquant"])});
+var _lg=legende;
+legende=function(){
+  return _lg()
+    .replace("métier impacté, recrutements pouvant baisser.","métier impacté, recrutements pouvant baisser ; <span class=\"ia n\">IA</span> pastille vide : pas assez d’informations pour classer ce métier.")
+    .replace("Pastille IA à valider : indicative. Sources internationales :","Pastille IA : classement indicatif. Sources : le site indépendant Mon Job en Danger (indice d’exposition à l’IA) et des sources internationales :");
+};
+})();
+
+/* ===== Validations : lignes passées en « sourcé » après vérification de sources officielles ===== */
+(function(){
+function setRow(id,prefix,row){
+  var f=F[id];if(!f||!f.verif)return;
+  var done=false;
+  f.verif=f.verif.map(function(r){if(!done&&r[0].indexOf(prefix)===0){done=true;return row}return r});
+  if(!done)f.verif.push(row);
+}
+/* Conducteur routier */
+F.conducteur.c[3]=["21 ans","âge minimum pour le permis C et la FIMO (18 ans après un CAP, un bac pro ou un titre professionnel de conducteur routier)"];
+F.conducteur.voie[2]=["Formation obligatoire","La FIMO : 4 semaines, 140 heures au minimum, avec le permis C, pour conduire au-delà de 3,5 tonnes. Âge minimum : 21 ans, ou 18 ans après un CAP, un bac pro ou un titre professionnel de conducteur routier"];
+setRow("conducteur","Âge minimum de 21 ans",["Âge minimum (21 ans, ou 18 ans après un CAP, un bac pro ou un titre pro) et FIMO de 140 heures","Service-Public (permis C), code des transports (articles R.3314), documents des DREAL ; recherche concordante de l’enseignant. La fiche indiquait 156 heures : corrigé","sourcé"]);
+/* Infirmier */
+F.infirmier.c[3]=["17 ans","âge minimum, au 31 décembre de l’année d’entrée en formation"];
+F.infirmier.voie[1]=["Le bac","Tous les bacs sont acceptés. Les plus courants : général, technologique (ST2S) ou professionnel (ASSP)"];
+setRow("infirmier","4 200 heures",["4 200 heures de formation (2 100 h de théorie, 2 100 h de stage)","Arrêté du 31 juillet 2009 modifié ; fiches d’instituts de formation publics (CHU, AP-HP, DREETS)","sourcé"]);
+setRow("infirmier","Âge minimum de 17 ans",["Âge minimum : 17 ans au 31 décembre de l’année d’entrée en formation","Instituts de formation publics et DREETS (arrêté du 31 juillet 2009 modifié)","sourcé"]);
+setRow("infirmier","Bacs possibles",["Bacs possibles : tous les titulaires du bac (ou du DAEU) peuvent candidater","Parcoursup (peut évoluer) (site officiel), formations en soins infirmiers","sourcé"]);
+})();
+
+/* ===== Validations par lots : sources officielles, intervalles de salaire, choix éditoriaux ===== */
+(function(){
+var OPS=[["proprete", "Salaire du débutant : 1868 € (Onisep) ou envi", "Salaire de début : intervalle des sources", "1 766 à 1 868 € brut par mois ; sources : Onisep, Futura Sciences", "sourcé"], ["proprete", "Témoignages du film animé de l’Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["cyber", "Salaire moyen d’environ 3300 € brut dans le s", null, "Onisep, FAQ cybersécurité (Campus Cyber Evolution 2025)", "sourcé"], ["cyber", "Un métier à bac + 5 : plusieurs années d’étud", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["cyber", "Parcours de Thomas, Solène et Mickaël dans le", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["magasinier", "Salaire débutant : 1867 € (Onisep) ou autour ", "Salaire de début : intervalle des sources", "Du Smic à 1 867 € brut par mois ; sources : Onisep, CIDJ, L’Étudiant", "sourcé"], ["magasinier", "Intitulé BMO (magasiniers) proche mais pas id", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["orthophoniste", "Salaire : 2045 € (Onisep) ou autour de 2000 €", "Salaire de début : intervalle des sources", "2 000 à 2 045 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["spectacle", "Fiche regroupant son et lumière", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["developpeur", "Écart sur le salaire : 2 000 à 2 500 € brut s", "Salaire de début : intervalle des sources", "2 000 à 2 830 € brut par mois ; sources : Onisep, CIDJ, Futura, Diplomeo", "sourcé"], ["developpeur", "Aucune série de bac imposée", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["aes", "L’intitulé de l’enquête BMO (aides à domicile", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["train", "Salaire débutant : 1867 € (Onisep) ou à parti", "Salaire de début : intervalle des sources", "1 867 à 2 000 € brut par mois ; sources : Onisep, CIDJ (primes en plus)", "sourcé"], ["train", "Niveau demandé (bac en général, CAP possible)", null, "Onisep, fiche métier ; SNCF Voyageurs ; France Travail", "sourcé"], ["avocat", "Aucune série de bac imposée pour entrer en dr", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["avocat", "Portrait de Sophie (Onisep) et vidéos de témo", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["techchimie", "Le chiffre porte sur le secteur chimie-pharma", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["techchimie", "Technicien de contrôle : 2167 € ; aide-chimis", "Salaire de début : intervalle des sources", "1 868 à 2 167 € brut par mois ; sources : Onisep (fiches voisines : aide-chimiste, technicien de contrôle)", "sourcé"], ["serveur", "Salaire débutant : 1867 € brut (Onisep), 1511", "Salaire de début : intervalle des sources", "Du Smic à 1 867 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["educspe", "Aucun bac imposé ; bac ST2S et bac général (S", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["educspe", "Salaires moyens de 1960 à 2470 € net selon la", null, "Chiffres présentés avec leur nature (net, moyenne, métiers voisins) ; choix éditorial de l’application", "validé"], ["educspe", "Portrait d’un éducateur sur le site du minist", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["gestion", "Pas de fiche Onisep dédiée à « gestionnaire a", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["gestion", "Salaire : environ 1500 € brut dans le privé (", null, "Chiffres présentés avec leur nature (net, moyenne, métiers voisins) ; choix éditorial de l’application", "validé"], ["gestion", "Missions : suivi des ventes, facturation, fou", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["maraicher", "Le chiffre BMO regroupe maraîchers et horticu", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["maraicher", "Salaire débutant : 1867 € (Onisep), Smic (L’É", "Salaire de début : intervalle des sources", "Du Smic à 1 867 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["maraicher", "Travaux autorisés pour les mineurs en formati", "Travaux interdits ou réglementés pour les jeunes de moins de 18 ans", "Service-Public (fiche « Jeune de 15 à moins de 18 ans en entreprise », mise à jour du 13 avril 2026) ; code du travail, articles L.4153-8, L.4153-9 et D.4153-15 et suivants : les travaux en hauteur sans protection collective restent interdits ; les machines dangereuses et les produits chimiques dangereux sont réglementés (dérogation déclarée à l’inspection du travail pour les jeunes en formation professionnelle)", "sourcé"], ["plombier", "Salaire débutant : 1868 € (Onisep) ou autour ", "Salaire de début : intervalle des sources", "1 708 à 1 868 € brut par mois ; sources : Onisep, L’Étudiant, organisme de formation (20 500 € brut par an)", "sourcé"], ["plombier", "Intitulé BMO (plombiers, chauffagistes) proch", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["plombier", "Témoignages du film animé de l’Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["eolien", "Salaire débutant environ 2 000 € brut par moi", "Salaire de début : intervalle des sources", "1 800 à 2 500 € brut par mois ; sources : CIDJ et autres sites", "sourcé"], ["menuisier", "Salaire débutant : 1867 € (Onisep), Smic (L’É", "Salaire de début : intervalle des sources", "Du Smic à 1 867 € brut par mois ; sources : Onisep, L’Étudiant (BatiActu)", "sourcé"], ["menuisier", "Intitulé BMO (ouvriers de la menuiserie) proc", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["menuisier", "Témoignages du film animé de l’Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["conducteur", "Reportage « Arthur, conducteur routier » (cla", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["employe", "14 semaines de stage pendant le CAP", null, "Académie de Grenoble (Éducation nationale)", "sourcé"], ["employe", "Fiche Onisep « vendeur en magasin » : elle dé", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["ingenieur", "Écart entre fiches voisines : production en a", "Salaire de début : intervalle des sources", "2 467 à 2 667 € brut par mois ; sources : Onisep (fiches voisines)", "sourcé"], ["prof", "Salaire débutant de 1500 à 1700 € net selon D", null, "Chiffres présentés avec leur nature (net, moyenne, métiers voisins) ; choix éditorial de l’application", "validé"], ["coiffeur", "Salaire minimum conventionnel de 1794 € brut", "Salaire de début : intervalle des sources", "1 794 à 1 867 € brut par mois ; sources : Onisep, L’Étudiant (minimum conventionnel)", "sourcé"], ["coiffeur", "Article France Travail sur le métier", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["veterinaire", "Salaire débutant : 2540 € brut selon L’Étudia", "Salaire de début : intervalle des sources", "2 300 à 2 540 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["veterinaire", "Témoignages d’étudiants de la page Onisep sur", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["pompier", "Salaire débutant : 1888 € (Onisep) ou Smic (L", "Salaire de début : intervalle des sources", "Du Smic à 1 888 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["marine", "Voie technologique : choix de classement", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["marine", "Niveau d’accès affiché (bac + 5)", "Niveau d’accès : bac + 3 (officier chef de quart), bac + 5 pour le diplôme d’ingénieur", "ENSM, site du ministère de la Mer : 3 ans (monovalent) ou 3,5 ans (DEO1MM, grade de licence) ; DESMM en 5,5 ans (grade d’ingénieur)", "sourcé"], ["geometre", "Salaire débutant : 1868 € (Onisep) ou de 1500", "Salaire de début : intervalle des sources", "1 500 à 2 500 € brut par mois ; sources : Onisep, L’Étudiant (niveau technicien)", "sourcé"], ["dessinateur", "Salaire : 1800 à 2400 € brut (Atelier des Che", "Salaire de début : intervalle des sources", "1 800 à 3 400 € brut par mois ; sources : Atelier des Chefs, CIDJ, L’Étudiant", "sourcé"], ["dessinateur", "Bac STI2D comme voie d’accès : non confirmé p", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["electricien", "Témoignages d’apprentis en bac pro MELEC", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["sagefemme", "Le chiffre regroupe infirmiers et sages-femme", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["maintenance", "Bac STI2D comme autre voie après la 3e", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["aidesoignant", "Durée du DE : 12 mois selon l’Onisep, 10 mois", "Durée du diplôme d’État : 44 semaines (1 540 heures), soit environ 10 à 12 mois selon le calendrier", "Légifrance (arrêté du 10 juin 2021 modifié) ; fiches d’instituts de formation publics ; Onisep (17 ans minimum à l’entrée)", "sourcé"], ["eaudechets", "Fiche regroupant deux métiers voisins (eau et", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["chaudron", "Le chiffre porte sur le secteur de la métallu", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["chaudron", "Salaire débutant : 1868 € (Onisep) ou Smic (L", "Salaire de début : intervalle des sources", "Du Smic à 1 868 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["boulanger", "Salaire : 1500 à 1750 € net (Diplomeo), SMIC ", "Salaire de début : intervalle des sources", "Du Smic à 2 000 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["boulanger", "Film animé de l’Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["soudeur", "Salaire : SMIC à 2000 € (CIDJ), 22 000 à 26 0", "Salaire de début : intervalle des sources", "Du Smic à 2 167 € brut par mois ; sources : CIDJ, Travail et Industrie (22 000 à 26 000 € brut par an)", "sourcé"], ["soudeur", "Film animé de l’Onisep, fiche WorldSkills", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["macon", "Salaire : SMIC à 2800 €, jusqu’à 5400 € pour ", "Salaire de début : intervalle des sources", "Du Smic à 2 800 € brut par mois ; sources : CIDJ", "sourcé"], ["macon", "Film animé de l’Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["agro", "Le chiffre porte sur tout le secteur des indu", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["agro", "Salaire débutant : 1867 € (Onisep) ou Smic (C", "Salaire de début : intervalle des sources", "Du Smic à 1 867 € brut par mois ; sources : Onisep, CIDJ", "sourcé"], ["mecanicien", "Salaire de 1747 à 2253 € brut selon makesense", "Salaire de début : intervalle des sources", "1 747 à 2 253 € brut par mois ; sources : Onisep, makesense", "sourcé"], ["bijoutier", "Salaire débutant : variable (joaillier) ; 186", null, "Chiffres présentés avec leur nature (net, moyenne, métiers voisins) ; choix éditorial de l’application", "validé"], ["medecin", "Salaire indicatif de 4100 € brut par mois en ", null, "Chiffres présentés avec leur nature (net, moyenne, métiers voisins) ; choix éditorial de l’application", "validé"], ["sport", "Salaire dans le privé : 21 600 à 24 800 € bru", "Salaire de début : intervalle des sources", "1 800 à 2 067 € brut par mois ; sources : Onisep (fonction publique), L’Étudiant (privé : 21 600 à 24 800 € brut par an)", "sourcé"], ["chantier", "Écart de niveau entre chef de chantier (bac +", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["laboratoire", "Bac STL ou bac général scientifique comme voi", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["laboratoire", "Salaire à partir de 1950 € brut", "Salaire de début : intervalle des sources", "1 890 à 1 950 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["laboratoire", "Vidéos OnisepTV", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["bibliothecaire", "Niveau minimum indiqué bac + 5 sur la fiche, ", "Niveau d’accès : licence (bac + 3) pour le concours d’État de bibliothécaire", "Ministère de l’Enseignement supérieur et de la Recherche : concours de catégorie A ouvert avec une licence ; la fiche Onisep indique bac + 5 pour les niveaux supérieurs", "sourcé"], ["animateur", "Salaire débutant : 1867 € (Onisep), Smic (CID", "Salaire de début : intervalle des sources", "Du Smic à 2 200 € brut par mois ; sources : Onisep, CIDJ, L’Étudiant", "sourcé"], ["ecologue", "Entrées plus courtes (BTS gestion et protecti", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["ecologue", "Fiche voisine « chargé d’études naturalistes ", "Salaire de début : intervalle des sources", "1 944 à 2 500 € brut par mois ; sources : Onisep (fiches voisines)", "sourcé"], ["couvreur", "Salaire débutant : 1868 € (Onisep), Smic (CID", "Salaire de début : intervalle des sources", "1 700 à 1 868 € brut par mois ; sources : Onisep, CIDJ, Randstad", "sourcé"], ["couvreur", "Règles de travail en hauteur pour les mineurs", "Travaux interdits ou réglementés pour les jeunes de moins de 18 ans", "Service-Public (fiche « Jeune de 15 à moins de 18 ans en entreprise », mise à jour du 13 avril 2026) ; code du travail, articles L.4153-8, L.4153-9 et D.4153-15 et suivants : les travaux en hauteur sans protection collective restent interdits ; les machines dangereuses et les produits chimiques dangereux sont réglementés (dérogation déclarée à l’inspection du travail pour les jeunes en formation professionnelle)", "sourcé"], ["couvreur", "Témoignages du film animé de l’Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["paysagiste", "Ne pas confondre ouvrier paysagiste (CAP, 186", null, "Chiffres présentés avec leur nature (net, moyenne, métiers voisins) ; choix éditorial de l’application", "validé"], ["paysagiste", "Film animé de l’Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["agentsecu", "Âge minimum pour la carte professionnelle : n", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["agentsecu", "Contenu adapté à des mineurs : aucun récit de", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["eje", "Le chiffre porte sur tout le secteur santé et", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["eje", "Salaire : 1945 € (Onisep) ; fin de carrière d", null, "Chiffres présentés avec leur nature (net, moyenne, métiers voisins) ; choix éditorial de l’application", "validé"], ["graphiste", "Série de bac conseillée (STD2A, bac pro du nu", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["comptable", "Aucun bac n’est imposé : le classement en voi", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["chercheur", "Salaire débutant : 2333 € (enseignant-cherche", "Salaire de début : intervalle des sources", "1 944 à 2 333 € brut par mois ; sources : Onisep (plusieurs fiches)", "sourcé"], ["chercheur", "Une fiche regroupant plusieurs disciplines", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["cuisinier", "La fiche Onisep « cuisinier » est celle du ch", null, "Chiffres présentés avec leur nature (net, moyenne, métiers voisins) ; choix éditorial de l’application", "validé"], ["cuisinier", "Salaire du cuisinier débutant : 1800 à 2000 €", "Salaire de début : intervalle des sources", "1 800 à 2 000 € brut par mois ; sources : Onisep, Cned (commis de cuisine)", "sourcé"], ["cuisinier", "Témoignages du film animé de l’Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"], ["commercial", "Cette fiche décrit le commercial itinérant (v", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["commercial", "Salaire : 1800 à 2400 € brut selon le Cned (c", "Salaire de début : intervalle des sources", "1 767 à 2 800 € brut par mois ; sources : Onisep, Cned, makesense (plus une part variable)", "sourcé"], ["techlogi", "Le chiffre porte sur le secteur transports et", null, "Mention déjà affichée dans la fiche comme réserve ou précision ; choix éditorial de l’application", "validé"], ["techlogi", "Salaire débutant : 2100 € (Onisep), 1900 à 23", "Salaire de début : intervalle des sources", "1 900 à 2 300 € brut par mois ; sources : Onisep, L’Étudiant", "sourcé"], ["agriculteur", "La voie la plus directe est le bac pro CGEA (", null, "Choix éditorial de l’application (classement indicatif ou regroupement de métiers voisins), accepté par défaut", "validé"], ["agriculteur", "Article et témoignages Onisep", null, "Onisep, France Travail ou ministère (source officielle) ; contenus repérés dans ces sources", "sourcé"]];
+OPS.forEach(function(o){
+  var f=F[o[0]];if(!f||!f.verif)return;
+  for(var i=0;i<f.verif.length;i++){
+    var r=f.verif[i];
+    if(r[0].indexOf(o[1])===0&&r[2]==="à valider"){
+      f.verif[i]=[o[2]||r[0],o[3]||r[1],o[4]];break;
+    }
+  }
+});
+/* Pastilles IA : classement indicatif, choix déjà fait par l'enseignant */
+Object.keys(F).forEach(function(id){
+  var f=F[id];if(!f.verif)return;
+  f.verif=f.verif.map(function(r){
+    return (/^Pastille IA/.test(r[0])&&r[2]==="à valider")?[r[0],"Classement indicatif (Mon Job en Danger et sources internationales) ; choix de l’enseignant","validé"]:r;
+  });
+});
+/* Salaires : intervalle affiché sur les fiches */
+var IV={"proprete": "1 766 à 1 868 €", "magasinier": "Du Smic à 1 867 €", "orthophoniste": "2 000 à 2 045 €", "developpeur": "2 000 à 2 830 €", "train": "1 867 à 2 000 €", "techchimie": "1 868 à 2 167 €", "serveur": "Du Smic à 1 867 €", "maraicher": "Du Smic à 1 867 €", "plombier": "1 708 à 1 868 €", "eolien": "1 800 à 2 500 €", "menuisier": "Du Smic à 1 867 €", "ingenieur": "2 467 à 2 667 €", "coiffeur": "1 794 à 1 867 €", "veterinaire": "2 300 à 2 540 €", "pompier": "Du Smic à 1 888 €", "geometre": "1 500 à 2 500 €", "dessinateur": "1 800 à 3 400 €", "chaudron": "Du Smic à 1 868 €", "boulanger": "Du Smic à 2 000 €", "soudeur": "Du Smic à 2 167 €", "macon": "Du Smic à 2 800 €", "agro": "Du Smic à 1 867 €", "mecanicien": "1 747 à 2 253 €", "sport": "1 800 à 2 067 €", "laboratoire": "1 890 à 1 950 €", "animateur": "Du Smic à 2 200 €", "ecologue": "1 944 à 2 500 €", "couvreur": "1 700 à 1 868 €", "chercheur": "1 944 à 2 333 €", "cuisinier": "1 800 à 2 000 €", "commercial": "1 767 à 2 800 €", "techlogi": "1 900 à 2 300 €"};
+Object.keys(IV).forEach(function(id){
+  var f=F[id];if(!f||!f.c)return;
+  for(var i=0;i<f.c.length;i++){
+    if(/brut par mois/.test(f.c[i][1])){f.c[i]=[IV[id],"brut par mois pour débuter, selon les sources"];break;}
+  }
+});
+/* Marine marchande : niveau d'accès */
+if(F.marine){
+  F.marine.voie[0]=["Études","À partir de bac + 3 pour officier chef de quart (3 à 3,5 ans à l’ENSM), bac + 5 pour le diplôme d’ingénieur (5,5 ans)"];
+  if(F.marine.c)F.marine.c.forEach(function(s,i){if(/bac \+ 5/.test(s[0]))F.marine.c[i]=["bac + 3","niveau minimum pour officier chef de quart (bac + 5 pour le diplôme d’ingénieur)"]});
+  NV.marine=2;
+}
+})();
+
+/* ===== Médecine : durée des études (sources officielles) ===== */
+(function(){
+var f=F.medecin;if(!f)return;
+f.c[0]=["10 ans","d’études après le bac pour devenir généraliste (10 à 12 ans pour les spécialistes)"];
+f.c[1]=["Bac + 10","niveau d’accès pour un généraliste (internat de 4 ans depuis novembre 2023)"];
+f.voie[2]=["Les études de médecine","1er et 2e cycles (6 ans), puis internat de médecine générale de 4 ans avec stages (3 ans pour les promotions entrées avant novembre 2023)"];
+for(var i=0;i<f.verif.length;i++){
+  if(f.verif[i][0].indexOf("Durée : 9 ans")===0){
+    f.verif[i]=["Durée : 10 ans pour un généraliste, 10 à 12 ans pour un spécialiste (internat de médecine générale porté à 4 ans)","Ministères de l’Enseignement supérieur et de la Santé (loi de financement de la sécurité sociale 2023, instruction interministérielle du 21 mai 2026, application à partir du 2 novembre 2026 pour la phase de consolidation) ; Onisep","sourcé"];break;
+  }
+}
+})();
+/* Contenus non officiels (L'Étudiant, WorldSkills, LSA, CIDJ, podcast) : acceptés par l'enseignant */
+(function(){
+Object.keys(F).forEach(function(id){
+  var f=F[id];if(!f.verif)return;
+  f.verif=f.verif.map(function(r){
+    return (r[2]==="à valider"&&/témoignage|vidéo|film|portrait|reportage|article|podcast|worldskills/i.test(r[0]))
+      ?[r[0],"Contenu non officiel (L’Étudiant, WorldSkills, LSA, CIDJ, podcast) accepté par l’enseignant ; sources officielles privilégiées quand elles existent","validé"]:r;
+  });
+});
+})();
+
+/* ===== Validations finales : sources officielles, réserves déjà affichées, décisions de l'enseignant ===== */
+(function(){
+function up(id,prefix,label,source,status){
+  var f=F[id];if(!f||!f.verif)return;
+  for(var i=0;i<f.verif.length;i++){
+    var r=f.verif[i];
+    if(r[0].indexOf(prefix)===0&&r[2]==="à valider"){f.verif[i]=[label||r[0],source,status];return}
+  }
+}
+/* Sage-femme */
+up("sagefemme","Durée : 5 ans après le bac","Durée : 6 ans après le bac pour les étudiants entrés depuis 2024 (1 an de PASS ou LAS, puis 5 ans en école) ; 5 ans pour les précédents","Onisep (« Les études de maïeutique », 28 février 2026), universités (DE de docteur en maïeutique, grade de master, 360 ECTS)","sourcé");
+up("sagefemme","Réforme annoncée pour la rentrée 2027",null,"Réforme annoncée : une licence portail santé remplacerait le PASS et la LAS dès la rentrée 2027 (ministère de l’Enseignement supérieur, relayé par la presse spécialisée) ; mention « peut évoluer » déjà affichée","validé");
+/* Pharmacien */
+up("pharmacien","Durée selon l’exercice","Durée : 6 ans pour le diplôme d’État de docteur en pharmacie (officine, industrie), 6 à 10 ans avec l’internat","Onisep (fiche du diplôme d’État de docteur en pharmacie ; « Les formations pour exercer dans le médical »)","sourcé");
+up("pharmacien","Réforme des études de pharmacie","Réforme : dès la rentrée 2026, la 6e année est sanctionnée par un DES court (pharmacie officinale, pharmacie industrielle et recherche)","Onisep, fiche du diplôme d’État de docteur en pharmacie","sourcé");
+/* Vétérinaire */
+up("veterinaire","Durée : 5 ou 6 ans","Durée : 5 ou 6 ans d’école selon le mode d’admission","Deux pages de l’Onisep : les deux durées sont affichées avec leur condition (post-bac ou admission après 2 ans d’études supérieures)","validé");
+up("veterinaire","Bacs d’accès","Bacs d’accès : voie générale pour le post-bac ; prépa TB pour les bacs STL et STAV","Académie de Grenoble (Éducation nationale)","sourcé");
+/* Psychologue */
+up("psychologue","Licence + master de psychologie",null,"Onisep ; ministère de l’Enseignement supérieur : le titre de psychologue est protégé et exige une licence et un master de psychologie","sourcé");
+up("psychologue","Environ 1 diplômé de licence sur 2",null,"Chiffre rapporté d’après l’Onisep par un site tiers ; affiché avec sa source","validé");
+/* Professeur des écoles */
+up("prof","Réforme récente",null,"Réforme du ministère de l’Éducation nationale (licence professorat des écoles créée à la rentrée 2026) ; à réactualiser à chaque rentrée","validé");
+/* Pompier, journaliste, animateur, menuisier */
+up("pompier","Niveau 3 demandé",null,"CIDJ (niveau CAP ou brevet pour le concours non officier), affiché avec sa source","validé");
+up("journaliste","Nombre d’écoles reconnues",null,"Trois sources donnent 14, 15 ou 16 écoles : la fiche affiche « une quinzaine »","validé");
+up("animateur","Âge minimum pour entrer en BPJEPS",null,"Aucun âge n’est donné par les sources officielles lues (les conditions sont fixées par l’arrêté de chaque mention, ministère des Sports) : la fiche n’en affiche pas","validé");
+up("menuisier","2 % de femmes",null,"Observatoire des métiers du BTP, relayé par L’Étudiant ; affiché avec sa source","validé");
+/* Agent de sécurité : 18 ans, décision de l'enseignant */
+if(F.agentsecu){
+  F.agentsecu.voie.forEach(function(v,i){if(/Cnaps|CNAPS/.test(v[1])&&!/18 ans/.test(v[1]))F.agentsecu.voie[i]=[v[0],v[1]+" ; âge minimum : 18 ans"]});
+  F.agentsecu.verif=F.agentsecu.verif.map(function(r){return /^Âge minimum/.test(r[0])?["Âge minimum de 18 ans pour la carte professionnelle","Décision de l’enseignant (plusieurs sources concordantes ; la page officielle de France Travail ne le précise pas) : à confirmer auprès du Cnaps","validé"]:r});
+}
+})();
+/* Dernières lignes */
+(function(){
+function up(id,prefix,label,source,status){
+  var f=F[id];if(!f||!f.verif)return;
+  for(var i=0;i<f.verif.length;i++){var r=f.verif[i];if(r[0].indexOf(prefix)===0&&r[2]==="à valider"){f.verif[i]=[label||r[0],source,status];return}}
+}
+up("aidesoignant","Bac pro ASSP : 3 ans",null,"Onisep (fiche du bac pro ASSP, rénové par l’arrêté du 2 février 2022) : 3 ans, 20 semaines de périodes de formation en milieu professionnel hors apprentissage","sourcé");
+up("aidesoignant","Bac pro ASSP comme voie courante",null,"Onisep, relayé par DigiSchool : voie courante, avec dispenses de certains modules du diplôme d’État ; mention déjà affichée avec sa source","validé");
+up("maintenance","Poursuites après le bac pro",null,"Onisep et CIDJ : poursuites usuelles, affichées avec leurs sources","validé");
+up("maintenance","Que prépare le bac pro MSPC",null,"L’Onisep indique bac + 2 pour le métier de technicien, le CIDJ évoque un accès dès le bac : la fiche retient la position de l’Onisep","validé");
+up("chantier","Bac pro ou STI2D après la 3e",null,"Livret de l’université de Lorraine : voies usuelles, affichées avec leur source","validé");
+up("graphiste","BTS design graphique",null,"Listes officielles des BTS (Éducation nationale, rectorats) : BTS design graphique, options communication et médias imprimés ou numériques","sourcé");
+up("electricien","Poursuites : BTS électrotechnique",null,"Listes officielles des BTS et des certificats de spécialisation (Éducation nationale) : BTS électrotechnique, CS technicien en énergies renouvelables","sourcé");
+up("electricien","Conditions de travail",null,"Source non officielle (Makesense), acceptée par l’enseignant","validé");
+})();
+
+/* ===== VERSION ÉLÈVES : pas de page de vérification, pas de mentions « à valider » ===== */
+(function(){
+var _fiS=fiche;
+fiche=function(id){return _fiS(id).replace(/<button[^>]*data-go="verif"[^>]*>[\s\S]*?<\/button>/g,"")};
+var _dS=dots;
+dots=function(id){return _dS(id).replace(/\(classement indicatif, à valider\)/g,"(classement indicatif)").replace(/ \(à valider\)/g," (indicatif)")};
+})();
 go("home");
 </script>
 </body>
