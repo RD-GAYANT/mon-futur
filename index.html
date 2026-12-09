@@ -265,6 +265,46 @@ h2{font-size:clamp(1.45rem,6vw,1.7rem)}
 .sc{flex:1;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 10px;min-height:44px;font-weight:700;font-size:.92rem;cursor:pointer}
 .sc[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--onv)}
 .sc:active{transform:scale(.97)}
+
+</style>
+<style>
+/* ===== LOT D (décembre 2026) : voie en jaune, pop-it, légende dessinée, quiz de connaissances ===== */
+.chip.vc{background:#FFF1A8;color:#3A2E00;border:2px solid #E6C84A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.vc{background:#3D3300;color:#FFE766;border-color:#8A7400}}
+:root[data-theme="dark"] .chip.vc{background:#3D3300;color:#FFE766;border-color:#8A7400}
+/* Tuiles « pop it » */
+.tile{border-radius:28px;overflow:hidden;isolation:isolate;
+background:radial-gradient(ellipse 55% 38% at 32% 20%,rgba(255,255,255,.55),transparent 70%),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--dc) 22%,var(--card)),color-mix(in srgb,var(--dc) 46%,var(--card)) 100%);
+border:3px solid color-mix(in srgb,var(--dc) 70%,#000 6%);
+box-shadow:inset 0 -10px 16px color-mix(in srgb,var(--dc) 45%,transparent),inset 0 5px 8px rgba(255,255,255,.35),0 7px 0 color-mix(in srgb,var(--dc) 75%,#000),0 13px 16px -6px rgba(0,0,0,.35);
+transition:transform .12s cubic-bezier(.3,1.6,.5,1),box-shadow .12s,background .12s}
+.tile::before{content:"";position:absolute;inset:7px;border-radius:22px;border:2px dashed color-mix(in srgb,var(--dc) 55%,transparent);opacity:.55;pointer-events:none;z-index:-1}
+.tile:active,.tile.pop{transform:translateY(6px) scale(.97);
+background:radial-gradient(ellipse 60% 45% at 50% 80%,rgba(255,255,255,.3),transparent 70%),radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--dc) 60%,var(--card)),color-mix(in srgb,var(--dc) 30%,var(--card)) 100%);
+box-shadow:inset 0 10px 16px rgba(0,0,0,.32),inset 0 -4px 6px rgba(255,255,255,.28),0 1px 0 color-mix(in srgb,var(--dc) 75%,#000),0 2px 4px -2px rgba(0,0,0,.3)}
+.tile.pop .em{animation:popem .22s ease-out}
+@keyframes popem{0%{transform:scale(1)}40%{transform:scale(.7)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.tile,.tile.pop .em{transition:none;animation:none}}
+/* Légende dessinée */
+.lg{display:grid;gap:10px;margin-top:10px}
+.lg .r{display:flex;align-items:center;gap:12px}
+.lg .d{display:flex;gap:5px;min-width:78px;flex:none;justify-content:flex-start}
+.lg .d .nv{width:20px;height:20px;border-width:3px}
+.lg .d .ia{flex:none;width:30px;height:30px;line-height:30px;font-size:.72rem}
+.lg .t{font-size:.92rem;line-height:1.3}
+.lg .arrow{font-weight:700;color:var(--muted)}
+.lg .sep{border:0;border-top:2px dashed var(--line);margin:4px 0}
+.lgsrc{margin-top:10px;font-size:.82rem;color:var(--muted)}
+/* Quiz de connaissances */
+.kqbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;min-height:52px;border-radius:18px;border:2px solid var(--violet);background:color-mix(in srgb,var(--violet) 10%,var(--card));color:var(--ink);font:700 1rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.kqbtn:active{transform:scale(.98)}
+.kqo{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 16px;min-height:56px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 1rem/1.35 inherit;font-family:inherit;cursor:pointer}
+.kqo:active{transform:scale(.98)}
+.kqo.ok{border-color:#1E8E4E;background:color-mix(in srgb,#1E8E4E 22%,var(--card))}
+.kqo.ko{border-color:#C8102E;background:color-mix(in srgb,#C8102E 16%,var(--card))}
+.kqo[disabled]{cursor:default;opacity:1}
+.kqx{margin-top:12px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--sun) 28%,var(--card));font-size:.95rem;line-height:1.45}
+.kqscore{font-size:2.4rem;font-weight:800;margin:10px 0}
 </style>
 </head>
 <body>
@@ -1097,7 +1137,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function go(v,p){stack.push({v:v,p:p});draw()}
 function back(){stack.pop();if(!stack.length)stack.push({v:"home"});draw()}
 function topbar(){return '<div class="top">'+(stack.length>1?'<button class="back" data-back>← Retour</button>':'<span></span>')+'<span class="logo"><i></i>Mon futur métier</span></div>'}
-function draw(){var s=stack[stack.length-1];var h=({home:home,connu:connu,domaines:domaines,liste:liste,quiz:quiz,resultats:resultats,fiche:fiche,verif:verif,proche:proche,fs:fs,fsv:fsv,fe:fe,fev:fev})[s.v](s.p);app.innerHTML='<div class="view">'+topbar()+h+'</div>';window.scrollTo(0,0);var f=app.querySelector("input");if(f&&s.v==="connu")f.focus()}
+function draw(){var s=stack[stack.length-1];var h=({home:home,connu:connu,domaines:domaines,liste:liste,quiz:quiz,resultats:resultats,fiche:fiche,verif:verif,proche:proche,fs:fs,fsv:fsv,fe:fe,fev:fev,kq:function(){return ""}})[s.v](s.p);app.innerHTML='<div class="view">'+topbar()+h+'</div>';window.scrollTo(0,0);var f=app.querySelector("input");if(f&&s.v==="connu")f.focus()}
 function home(){ans=[];return '<section class="hero"><h1>Ton futur commence par ce que tu aimes.</h1><p>Découvre des métiers qui te ressemblent et le chemin pour y arriver, de la 3e jusqu’au diplôme.</p></section><div class="lim"><b>À savoir avant de commencer</b><ul><li><b>Un outil de découverte, pas de décision.</b> Parles-en avec ta famille, ton professeur principal et le ou la psychologue de l’Éducation nationale (PsyEN).</li><li><b>'+M.length+' métiers pour l’instant.</b> Un métier absent n’est pas un métier sans avenir.</li><li><b>Des informations indicatives :</b> les salaires (bruts, en début de carrière) varient d’une région à l’autre et d’un établissement ou d’un employeur à l’autre ; les évolutions et les lieux de formation peuvent aussi différer. Vérifie sur l’Onisep.</li></ul></div><div class="choices"><button class="choice" data-go="connu"><span class="ic" style="background:color-mix(in srgb,var(--coral) 25%,var(--card))">🎯</span><span><b>Je connais mon métier</b><span class="s">Va directement aux infos</span></span></button><button class="choice" data-go="domaines"><span class="ic" style="background:color-mix(in srgb,var(--mint) 25%,var(--card))">🧭</span><span><b>Je connais mon domaine</b><span class="s">Santé, justice, industrie…</span></span></button><button class="choice main" data-go="quiz" data-p="0"><span class="ic">✨</span><span><b>Je ne sais pas encore</b><span class="s">8 questions et on cherche ensemble</span></span></button></div><p class="note">Gratuit, sans inscription. Aucune donnée n’est enregistrée.</p>'}
 function rowM(m){return '<button class="row" data-go="fiche" data-p="'+m.id+'"><span class="em">'+m.e+'</span><span><b>'+esc(m.n)+'</b><small>'+esc(D.filter(function(d){return d.id===m.d})[0].n)+(F[m.id]?', fiche complète':'')+'</small></span></button>'}
 function connu(){return '<h2>Quel est ton métier ?</h2><input type="search" id="q" placeholder="Écris un métier : infirmier, avocat…" aria-label="Rechercher un métier"><div class="list" id="res">'+M.map(rowM).join("")+'</div><p class="note">Les métiers sont présentés dans un ordre différent à chaque visite, pour ne favoriser aucun d’entre eux. Ton métier n’est pas dans la liste ? Essaie « Je connais mon domaine ». D’autres métiers arriveront bientôt.</p>'}
@@ -1462,7 +1502,7 @@ proche=function(id){
   var t=box(h),old=t.querySelector(":scope > .card.capmap");
   if(!old)return h;
   var ic=old.querySelector(".mapi"),ico=ic?ic.outerHTML:"";
-  var opts='<option value="">Choisis ton département</option>'+DEPS.map(function(d){return '<option value="'+esc(d)+'"'+(d===DEPSEL?" selected":"")+'>'+esc(d)+'</option>'}).join("");
+  var opts='<option value="">Choisis ton département</option>'+(function(){var top=["59 Nord","62 Pas-de-Calais","80 Somme"];function o(d){return '<option value="'+esc(d)+'"'+(d===DEPSEL?" selected":"")+'>'+esc(d)+'</option>'}return '<optgroup label="Hauts-de-France (en premier)">'+top.map(o).join("")+'</optgroup><optgroup label="Tous les autres départements">'+DEPS.filter(function(d){return top.indexOf(d)<0}).map(o).join("")+'</optgroup>'})();
   var groups=GO.map(function(g){
     var l=L.filter(function(x){return x[0]===g});if(!l.length)return "";
     return '<span class="chip">'+GR[g]+'</span>'+l.map(function(x){
@@ -1709,12 +1749,141 @@ up("electricien","Poursuites : BTS électrotechnique",null,"Listes officielles d
 up("electricien","Conditions de travail",null,"Source non officielle (Makesense), acceptée par l’enseignant","validé");
 })();
 
+
+/* ===== LOT D (décembre 2026) ===== */
+(function(){
+/* 1. Icônes plus justes */
+var EM={prof:"🧑‍🏫",educspe:"🧩",dessinateur:"✏️",policier:"🚔",agentsecu:"🦺",infirmier:"💉"};
+M.forEach(function(m){if(EM[m.id])m.e=EM[m.id]});
+
+/* 2. Voie la plus courante : pastille jaune */
+var _fiD=fiche;
+fiche=function(id){return _fiD(id).replace('<span class="chip" style="background:color-mix(in srgb,var(--mint) 30%,var(--card))">Voie','<span class="chip vc">Voie')};
+
+/* 3. Départements : Nord, Pas-de-Calais, Somme d'abord */
+window.depOpts=function(){
+  var top=["59 Nord","62 Pas-de-Calais","80 Somme"];
+  function o(d){return '<option value="'+esc(d)+'"'+(d===DEPSEL?" selected":"")+'>'+esc(d)+'</option>'}
+  return '<optgroup label="Hauts-de-France (en premier)">'+top.map(o).join("")+'</optgroup><optgroup label="Tous les autres départements">'+DEPS.filter(function(d){return top.indexOf(d)<0}).map(o).join("")+'</optgroup>';
+};
+
+/* 4. Tuiles « pop it » : le bouton s'enfonce, petite vibration, puis la page s'ouvre */
+document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest(".tile[data-go]"):null;
+  if(!t||t._go)return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  e.stopPropagation();e.preventDefault();
+  t.classList.add("pop");
+  try{if(navigator.vibrate)navigator.vibrate(12)}catch(x){}
+  setTimeout(function(){t._go=1;t.click();},170);
+},true);
+
+/* 5. Légende des pastilles : dessin simple */
+function cercles(n){var h="";for(var i=1;i<=3;i++)h+='<i class="nv'+(i<=n?" on":"")+'"></i>';return h}
+legende=function(){
+  return '<div class="lim"><b>Comment lire les pastilles</b>'+
+  '<div class="lg" role="group" aria-label="Légende des pastilles">'+
+  '<div class="r"><span class="d" aria-hidden="true">'+cercles(1)+'</span><span class="t"><b>Études</b> : CAP ou bac pro</span></div>'+
+  '<div class="r"><span class="d" aria-hidden="true">'+cercles(2)+'</span><span class="t">Bac + 2 à bac + 3</span></div>'+
+  '<div class="r"><span class="d" aria-hidden="true">'+cercles(3)+'</span><span class="t">Bac + 5 ou plus</span></div>'+
+  '<hr class="sep">'+
+  '<div class="r"><span class="d" aria-hidden="true"><span class="ia g">IA</span></span><span class="t"><b>IA</b> : peu ou pas d’impact</span></div>'+
+  '<div class="r"><span class="d" aria-hidden="true"><span class="ia o">IA</span></span><span class="t">Métier touché, mais il résiste</span></div>'+
+  '<div class="r"><span class="d" aria-hidden="true"><span class="ia r">IA</span></span><span class="t">Métier touché, moins de recrutements possibles</span></div>'+
+  '<div class="r"><span class="d" aria-hidden="true"><span class="ia n">IA</span></span><span class="t">Pastille vide : pas assez d’informations</span></div>'+
+  '</div>'+
+  '<p class="lgsrc">Repères indicatifs. Sources : Mon Job en Danger (site indépendant), OIT-NASK 2025, Forum économique mondial (Future of Jobs 2025), OCDE (Perspectives de l’emploi 2023). Elles parlent d’exposition à l’IA, pas de certitudes.</p></div>';
+};
+
+/* 6. Quiz de connaissances */
+var KQ=null;
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+var SQ=[
+["Que veut dire « alternance » ?",["Alterner des périodes de cours (école ou CFA) et des périodes de travail en entreprise","Changer de métier chaque année","Faire un seul stage de deux semaines","Travailler sans jamais aller en cours"],0,"En alternance, on prépare un diplôme en partageant son temps entre le centre de formation et l’entreprise."],
+["Un apprenti, c’est quelqu’un qui…",["prépare un diplôme tout en travaillant en entreprise avec un contrat et un salaire","est bénévole dans une association","fait seulement un stage d’observation","étudie uniquement à la maison"],0,"L’apprenti signe un contrat de travail avec un employeur et suit en parallèle ses cours dans un CFA."],
+["Que veut dire CFA ?",["Centre de formation d’apprentis","Certificat de fin d’année","Club français d’athlétisme","Carte de formation accélérée"],0,"C’est l’établissement où l’apprenti suit ses cours, en alternance avec son temps en entreprise."],
+["Pour trouver une entreprise qui t’accueille en alternance, il vaut mieux…",["s’y prendre plusieurs mois à l’avance","attendre le jour de la rentrée","ne rien préparer","envoyer un seul message"],0,"Les entreprises recrutent bien avant la rentrée : un CV, une lettre et plusieurs candidatures aident beaucoup."],
+["À quoi sert le stage d’observation en 3e ?",["Découvrir un métier et un milieu professionnel","Passer un examen","Gagner un salaire","Obtenir le brevet"],0,"Il permet d’observer des professionnels au travail et de poser des questions."],
+["Que veut dire « réseauter » ?",["Entrer en contact avec des personnes pour échanger, s’informer et se faire connaître","Installer un réseau Wi-Fi","Envoyer le même message à des inconnus","Acheter des contacts"],0,"Le réseautage, c’est entretenir des relations utiles, avec respect et sans rien imposer."],
+["Qui peut faire partie de ton réseau ?",["Famille, amis, professeurs, personnes rencontrées en stage","Seulement des personnes célèbres","Seulement des gens du même âge","Personne : le réseau est réservé aux adultes"],0,"Beaucoup de jeunes trouvent un stage ou une piste grâce à une personne de leur entourage."],
+["LinkedIn, c’est…",["un réseau social professionnel : on y présente son parcours et on suit des entreprises","un jeu vidéo","une application de météo","un site de cuisine"],0,"On y publie un profil (parcours, compétences) et on échange avec des professionnels."],
+["À partir de quel âge peut-on ouvrir un compte LinkedIn, d’après les conditions du site (peut évoluer) ?",["16 ans","10 ans","12 ans","14 ans"],0,"Le site indique un âge minimum de 16 ans. Avant, on peut demander à un adulte de t’aider à découvrir des profils ou des offres."],
+["Sur un profil en ligne, qu’est-ce qu’il vaut mieux ne pas publier ?",["Ton adresse personnelle et ton numéro de téléphone","Tes diplômes","Tes centres d’intérêt","Ton parcours scolaire"],0,"Garde ta vie privée : montre ton parcours, pas tes données personnelles."],
+["Avant d’écrire à un professionnel, il est utile de…",["se présenter poliment et dire pourquoi on le contacte","ne pas dire qui on est","écrire en majuscules","demander un emploi tout de suite"],0,"Un message court, poli et précis donne envie de répondre."],
+["À quoi sert une lettre de motivation ?",["Expliquer pourquoi tu veux ce poste ou cette formation","Remplacer le CV","Donner ses notes du brevet","Raconter sa semaine"],0,"Elle complète le CV : tu montres ta motivation et ce que tu peux apporter."],
+["Que veut dire PsyEN ?",["Psychologue de l’Éducation nationale","Professeur sans emploi nommé","Parcours scolaire en ligne","Projet d’études en entreprise"],0,"Le ou la PsyEN aide les élèves à réfléchir à leur orientation."],
+["À quoi sert l’Onisep ?",["Informer sur les métiers et les formations","Vendre des livres","Organiser le brevet","Recruter des élèves"],0,"Le site de l’Onisep propose des fiches métiers et des fiches formations."],
+["Parcoursup (peut évoluer) sert à…",["demander des formations de l’enseignement supérieur après le bac","choisir son collège","passer le brevet","trouver un stage de 3e"],0,"Les lycéens y formulent leurs vœux pour la suite : Parcoursup (peut évoluer)."],
+["Quelle est la durée habituelle d’un CAP ?",["2 ans","6 mois","5 ans","10 ans"],0,"Le CAP se prépare le plus souvent en 2 ans, au lycée professionnel ou en apprentissage."],
+["Un BTS se prépare en général en…",["2 ans après le bac","1 mois","5 ans après le bac","3 ans avant le bac"],0,"Le BTS est un diplôme de niveau bac + 2."],
+["Que veut dire « salaire brut » ?",["Le salaire avant le retrait des cotisations sociales","Le salaire après impôts","Une prime de fin d’année","Un salaire sans travail"],0,"Le net est ce que tu reçois : il est plus bas que le brut."],
+["Un métier touché par l’IA va-t-il forcément disparaître ?",["Non : certaines tâches changent, d’autres restent humaines","Oui, toujours","Oui, en un mois","Non, l’IA n’a aucun effet"],0,"L’IA modifie des tâches ; le recrutement peut baisser dans certains métiers, mais pas de façon identique partout."],
+["Pourquoi faire une journée portes ouvertes dans un lycée ou un CFA ?",["Voir les lieux, rencontrer les équipes et poser ses questions","Passer un examen","Gagner un diplôme","Choisir ses profs"],0,"C’est l’occasion de comparer et de mieux choisir."],
+["Poser des questions à un professionnel, c’est utile pour…",["comprendre son quotidien et vérifier ce qui te plaît","avoir son numéro personnel","lui demander son salaire exact","éviter de se renseigner ailleurs"],0,"Un échange avec un pro complète les fiches métiers."]
+];
+function qMetier(){
+  var L=M.filter(function(m){return window.QD&&QD[m.id]&&QD[m.id].length>=2}),m=L[Math.floor(Math.random()*L.length)],
+  others=sh(L.filter(function(x){return x.d!==m.d})).slice(0,3),act=sh(QD[m.id]),t=Math.random()<.5;
+  if(t){
+    var opts=sh([m].concat(others));
+    return {q:"Quel métier fait ceci ? « "+act[0][1]+" » et « "+act[1][1]+" »",o:opts.map(function(x){return x.n}),a:opts.indexOf(m),e:"C’est le métier « "+m.n+" »."};
+  }
+  var wrong=others.map(function(x){return sh(QD[x.id])[0][1]}),o=[act[0][1]].concat(wrong),ord=sh([0,1,2,3]);
+  return {q:"Au quotidien, que fait un ou une « "+m.n+" » ?",o:ord.map(function(i){return o[i]}),a:ord.indexOf(0),e:"Un ou une « "+m.n+" » : "+act[0][0].toLowerCase()+". "+act[0][1]};
+}
+function build(){
+  var n=5+Math.floor(Math.random()*6),km=Math.min(n-2,2+Math.floor(Math.random()*3)),list=[],i;
+  for(i=0;i<km;i++)list.push(qMetier());
+  sh(SQ).slice(0,n-km).forEach(function(s){var ord=sh([0,1,2,3]);list.push({q:s[0],o:ord.map(function(k){return s[1][k]}),a:ord.indexOf(s[2]),e:s[3]})});
+  return {l:sh(list),i:0,s:0,n:n};
+}
+window.kq=function(){
+  if(!KQ||KQ.i>=KQ.l.length&&KQ.done===2)KQ=build();
+  if(KQ.i>=KQ.n){
+    var sc=KQ.s,n=KQ.n,msg=sc===n?"Parfait, bravo !":sc>=n*0.6?"Très bien !":"Tu progresses : rejoue pour t’entraîner.";
+    KQ.done=2;
+    return '<h2>🧠 Quiz terminé</h2><div class="kqscore">'+sc+' / '+n+'</div><p>'+msg+'</p><button class="cta" data-kq="again">Rejouer (nouvelles questions)</button><button class="cta alt" data-restart>Retour à l’accueil</button>';
+  }
+  var q=KQ.l[KQ.i];
+  return '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+KQ.n+'" aria-valuenow="'+KQ.i+'"><div style="width:'+(KQ.i/KQ.n*100)+'%"></div></div><p class="muted">🧠 Question '+(KQ.i+1)+' sur '+KQ.n+'</p><h2 style="margin-top:6px">'+esc(q.q)+'</h2><div id="kqo">'+q.o.map(function(o,k){return '<button class="kqo" data-kq="'+k+'">'+esc(o)+'</button>'}).join("")+'</div><div id="kqx"></div>';
+};
+var _dr=draw;
+draw=function(y){
+  var s=stack[stack.length-1];
+  if(s&&s.v==="kq"){var tp=document.getElementById("tip");if(tp)tp.classList.remove("on");var h=window.kq();app.innerHTML='<div class="view">'+topbar()+h+'</div>';window.scrollTo(0,0);var t=app.querySelector("h2");if(t){t.setAttribute("tabindex","-1");try{t.focus({preventScroll:true})}catch(e){}}return}
+  _dr(y);
+};
+app.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("[data-kq]"):null;if(!b)return;
+  var v=b.getAttribute("data-kq");
+  if(v==="again"){KQ=build();draw();return}
+  if(v==="next"){KQ.i++;draw();return}
+  if(!KQ||b.disabled)return;
+  var q=KQ.l[KQ.i],k=+v;
+  [].forEach.call(app.querySelectorAll(".kqo"),function(x,i){x.disabled=true;if(i===q.a)x.classList.add("ok");else if(i===k)x.classList.add("ko")});
+  if(k===q.a)KQ.s++;
+  var last=KQ.i+1>=KQ.n;
+  document.getElementById("kqx").innerHTML='<div class="kqx" role="status"><b>'+(k===q.a?"Bravo !":"Pas tout à fait.")+'</b> '+esc(q.e)+'</div><button class="cta" data-kq="next">'+(last?"Voir mon score":"Question suivante")+'</button>';
+  var nb=app.querySelector('[data-kq="next"]');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:"nearest",behavior:"smooth"});
+});
+var _hmD=home;
+home=function(){
+  var h=_hmD(),k='<p class="keynote"';
+  var btn='<button class="kqbtn" data-go="kq"><span aria-hidden="true">🧠</span> Teste tes connaissances</button>';
+  return h.indexOf(k)>=0?h.replace(k,btn+k):h+btn;
+};
+})();
+
 /* ===== VERSION ÉLÈVES : pas de page de vérification, pas de mentions « à valider » ===== */
 (function(){
 var _fiS=fiche;
 fiche=function(id){return _fiS(id).replace(/<button[^>]*data-go="verif"[^>]*>[\s\S]*?<\/button>/g,"")};
 var _dS=dots;
-dots=function(id){return _dS(id).replace(/\(classement indicatif, à valider\)/g,"(classement indicatif)").replace(/ \(à valider\)/g," (indicatif)")};
+dots=function(id){return _dS(id).replace(/\(classement indicatif, à valider\)/g,"(classement indicatif)").replace(/ \(à valider\)/g,"")};
+var _fsS=fs;fs=function(){return _fsS().replace(/<button[^>]*data-go="fsv"[^>]*>[\s\S]*?<\/button>/g,"")};
+var _feS=fe;fe=function(){return _feS().replace(/<button[^>]*data-go="fev"[^>]*>[\s\S]*?<\/button>/g,"")};
+var _fcS=fsCard;fsCard=function(f,full){return _fcS(f,full).replace(/<span class="badge"[^>]*>à vérifier<\/span>/,"")};
+verif=fsv=fev=function(){return home()};
 })();
 go("home");
 </script>
