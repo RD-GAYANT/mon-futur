@@ -290,7 +290,7 @@ box-shadow:inset 0 10px 16px rgba(0,0,0,.32),inset 0 -4px 6px rgba(255,255,255,.
 .lg .r{display:flex;align-items:center;gap:12px}
 .lg .d{display:flex;gap:5px;min-width:78px;flex:none;justify-content:flex-start}
 .lg .d .nv{width:20px;height:20px;border-width:3px}
-.lg .d .ia{flex:none;width:30px;height:30px;line-height:30px;font-size:.72rem}
+.lg .d .ia{display:flex;align-items:center;justify-content:center;text-align:center;padding:0;margin:0;box-sizing:border-box;line-height:1;flex:none;width:30px;height:30px;line-height:30px;font-size:.72rem}
 .lg .t{font-size:.92rem;line-height:1.3}
 .lg .arrow{font-weight:700;color:var(--muted)}
 .lg .sep{border:0;border-top:2px dashed var(--line);margin:4px 0}
@@ -1906,6 +1906,8 @@ R2("guideconf","Salaire débutant","Salaire variable selon le nombre de prestati
 R2("traducteur","Salaire débutant","Salaire variable selon le lieu et le statut d’exercice","Onisep, fiches traducteur-interprète et traducteur technique","sourcé");
 R2("eolien","Salaire Onisep de cette fiche","Salaire débutant : la fiche Onisep ne le chiffre pas ; environ 2 000 € brut par mois d’après le CIDJ, dans l’intervalle affiché","Onisep (niveau bac + 2) ; CIDJ, fiche technicien de maintenance sur éolienne","validé");
 R2("policier","Conditions d’âge et nombre de places","Concours externe de gardien de la paix : 17 ans minimum, limite d’âge de moins de 45 ans (annonce 2026), 35 ans dans des sources plus anciennes ; nombre de postes fixé par arrêté à chaque session","Police nationale (annonce de la session de 2026, relayée par France Travail) ; calendrier des concours de la fonction publique (niveau 4, bac) ; L’Étudiant (560 postes à affectation nationale, 1re session 2026)","sourcé");
+R2("electricien","Niveau attendu en maths et en français","Aucun niveau minimal publié : tests de positionnement en français et en mathématiques à l’entrée en 2de professionnelle, puis co-intervention en français et en mathématiques-sciences en 2de et en 1re","Onisep, fiche du bac pro métiers de l’électricité et de ses environnements connectés ; Éducation nationale (tests de positionnement à l’entrée en voie professionnelle)","sourcé");
+R2("infirmier","Matières et niveau attendus au lycée","Aucune spécialité ni matière obligatoire : la formation accueille des profils variés ; la spécialité SVT est souvent citée comme un atout","Parcoursup (peut évoluer), rubrique des spécialités conseillées, citée dans une réponse ministérielle (Assemblée nationale, législature 16, question 2070) ; L’Étudiant","sourcé");
 if(F.policier){F.policier.voie.forEach(function(v,i){if(v[0]==="Concours de gardien de la paix")F.policier.voie[i]=[v[0],"Accessible avec le bac. Conditions : nationalité française, 17 ans au minimum et moins de 45 ans (limite plus ancienne : 35 ans ; dérogations possibles), bonne acuité visuelle, bonne condition physique, journée défense et citoyenneté. Le nombre de postes change à chaque session."]})}
 function S(list,id,i,label,src,st){var f=list.filter(function(x){return x.id===id})[0];if(f&&f.v[i])f.v[i]=[label||f.v[i][0],src,st]}
 var CNOM="Conseil national de l’Ordre des médecins (conditions d’exercice : diplôme, nationalité, inscription au Tableau) ; DREETS Bourgogne-Franche-Comté (note sur la directive 2005/36/CE) ; réponse ministérielle à l’Assemblée nationale (législature 16, question 4531)";
