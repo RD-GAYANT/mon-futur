@@ -2416,6 +2416,143 @@ ian:"Classé rouge (choix de l’enseignant, 13/12/2026). Contexte : l’informa
 (function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}})(M);
 })();
 
+/* ===== LOT K (décembre 2026) : 7 métiers choisis pour leurs perspectives d’embauche (aéronautique, rail, drones, robotique, mode et luxe, artisanat d’art, aérien) ===== */
+(function(){
+var SIA="France Travail, Éclairages et synthèses n° 91 (17 novembre 2026) : ";
+function hdf(){return ["Projets de recrutement en Hauts-de-France","France Travail, BMO 2026 Hauts-de-France : volume propre à ce métier à chercher dans la base statistiques.francetravail.org/bmo ; aucune valeur affichée aux élèves","en cours"]}
+function lnkOK(n){return ["Liens Onisep de la fiche","Liens testés par l’enseignant le 13/12/2026 dans le volet « Liens à tester » : "+n+" liens, tous OK","validé"]}
+function lnk(){return ["Liens Onisep de la fiche","Lien de la dépêche AFP remplacé le 13/12/2026 (l’ancien lien était cassé) : le nouveau lien est à tester par l’enseignant dans le volet « Liens à tester »","en cours"]}
+function add(d){
+  M.push({id:d.id,n:d.n,e:d.e,d:d.d,t:d.t,desc:d.desc,voie:d.voie,mat:"",exi:""});
+  V[d.id]=d.v;NV[d.id]=d.nv;IAV[d.id]=d.ia;ENV[d.id]=d.env;
+  F[d.id]={c:d.c,ou:d.ou,voie:d.vo,form:d.form,real:d.real,liens:d.liens,verif:d.verif};
+  R[d.id]=d.r;QD[d.id]=d.qd;LF[d.id]=d.lf;PIST[d.id]=d.pi;IAN[d.id]=d.ian;
+}
+var N0="Pastille IA vide";
+var NIAN="Pastille vide : aucune information propre à ce métier trouvée (l’étude France Travail de novembre 2026 classe des familles de métiers, pas ce métier précisément).";
+var VP="ParcoursMétiers.tv, plateforme relayée par des académies de l’Éducation nationale (vidéos réalisées par des jeunes avec leurs enseignants) : lien affiché dans la fiche, à chercher par métier";
+var PV=["Vidéos","Chercher le métier sur ParcoursMétiers.tv","https://www.parcoursmetiers.tv/","Des jeunes qui parlent aux jeunes"];
+function nia(){return [N0,"Pas d’information propre à ce métier : l’étude France Travail de novembre 2026 ne le cite pas ; la pastille reste vide comme prévu par la règle de l’application","validé"]}
+function vid(){return ["Témoignages et vidéos de professionnels",VP,"sourcé"]}
+var LUX="https://www.francetravail.fr/actualites/le-dossier/luxe/le-luxe-une-affaire-de-savoir-fa.html";
+var CONSTR=O+"metier/decouvrir-le-monde-professionnel/construction-aeronautique-ferroviaire-et-navale/";
+
+add({id:"ajusteuraero",n:"Ajusteur·se-monteur·se aéronautique",e:"🛩️",d:"mobilite",t:["construire","science"],
+desc:"Il ou elle assemble, ajuste et contrôle les pièces des avions et des hélicoptères, avec une grande précision.",
+voie:["CAP aéronautique, option structure","Bac pro aéronautique, option structure","Option : CS aéronautique ou BTS aéronautique"],v:"pro",nv:1,ia:"n",env:"A",
+c:[["20 000","embauches prévues en 2026 dans l’aéronautique et le spatial (Gifas)"],["40 %","des embauches de 2025 : opérateurs, techniciens et agents de maîtrise (Gifas)"],["Bac pro","niveau où se fait la majorité des recrutements en production (Onisep)"],["3 ans","pour le bac pro aéronautique après la 3e ; 2 ans pour le CAP (Onisep)"]],
+ou:["Grands groupes de l’aéronautique","Entreprises de taille moyenne et PME de la filière","Ateliers d’assemblage de structures"],
+vo:[["Après la 3e","CAP aéronautique (2 ans, options avionique, structure ou systèmes) ou bac pro aéronautique (3 ans)"],["Le bac pro","Option structure : systèmes mécaniques, matériaux, outils du mécanicien, usinage"],["Pour aller plus loin","CS aéronautique (1 an) ou BTS aéronautique"]],
+form:"On apprend à lire un plan, à assembler et ajuster des pièces, à utiliser des outils et à respecter les règles de qualité et de sécurité.",
+real:["La majorité des recrutements en production se fait au niveau bac pro (Onisep)","Les postes sont majoritairement en CDI, dans les grands groupes comme dans les PME (Gifas)","Le nombre d’embauches varie selon les commandes : 29 000 en 2024, 20 000 prévues en 2026 (Gifas, TourMaG)"],
+liens:[["Se former à l’aéronautique : vos questions, nos réponses",CONSTR+"se-former-a-l-aeronautique-vos-questions-nos-reponses","Onisep","Niveaux de recrutement et formations"],["Bac pro aéronautique option structure",O+"ressources/univers-formation/formations/lycees/bac-pro-aeronautique-option-structure","Onisep","Durée, contenu et établissements"],["4 métiers qui recrutent dans l’aéronautique","https://www.francetravail.fr/actualites/le-dossier/industrie/autres-metiers-de-lindustrie/4-metiers-qui-recrutent-dans-lae.html","France Travail","Ajusteur-monteur, chaudronnier, technicien"],["Données sociales 2025-2026","https://res.cloudinary.com/gifas/image/upload/Donn%C3%A9es_sociales_GIFAS_2025_2026.pdf","Gifas","Chiffres de l’emploi de la filière"]],
+verif:[["Fiche Onisep dédiée au métier : non trouvée ; métier décrit par France Travail (« ajusteur-monteur aéronautique »), formations et niveaux par l’Onisep","France Travail ; Onisep","sourcé"],["Recrutement : 20 000 embauches prévues en 2026 ; 40 % d’opérateurs, techniciens et agents de maîtrise en 2025 ; 29 000 recrutements en 2024","Gifas, Données sociales 2025-2026 ; TourMaG (relais du Gifas pour 2024)","sourcé"],["Formations : CAP aéronautique (2 ans), bac pro aéronautique option structure (3 ans), CS et BTS aéronautique","Onisep","sourcé"],["Salaire débutant : aucune valeur propre au métier dans une source officielle ; rien affiché","Onisep ; France Travail","en cours"],nia(),vid(),hdf(),lnkOK(4)],
+r:[PV],
+qd:[["Assembler","Monter les pièces d’une structure d’avion ou d’hélicoptère à partir d’un plan."],["Ajuster","Reprendre les pièces pour qu’elles s’emboîtent parfaitement."],["Contrôler","Vérifier les mesures et la qualité de chaque assemblage."],["Respecter","Suivre des règles strictes de qualité et de traçabilité."]],
+lf:[["Bac pro aéronautique option structure","ressources/univers-formation/formations/lycees/bac-pro-aeronautique-option-structure","Après la 3e","lycée professionnel bac pro aéronautique option structure"],["CAP aéronautique, option structure",null,"Après la 3e","lycée professionnel CAP aéronautique"]],
+pi:[["3","Lycées professionnels (aéronautique)","lycée professionnel bac pro aéronautique"],["3","CFA (aéronautique, apprentissage)","CFA aéronautique apprentissage"]],
+ian:NIAN});
+
+add({id:"maintrains",n:"Technicien·ne de maintenance des trains",e:"🚆",d:"mobilite",t:["construire","bouger"],
+desc:"Il ou elle contrôle, entretient et répare les trains et les rames, côté mécanique comme côté électrique.",
+voie:["Bac pro maintenance des systèmes de production connectés (MSPC), souvent en alternance","Bac pro métiers de l’électricité et de ses environnements connectés (MELEC)","Option : BTS maintenance des systèmes, ou formation chez l’employeur"],v:"pro",nv:1,ia:"n",env:"A",
+c:[["100 à 150","techniciens de maintenance à recruter en 2026 par Transilien seul (Transilien, TourMaG)"],["3 ans","pour le bac pro MSPC, en alternance avec la SNCF (offres SNCF)"],["15 ans","révolus et la classe de 3e suffisent pour entrer en bac pro MSPC en apprentissage (SNCF)"],["1er rang","des métiers les plus tendus en 2025 : la maintenance industrielle, métier voisin (Dares)"]],
+ou:["Ateliers et technicentres de la SNCF","Entreprises de transport urbain (RER, métro, tramway)","Entreprises de maintenance ferroviaire"],
+vo:[["Après la 3e","Bac pro MSPC (3 ans), souvent en alternance avec un employeur du rail"],["Autre bac pro","MELEC : métiers de l’électricité et de ses environnements connectés"],["Pour aller plus loin","BTS maintenance des systèmes ; la SNCF forme aussi en interne (Technicampus du Mans)"]],
+form:"On apprend à diagnostiquer une panne, à réparer la partie mécanique ou électrique d’un train et à suivre les procédures de sécurité.",
+real:["Un métier d’équipe, en atelier, avec des procédures de maintenance et de qualité à respecter (SNCF)","Les employeurs forment aussi en interne, par exemple au Technicampus du Mans pour la SNCF (fiche de poste SNCF Voyageurs)","Près de la moitié des agents de la SNCF vont partir en retraite : le rail a besoin de jeunes (Onisep, fiche d’un métier voisin)"],
+liens:[["Technicien de maintenance des trains","https://www.letudiant.fr/metiers/secteur/ferroviaire/technicien-de-maintenance-des-trains-agence-materiel.html","L’Étudiant","Études, compétences et salaire"],["Mécanicien de maintenance ferroviaire","https://www.cidj.com/s-orienter/metiers/mecanicien-mecanicienne-de-maintenance-ferroviaire","CIDJ","Le métier et les formations"],["Bac pro maintenance des systèmes de production connectés",O+"ressources/univers-formation/formations/lycees/bac-pro-maintenance-des-systemes-de-production-connectes","Onisep","Durée, contenu et établissements"],["Recrutement chez Transilien","https://www.transilien.com/fr/page-corporate/recrutement-transilien","Transilien SNCF Voyageurs","Postes proposés en 2026"]],
+verif:[["Fiche Onisep dédiée à ce métier : non trouvée ; métier décrit par L’Étudiant (source secondaire acceptée), le CIDJ et des offres d’alternance de la SNCF","L’Étudiant ; CIDJ ; SNCF","sourcé"],["Recrutement : Transilien annonce 100 techniciens de maintenance en 2026 (TourMaG) ou 150 (page Transilien) : deux chiffres différents ; aucun chiffre national trouvé","Transilien ; TourMaG (juin 2026)","en cours"],["Tension : la maintenance générale et mécanique industrielle est au 1er rang des métiers les plus tendus en 2025 (métier voisin, pas propre au ferroviaire)","Dares et France Travail, Les tensions sur le marché du travail en 2025 (22 octobre 2026), relayé par TPE Actu","sourcé"],["Formations : bac pro MSPC (3 ans, alternance SNCF), bac pro MELEC, du CAP au bac + 2 selon le poste","L’Étudiant ; offres SNCF ; fiche de poste SNCF Voyageurs (ville de Paris)","sourcé"],["Salaire débutant : aucune valeur dans une source officielle ; rien affiché","Onisep ; CIDJ","en cours"],nia(),vid(),hdf(),lnkOK(4)],
+r:[PV],
+qd:[["Contrôler","Vérifier l’état des organes mécaniques et électriques d’un train."],["Réparer","Remplacer une pièce ou dépanner une panne."],["Entretenir","Suivre les opérations d’entretien prévues pour chaque rame."],["Respecter","Appliquer les procédures de sécurité et de qualité."]],
+lf:[["Bac pro maintenance des systèmes de production connectés","ressources/univers-formation/formations/lycees/bac-pro-maintenance-des-systemes-de-production-connectes","Après la 3e","lycée professionnel bac pro maintenance des systèmes de production connectés"]],
+pi:[["3","Lycées professionnels (bac pro MSPC)","lycée professionnel maintenance des systèmes de production connectés"],["3","CFA (maintenance, alternance)","CFA maintenance des systèmes de production connectés alternance"]],
+ian:NIAN});
+
+add({id:"robotique",n:"Ingénieur·e en robotique",e:"🤖",d:"industrie",t:["science","numerique","construire"],
+desc:"Il ou elle conçoit, programme et met au point des robots et des machines automatisées.",
+voie:["Un bac qui mène aux études supérieures","Licence, BUT ou classe prépa, puis master ou école d’ingénieurs","Master automatique, robotique, ou diplôme d’ingénieur en robotique ou mécatronique"],v:"gen",nv:3,ia:"n",env:"B",
+c:[["Bac + 5","niveau minimum d’accès (Onisep)"],["2 438 €","brut par mois pour débuter, jusqu’à 3 000 € (Onisep)"],["43 300 €","brut par an en moyenne dans les offres d’emploi (Apec, d’après L’Étudiant)"],["10 948","projets de recrutement en 2026 pour les ingénieurs R&D de l’industrie, famille voisine (BMO)"]],
+ou:["Entreprises industrielles","Bureaux d’études","Laboratoires de recherche"],
+vo:[["Après la 3e","Seconde générale et technologique, puis un bac qui mène aux études supérieures"],["Après le bac","Licence, BUT, classe prépa ou cycle ingénieur : 5 ans d’études au total"],["Diplôme","Master mention automatique, robotique, ou diplôme d’ingénieur en robotique ou mécatronique (Toulouse III, Limoges, Centrale Lille…)"]],
+form:"On apprend les maths, l’automatique, l’informatique et la mécanique, puis à concevoir un robot de l’idée jusqu’à sa mise en service.",
+real:["L’Onisep décrit un secteur en développement","Les offres acceptent des débutants : 38 % demandent moins de 2 ans d’expérience (Apec, d’après L’Étudiant)","Le recrutement de cadres reste prudent : intentions au plus bas au 3e trimestre 2026 (Apec)"],
+liens:[["Fiche métier : roboticien, roboticienne",O+"ressources/univers-metier/metiers/roboticien-roboticienne","Onisep","Le métier, les études et le salaire"],["Devenir roboticien : métier, études, salaire","https://www.letudiant.fr/metiers/secteur/industrie/roboticien.html","L’Étudiant","Salaires d’après l’Apec"]],
+verif:[["Niveau minimum d’accès bac + 5 ; salaire débutant 2 438 € brut (2 438 à 3 000 €) ; secteur en développement ; masters et diplômes d’ingénieur cités","Onisep, fiche « roboticien » (synonyme : ingénieur en robotique)","sourcé"],["Recrutement : le BMO 2026 donne 10 948 projets pour « ingénieurs et cadres d’étude, recherche et développement (industrie) », dont 47 % jugés difficiles ; aucun chiffre propre à la robotique","France Travail, BMO 2026 (données ouvertes, relayées par travail-industrie.com)","en cours"],["Offres d’emploi : salaire moyen de 43 300 € brut par an ; 38 % des offres pour moins de 2 ans d’expérience","Apec, cité par L’Étudiant (source secondaire acceptée)","sourcé"],["Marché des cadres : intentions de recrutement au plus bas au 3e trimestre 2026","Apec, baromètre d’août 2026","sourcé"],nia(),vid(),hdf(),lnkOK(2)],
+r:[PV],
+qd:[["Concevoir","Imaginer un robot ou une machine automatisée pour répondre à un besoin."],["Programmer","Écrire les programmes qui commandent les mouvements."],["Tester","Vérifier que le robot fonctionne, en sécurité."],["Installer","Mettre en service le robot chez le client ou dans l’usine."]],
+lf:[["Master mention automatique, robotique",null,"Après la licence","université master automatique robotique"],["Diplôme d’ingénieur en robotique ou mécatronique",null,"Après le bac","école d’ingénieurs robotique mécatronique"]],
+pi:[["b","Universités (masters automatique, robotique)","université master automatique robotique"],["b","Écoles d’ingénieurs (robotique, mécatronique)","école d’ingénieurs robotique mécatronique"]],
+ian:NIAN});
+
+add({id:"couturier",n:"Couturier·ère industriel·le (mode et luxe)",e:"🧵",d:"artisanat",t:["creer","construire"],
+desc:"Il ou elle réalise des vêtements, des uniformes ou du linge de maison en assemblant les pièces à la machine ; dans le luxe, il ou elle monte des produits haut de gamme.",
+voie:["CAP métiers de la mode, option vêtement flou ou vêtement tailleur","Bac pro métiers de la couture et de la confection","Option : TP couturier en atelier mode et luxe, ou BTS métiers de la mode - vêtements"],v:"pro",nv:1,ia:"n",env:"A",
+c:[["CAP","niveau minimum d’accès (Onisep)"],["1 867 €","brut par mois pour débuter (Onisep)"],["20 000","postes manuels à pourvoir dans les ateliers du luxe, selon le Comité Colbert (France Travail)"],["Top 10","des métiers du luxe qui recrutent : mécanicien en confection, tailleur-couturier… (France Travail, 2023)"]],
+ou:["Ateliers de maisons de mode et de luxe","Entreprises de confection de vêtements, d’uniformes et de linge de maison","Ateliers de haute fabrication"],
+vo:[["Après la 3e","CAP métiers de la mode, option vêtement flou ou tailleur (2 ans), ou bac pro métiers de la couture et de la confection (3 ans)"],["Après le CAP","TP couturier en atelier mode et luxe, en 1 an"],["Après le bac","BTS métiers de la mode - vêtements, 2 ans"]],
+form:"On apprend à lire un patron, à utiliser les machines à coudre et à monter un vêtement étape par étape.",
+real:["De la qualité de chaque opération dépendent la qualité finale et le respect des délais (Onisep)","Dans le luxe, le ou la couturier·ère haute fabrication monte un produit haut de gamme (Onisep)","Les grandes maisons forment leurs artisans en interne : 18 mois en moyenne chez Hermès (France Travail)"],
+liens:[["Fiche métier : couturier industriel, couturière industrielle",O+"ressources/univers-metier/metiers/couturier-industriel-couturiere-industrielle","Onisep","Le métier, les études et le salaire"],["TP couturier en atelier mode et luxe",O+"ressources/univers-formation/formations/lycees/tp-couturier-en-atelier-mode-et-luxe","Onisep","Durée, niveau et établissements"],["Le luxe, une affaire de savoir-faire",LUX,"France Travail","Métiers qui recrutent dans le luxe"],["Les métiers et l’emploi dans la mode et le luxe",O+"metier/decouvrir-le-monde-professionnel/mode-et-luxe/les-metiers-et-l-emploi-dans-la-mode-et-le-luxe","Onisep","Un secteur qui recrute"]],
+verif:[["Niveau minimum d’accès CAP, salaire débutant 1 867 € brut, formations (CAP métiers de la mode, TP, bac pro, BTS) ; synonyme : mécanicien en confection","Onisep, fiche « couturier industriel »","sourcé"],["Recrutement : mécanicien en confection et tailleur-couturier dans le top 10 des métiers du luxe qui recrutent ; 20 000 postes manuels à pourvoir dans les ateliers (Comité Colbert) ; données de 2023, donc datées","France Travail, Portrait sectoriel du luxe (Pôle emploi, septembre 2023)","sourcé"],nia(),vid(),hdf(),lnkOK(4)],
+r:[PV],
+qd:[["Assembler","Coudre les pièces d’un vêtement ou d’un produit à la machine."],["Régler","Préparer et surveiller sa machine à coudre."],["Contrôler","Vérifier la qualité de chaque couture."],["Tenir les délais","Suivre le rythme de l’atelier."]],
+lf:[["CAP métiers de la mode - vêtement flou","ressources/univers-formation/formations/lycees/cap-metiers-de-la-mode-vetement-flou","Après la 3e","lycée professionnel CAP métiers de la mode vêtement flou"],["Bac pro métiers de la couture et de la confection","ressources/univers-formation/formations/lycees/bac-pro-metiers-de-la-couture-et-de-la-confection","Après la 3e","lycée professionnel bac pro métiers de la couture et de la confection"],["TP couturier en atelier mode et luxe","ressources/univers-formation/formations/lycees/tp-couturier-en-atelier-mode-et-luxe","Après le CAP","centre de formation couturier atelier mode et luxe"]],
+pi:[["3","Lycées professionnels (CAP métiers de la mode)","lycée professionnel CAP métiers de la mode"],["3","Lycées professionnels (bac pro couture et confection)","lycée professionnel métiers de la couture et de la confection"],["b","Centres de formation (TP couturier mode et luxe)","centre de formation couturier atelier mode luxe"]],
+ian:NIAN});
+
+add({id:"technidrone",n:"Technicien·ne de fabrication de drones",e:"🚁",d:"mobilite",t:["construire","numerique"],
+desc:"Il ou elle assemble, règle et teste des drones, de l’électronique à l’appareil prêt à voler.",
+voie:["Bac pro CIEL (cybersécurité, informatique, réseaux, électronique), option dronautique dans un lycée","Bac pro aéronautique (avionique, structure ou systèmes)","Option : BTS aéronautique ou autre BTS technique"],v:"pro",nv:1,ia:"n",env:"A",
+c:[["11","élèves dans l’option dronautique du bac pro CIEL, une première en France (AFP)"],["2027","début prévu d’une production de drones en série dans une usine Renault (Thales)"],["Dès le bac pro","des emplois accessibles dans les entreprises de la filière (académie de Nantes)"],["Pas de fiche","Onisep dédiée à ce métier pour l’instant"]],
+ou:["Entreprises qui fabriquent des drones","Industriels de l’aéronautique","Entreprises qui utilisent des drones pour l’inspection ou la mesure"],
+vo:[["Après la 3e","Bac pro aéronautique (3 ans) ou bac pro CIEL ; l’option dronautique n’existe aujourd’hui que dans un lycée d’Alsace"],["Après le bac pro","BTS aéronautique ou autre BTS technique, 2 ans"],["Autre voie","Pilote de drone, souvent en indépendant : métier voisin, avec peu d’emplois"]],
+form:"On apprend l’électronique, les réseaux et l’usage du drone comme outil, puis à assembler et tester un appareil.",
+real:["Un métier qui se structure : peu de formations dédiées pour l’instant (AFP)","Les besoins de recrutement ne sont pas chiffrés : le Gifas n’annonce pas de plan de recrutement drones à ce jour (AFP)","Piloter des drones à son compte existe, mais le volume d’emplois est jugé faible (L’Étudiant)"],
+liens:[["Fiche métier voisine : pilote de drone",O+"ressources/univers-metier/metiers/pilote-de-drone","Onisep","Statut, formation et emploi"],["Les formations pour exercer dans la construction aéronautique, ferroviaire et navale",CONSTR+"les-formations-pour-exercer-dans-la-construction-aeronautique-ferroviaire-et-navale","Onisep","Bac pro aéronautique, CIEL, BTS"],["Des lycéens préparent un bac option drones","https://www.lagazettefrance.fr/article/des-lyceens-preparent-un-bac-option-drones-une-premiere-qui-interesse-l-armee","La Gazette France (dépêche AFP)","L’option dronautique du bac pro CIEL"]],
+verif:[["Fiche Onisep dédiée à la fabrication de drones : non trouvée ; fiche voisine « pilote de drone » (niveau « autre formation », statut indépendant ou salarié)","Onisep","sourcé"],["Formation : option dronautique du bac pro CIEL au lycée Louise Weiss (Sainte-Marie-aux-Mines), 11 élèves, première en France ; bac pro aéronautique et BTS aéronautique","Dépêche AFP, 2026 ; Onisep","sourcé"],["Recrutement : aucun chiffre d’emplois propre à la fabrication de drones ; le Gifas n’annonce pas de plan de recrutement drones ; production en série annoncée par Renault et Thales à partir de 2027, sans achats importants prévus en France","Dépêche AFP sur le Gifas (2026) ; Thales et Reuters (16 juin 2026)","en cours"],["Pilote de drone indépendant (auto-entrepreneur) : recrutement et volume d’emplois jugés faibles ; nouvelles certifications depuis le 1er janvier 2026","L’Étudiant ; Assemblée nationale, question écrite ; Onisep","sourcé"],["Salaire débutant : aucune valeur propre au métier dans une source officielle ; rien affiché","—","en cours"],["Contenu : fiche limitée à la fabrication et à l’assemblage de drones, sans récit de conflit (règle « contenu pour mineurs »)","Choix éditorial","validé"],nia(),vid(),hdf(),lnk()],
+r:[PV],
+qd:[["Assembler","Monter les pièces, les moteurs et l’électronique d’un drone."],["Régler","Programmer et paramétrer les capteurs et les commandes."],["Tester","Faire voler l’appareil et vérifier qu’il répond bien."],["Contrôler","Appliquer les règles de qualité et de sécurité."]],
+lf:[["Bac pro CIEL, option dronautique",null,"Après la 3e","lycée professionnel bac pro cybersécurité informatique réseaux électronique"],["Bac pro aéronautique option systèmes","ressources/univers-formation/formations/lycees/bac-pro-aeronautique-option-systemes","Après la 3e","lycée professionnel bac pro aéronautique option systèmes"]],
+pi:[["3","Lycées professionnels (bac pro CIEL, aéronautique)","lycée professionnel bac pro aéronautique"],["b","Lycées et écoles (BTS aéronautique)","BTS aéronautique"]],
+ian:NIAN});
+
+add({id:"orfevre",n:"Orfèvre",e:"🥈",d:"artisanat",t:["creer","construire"],
+desc:"Il ou elle façonne l’argent ou le vermeil pour créer, restaurer ou transformer des objets décoratifs ou utilitaires.",
+voie:["CAP orfèvre (options monteur, tourneur-repousseur, polisseur-aviveur, planeur)","BMA orfèvrerie (2 ans) après le CAP","Option : DN MADE mention matériaux ou ornement"],v:"pro",nv:1,ia:"n",env:"A",
+c:[["CAP","niveau minimum d’accès (Onisep)"],["1 868 €","brut par mois pour débuter (Onisep)"],["20 000","postes manuels à pourvoir dans les ateliers du luxe, tous métiers confondus (Comité Colbert, France Travail)"],["Top 10","des métiers du luxe qui recrutent : l’orfèvre en fait partie (France Travail, 2023)"]],
+ou:["Maisons d’orfèvrerie","Ateliers d’artisans, à son compte","Maisons de luxe et ateliers de restauration d’objets"],
+vo:[["Après la 3e","CAP orfèvre, 2 ans, avec quatre options"],["Après le CAP","BMA orfèvrerie, 2 ans, option monture-tournure ou gravure-ciselure"],["Après le bac","DN MADE mention matériaux ou ornement, 3 ans"]],
+form:"On apprend à travailler le métal avec des outils parfois très anciens, comme le tournage-repoussage, et à finir une pièce avec précision.",
+real:["Beaucoup de restauration de pièces anciennes (Onisep)","Un métier manuel : masque, gants et atelier ventilé sont nécessaires (Onisep)","À son compte, il faut aussi savoir vendre et gérer son entreprise (Onisep)","Métier de petite taille : les chiffres du luxe portent sur tous les ateliers, pas sur l’orfèvre seul (France Travail)"],
+liens:[["Fiche métier : orfèvre",O+"ressources/univers-metier/metiers/orfevre","Onisep","Le métier, les études et le salaire"],["Les métiers et l’emploi dans l’artisanat d’art",O+"metier/decouvrir-le-monde-professionnel/artisanat-d-art/les-metiers-et-l-emploi-dans-l-artisanat-d-art","Onisep","Métiers en pénurie"],["DN MADE mention ornement",O+"ressources/univers-formation/formations/post-bac/dn-made-mention-ornement","Onisep","Après le bac"],["Le luxe, une affaire de savoir-faire",LUX,"France Travail","Métiers qui recrutent dans le luxe"]],
+verif:[["Niveau minimum d’accès CAP, salaire débutant 1 868 € brut, statuts artisan ou salarié, formations (CAP orfèvre, BMA, DN MADE)","Onisep, fiche métier","sourcé"],["Recrutement : orfèvre cité parmi les métiers en pénurie (Onisep) et dans le top 10 des métiers du luxe qui recrutent (septembre 2023) ; aucun chiffre propre à l’orfèvre","Onisep ; France Travail, Portrait sectoriel du luxe","sourcé"],["« Emploi garanti à l’issue de la formation » : annonce de la filière, non reprise dans la fiche car non vérifiée","France Travail (page luxe)","validé"],nia(),vid(),hdf(),lnkOK(4)],
+r:[PV],
+qd:[["Façonner","Donner sa forme à une pièce en argent ou en vermeil."],["Restaurer","Remettre en état des objets anciens."],["Finir","Polir et aviver la pièce jusqu’au rendu final."],["Créer","Réaliser une pièce à partir d’une commande ou d’un dessin."]],
+lf:[["DN MADE mention ornement","ressources/univers-formation/formations/post-bac/dn-made-mention-ornement","Après le bac","école DN MADE ornement"],["CAP orfèvre",null,"Après la 3e","lycée professionnel CAP orfèvre"]],
+pi:[["3","Lycées et écoles de métiers d’art (CAP orfèvre)","CAP orfèvre"],["b","Écoles (DN MADE ornement ou matériaux)","DN MADE ornement"]],
+ian:NIAN});
+
+add({id:"pnc",n:"Hôtesse de l’air / steward",e:"🛫",d:"mobilite",t:["aider","bouger"],
+desc:"Il ou elle veille à la sécurité et au bien-être des passagers à bord d’un avion, du décollage à l’atterrissage.",
+voie:["Un bac (tous les bacs sont acceptés)","Certificat de membre d’équipage de cabine (CCA), formation payante agréée par la DGAC","Option : CQP personnel navigant commercial, ou bac + 2 en tourisme ou en langues"],v:"gen",nv:1,ia:"n",env:"P",
+c:[["Bac","niveau minimum d’accès, mais les candidats ont souvent un bac + 2 (Onisep, CIDJ)"],["1 867 €","brut par mois pour débuter (Onisep)"],["CCA","certification européenne obligatoire pour exercer (CIDJ)"],["678 000","membres d’équipage de cabine à recruter dans le monde d’ici 2034 (étude CAE 2025, TourMaG)"]],
+ou:["Compagnies aériennes","Aviation privée (vols en jets privés)"],
+vo:[["Après la 3e","Pas de voie directe : on passe d’abord un bac, tous les bacs sont acceptés (L’Étudiant)"],["Après le bac","Formation au CCA dans un organisme agréé par la DGAC ; l’anglais oral compte beaucoup"],["Pour aller plus loin","CQP personnel navigant commercial, puis chef·fe de cabine par promotion interne"]],
+form:"On apprend les procédures de sécurité et de sûreté, l’accueil et le service des passagers.",
+real:["Un bon niveau d’anglais est exigé, une seconde langue est un atout (L’Étudiant)","Le CCA ne s’obtient pas en classe : c’est une formation payante dans un organisme agréé (CIDJ)","On peut évoluer vers chef·fe de cabine par promotion interne (L’Étudiant)"],
+liens:[["Fiche métier : hôtesse de l’air, steward",O+"ressources/univers-metier/metiers/hotesse-de-l-air-steward","Onisep","Le métier, les études et le salaire"],["Hôtesse de l’air, steward","https://www.cidj.com/s-orienter/metiers/hotesse-de-l-air-steward","CIDJ","Le CCA et les conditions d’accès"],["Devenir hôtesse de l’air ou steward","https://www.letudiant.fr/metiers/secteur/aeronautique-et-espace/hotesse-de-lair.html","L’Étudiant","Études, langues et salaire"]],
+verif:[["Niveau minimum d’accès bac ou équivalent, salaire débutant 1 867 € brut, statut salarié, synonymes (agent de bord, PNC)","Onisep, fiche métier","sourcé"],["CCA obligatoire (certification européenne, organismes agréés par la DGAC), niveau bac et en réalité souvent bac + 2 ; CQP PNC possible","CIDJ, fiche métier","sourcé"],["Recrutement : estimation mondiale (678 000 membres d’équipage de cabine d’ici 2034) ; aucun chiffre pour la France","Étude CAE 2025, relayée par TourMaG (source secondaire)","en cours"],nia(),vid(),hdf(),lnkOK(3)],
+r:[PV],
+qd:[["Accueillir","Recevoir les passagers à bord et les installer."],["Sécuriser","Expliquer et faire appliquer les consignes de sécurité."],["Servir","Assurer le service et le confort pendant le vol."],["Secourir","Intervenir en cas de malaise, avec le reste de l’équipage."]],
+lf:[["Certificat de membre d’équipage de cabine (CCA)",null,"Après le bac","organisme de formation agréé DGAC CCA personnel navigant commercial"]],
+pi:[["b","Organismes agréés par la DGAC (CCA)","formation hôtesse de l'air steward CCA"]],
+ian:NIAN});
+
+/* mélange des métiers à égalité dans le quiz, comme au chargement initial */
+(function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}})(M);
+})();
+
 /* ===== LOT I (décembre 2026) : métiers qui recrutent par département, mots simples, « Mes pistes » ===== */
 (function(){
 var css=document.createElement("style");
@@ -2526,6 +2663,25 @@ home=function(){
   if(i<0)return h;
   var j=h.indexOf("</button>",i)+9;
   return h.slice(0,j)+btn+h.slice(j);
+};
+})();
+
+/* ===== Cœur « Mes pistes » aussi au début de la recherche « Je connais mon métier » (13 décembre 2026, nuit) ===== */
+(function(){
+var css=document.createElement("style");
+css.textContent=".hrtq svg{flex:none;width:22px;height:22px;display:block}.hrtq svg path{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-dasharray:2.4 3.2;stroke-linecap:round}.hrtq.vide{background:transparent;border-color:var(--muted);border-style:dashed;color:var(--muted)}";
+document.head.appendChild(css);
+var HV='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+function nbP(){var n=0;try{var v=JSON.parse(localStorage.getItem("orient-pistes")||"[]");if(Array.isArray(v))n=v.filter(function(i){return M.some(function(m){return m.id===i})}).length}catch(e){}return n}
+var _cnH=connu;
+connu=function(){
+  var n=nbP(),btn=n?'<button type="button" class="kqbtn hrtq" data-go="pistes" style="margin-top:0;margin-bottom:12px"><span aria-hidden="true">❤️</span> Mes pistes ('+n+')</button>'
+    :'<button type="button" class="kqbtn hrtq vide" data-go="pistes" style="margin-top:0;margin-bottom:12px" aria-label="Mes pistes : rien gardé pour l’instant">'+HV+' Mes pistes</button>';
+  return btn+_cnH();
+};
+var _hmQ=home;
+home=function(){
+  return _hmQ().replace('Vérifie sur l’Onisep.</li></ul></div>','Vérifie sur l’Onisep.</li><li><b>❤️ Mes pistes :</b> sur la fiche d’un métier, touche « Garder dans Mes pistes » pour le mettre de côté. Tu retrouves ta liste avec le bouton « Mes pistes » (en haut de la page « Je connais mon métier ») ; ton professeur principal ou la PsyEN peut la regarder avec toi. Elle reste uniquement sur cet appareil, rien n’est envoyé : sur un ordinateur partagé, efface-la avant de partir.</li></ul></div>');
 };
 })();
 
