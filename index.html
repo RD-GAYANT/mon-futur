@@ -2297,6 +2297,238 @@ pi:[["3","Lycées professionnels (électricité, métiers de l’électricité)"
 ian:SIA+"80 % des employeurs du bâtiment et des travaux publics pensent que l’IA aura peu ou pas d’effet sur leur métier d’ici 5 ans ; les ouvriers du BTP font partie des métiers peu touchés (classement indicatif)."});
 })();
 
+/* ===== LOT J (décembre 2026) : 6 métiers dans les domaines les moins fournis (tourisme, numérique, architecture, création, sciences) ===== */
+(function(){
+var SIA="France Travail, Éclairages et synthèses n° 91 (17 novembre 2026), enquête auprès de 16 000 employeurs : ";
+function hdf(){return ["Projets de recrutement en Hauts-de-France","France Travail, BMO 2026 Hauts-de-France : volume propre à ce métier à chercher dans la base statistiques.francetravail.org/bmo ; aucune valeur affichée aux élèves","en cours"]}
+function lnk(){return ["Liens Onisep de la fiche","Liens nouveaux (lot J, 13/12/2026) : à tester par l’enseignant dans le volet « Liens à tester »","en cours"]}
+function add(d){
+  M.push({id:d.id,n:d.n,e:d.e,d:d.d,t:d.t,desc:d.desc,voie:d.voie,mat:"",exi:""});
+  V[d.id]=d.v;NV[d.id]=d.nv;IAV[d.id]=d.ia;ENV[d.id]=d.env;
+  F[d.id]={c:d.c,ou:d.ou,voie:d.vo,form:d.form,real:d.real,liens:d.liens,verif:d.verif};
+  R[d.id]=d.r;QD[d.id]=d.qd;LF[d.id]=d.lf;PIST[d.id]=d.pi;IAN[d.id]=d.ian;
+}
+var G="Pastille IA verte (peu ou pas d’impact)",N0="Pastille IA vide";
+var NIAN="Pastille vide : aucune information propre à ce métier trouvée (l’étude France Travail de novembre 2026 classe des familles de métiers, pas ce métier précisément).";
+var CIDJ="CIDJ, article résumant l’étude France Travail n° 91 : ";
+var VP="ParcoursMétiers.tv, plateforme relayée par des académies de l’Éducation nationale (vidéos réalisées par des jeunes avec leurs enseignants) : lien affiché dans la fiche, à chercher par métier";
+var PV=["Vidéos","Chercher le métier sur ParcoursMétiers.tv","https://www.parcoursmetiers.tv/","Des jeunes qui parlent aux jeunes"];
+function nia(){return [N0,"Pas d’information propre à ce métier : l’étude France Travail de novembre 2026 ne le cite pas ; la pastille reste vide comme prévu par la règle de l’application","validé"]}
+function vid(){return ["Témoignages et vidéos de professionnels",VP,"sourcé"]}
+
+add({id:"gouvernant",n:"Gouvernant·e d’hôtel",e:"🛏️",d:"tourisme",t:["organiser","bouger"],
+desc:"Il ou elle dirige l’équipe qui nettoie et prépare les chambres d’un hôtel, et veille à ce que tout soit impeccable pour les clients.",
+voie:["CAP commercialisation et services en hôtel-café-restaurant","Bac techno hôtellerie-restauration, BP gouvernante ou titre professionnel","Option : BTS management en hôtellerie-restauration"],v:"pro",nv:1,ia:"n",env:"PA",
+c:[["Bac","ou équivalent : niveau minimum d’accès (Onisep)"],["1 an","pour le titre professionnel gouvernant en hôtellerie (niveau bac)"],["Jusqu’à 50","personnes dans l’équipe d’un grand hôtel (Onisep)"],["CAP","un CAP de l’hôtellerie pour commencer (CIDJ)"]],
+ou:["Hôtels, des petits établissements aux grands hôtels","Villages de vacances","Maisons de retraite et cliniques"],
+vo:[["Après la 3e","CAP commercialisation et services en hôtel-café-restaurant, 2 ans"],["Le bac","Bac techno sciences et technologies de l’hôtellerie et de la restauration, ou BP gouvernante"],["Autre entrée","Titre professionnel gouvernant en hôtellerie : 1 an, niveau bac"],["Plus tard","BTS management en hôtellerie-restauration ; puis premier·ère gouvernant·e, gouvernant·e général·e dans un grand hôtel (plus de 100 chambres)"]],
+form:"On apprend l’entretien des chambres, la gestion du linge et des stocks, et à encadrer une équipe.",
+real:["Un métier très physique : on est toujours en mouvement dans les étages (Onisep)","Rigueur, organisation et apparence très soignée sont indispensables (Onisep)","Dans un grand hôtel, on peut évoluer vers gouvernant·e général·e, responsable de tout l’hôtel (Onisep)"],
+liens:[["Fiche métier : gouvernant, gouvernante",O+"ressources/univers-metier/metiers/gouvernante","Onisep","Le métier"],["Titre professionnel gouvernant en hôtellerie",O+"ressources/univers-formation/formations/lycees/tp-gouvernant-en-hotellerie","Onisep","Durée, niveau et établissements"],["Gouvernant, gouvernante d’hôtel","https://www.cidj.com/s-orienter/metiers/gouvernant-gouvernante-d-hotel","CIDJ","Formations du CAP au BTS"]],
+verif:[["Niveau minimum d’accès : bac ou équivalent ; missions ; équipe jusqu’à 50 personnes ; évolution (premier gouvernant, gouvernant général)","Onisep, fiche métier","sourcé"],["Formations : CAP commercialisation et services en hôtel-café-restaurant, bac techno hôtellerie-restauration, BP gouvernante, titre professionnel gouvernant en hôtellerie (1 an, niveau 4), BTS management en hôtellerie-restauration","Onisep (fiche formation du titre professionnel) ; CIDJ, fiche métier (source secondaire acceptée)","sourcé"],["Salaire débutant : l’Onisep indique seulement « variable en fonction du lieu d’exercice » ; un site privé donne 1 650 à 1 850 € brut, non retenu ; aucune valeur affichée","Onisep","en cours"],["Recrutement : aucun chiffre propre au métier dans les sources officielles consultées ; employeurs cités par l’Onisep : hôtels, villages de vacances, maisons de retraite, cliniques","Onisep ; France Compétences (fiche du titre de gouvernant)","en cours"],nia(),vid(),hdf(),lnk()],
+r:[PV],
+qd:[["Encadrer","Organiser le travail de l’équipe qui prépare les chambres."],["Contrôler","Vérifier que chaque chambre est impeccable avant l’arrivée des clients."],["Gérer","Suivre le linge, les produits et les stocks."],["Coordonner","Travailler avec la réception et les entreprises extérieures."]],
+lf:[["Titre professionnel gouvernant en hôtellerie","ressources/univers-formation/formations/lycees/tp-gouvernant-en-hotellerie","Niveau bac","centre de formation titre professionnel gouvernant hôtellerie"],["CAP commercialisation et services en hôtel-café-restaurant",null,"Après la 3e","lycée hôtelier CAP commercialisation et services en hôtel café restaurant"]],
+pi:[["3","Lycées hôteliers","lycée hôtelier"],["3","Lycées professionnels (CAP de l’hôtellerie)","lycée professionnel CAP commercialisation services hôtel café restaurant"],["b","Centres de formation (titre gouvernant en hôtellerie)","centre de formation gouvernant hôtellerie"]],
+ian:NIAN});
+
+add({id:"fibre",n:"Monteur·se en réseaux de communication (fibre optique)",e:"📡",d:"numerique",t:["construire","numerique"],
+desc:"Il ou elle tire les câbles de fibre optique et raccorde les logements à Internet, en vérifiant que tout fonctionne avant de repartir.",
+voie:["TP installateur de réseaux de télécommunications en fibre optique","Bac pro cybersécurité, informatique et réseaux, électronique"],v:"pro",nv:1,ia:"g",env:"DA",
+c:[["CAP","ou équivalent : niveau minimum d’accès (Onisep)"],["1 an","pour le titre professionnel en fibre optique, en apprentissage dès 16 ans (Onisep)"],["1 867 €","brut par mois pour débuter (Onisep)"],["73 %","taux de qualification du métier : il exige un vrai savoir-faire (Onisep)"]],
+ou:["Chez les clients, pour raccorder les logements","Sur les chantiers de déploiement du réseau","Entreprises de télécoms, de bâtiment et de travaux publics ou sous-traitants"],
+vo:[["Après la 3e","Bac pro cybersécurité, informatique et réseaux, électronique (3 ans), ou certification de câbleur-raccordeur fibre optique"],["Dès 16 ans","Titre professionnel installateur de réseaux de télécommunications en fibre optique : 1 an, en apprentissage"],["Pour aller plus loin","Chef·fe d’équipe, ou technicien·ne télécoms et réseaux (niveau bac + 2)"]],
+form:"On apprend à poser et à raccorder la fibre, à tester la ligne et à travailler en sécurité sur les chantiers.",
+real:["Le métier recrute avec le déploiement et la généralisation de la fibre sur tout le territoire (Onisep)","L’alternance est plébiscitée par les entreprises : c’est un bon moyen de démarrer (Onisep)","Une vision normale des couleurs (pas de daltonisme) est indispensable (Onisep)"],
+liens:[["Fiche métier : monteur, monteuse en réseaux de communication (fibre)",O+"ressources/univers-metier/metiers/monteur-monteuse-en-reseaux-de-communication-fibre","Onisep","Le métier"],["Titre professionnel installateur de réseaux en fibre optique",O+"ressources/univers-formation/formations/lycees/tp-installateur-de-reseaux-de-telecommunications-en-fibre-optique","Onisep","Durée, niveau et établissements"],["Fiche métier : technicien, technicienne télécoms et réseaux",O+"ressources/univers-metier/metiers/technicien-technicienne-telecoms-et-reseaux","Onisep","Un métier voisin, bac + 2"]],
+verif:[["Niveau minimum d’accès CAP ou équivalent, salaire débutant à partir de 1 867 € brut, statut salarié","Onisep, fiche métier","sourcé"],["TP installateur de réseaux de télécommunications en fibre optique : 1 an en apprentissage dès 16 ans (niveau CAP) ; bac pro cybersécurité, informatique et réseaux, électronique ; certification câbleur-raccordeur fibre optique et FTTH","Onisep, fiches métier et formation","sourcé"],["Recrutement : « le métier recrute » avec le déploiement de la fibre ; alternance plébiscitée ; taux de qualification de 73 %","Onisep, fiche métier","sourcé"],[G,SIA+"les métiers du bâtiment et des travaux publics et une partie des professions industrielles devraient être moins touchés par l’IA ; classement indicatif ("+CIDJ.replace(": ","")+")","sourcé"],vid(),hdf(),lnk()],
+r:[PV],
+qd:[["Tirer","Poser les câbles de fibre optique dans les immeubles ou les maisons."],["Raccorder","Brancher le logement du client au réseau."],["Tester","Vérifier que toute l’installation fonctionne avant de partir."],["Se déplacer","Aller d’un chantier ou d’un logement à l’autre dans la journée."]],
+lf:[["Titre professionnel installateur de réseaux en fibre optique","ressources/univers-formation/formations/lycees/tp-installateur-de-reseaux-de-telecommunications-en-fibre-optique","Dès 16 ans","centre de formation installateur réseaux télécommunications fibre optique"],["Bac pro cybersécurité, informatique et réseaux, électronique",null,"Après la 3e","lycée professionnel bac pro cybersécurité informatique réseaux électronique"]],
+pi:[["3","Lycées professionnels (bac pro CIEL)","lycée professionnel bac pro cybersécurité informatique réseaux électronique"],["3","Centres de formation et CFA (fibre optique)","CFA formation installateur fibre optique télécommunications"]],
+ian:SIA+"les métiers du bâtiment et des travaux publics et une partie des professions industrielles devraient être moins touchés par l’IA d’ici 5 ans (classement indicatif)."});
+
+add({id:"hydrogeologue",n:"Hydrogéologue",e:"💧",d:"sciences",t:["science","nature","bouger"],
+desc:"Il ou elle étudie et surveille les nappes d’eau souterraines pour trouver de l’eau potable et protéger les sols de la pollution.",
+voie:["Seconde générale et technologique, puis un bac qui mène aux études supérieures","Licence scientifique (3 ans)","Master en hydrogéologie ou en géosciences, ou diplôme d’ingénieur en géologie"],v:"gen",nv:3,ia:"n",env:"DB",
+c:[["bac + 5","niveau minimum d’accès (Onisep)"],["1 880 à 2 500 €","brut par mois pour débuter, selon les sources (Onisep, CIDJ)"],["5 ans","de master ou de diplôme d’ingénieur après le bac (Onisep)"],["BRGM","un des grands employeurs, avec les agences de l’eau (Onisep)"]],
+ou:["BRGM (Bureau de recherches géologiques et minières)","Agences de l’eau, collectivités et services de l’État","Bureaux d’études et cabinets de conseil","Compagnies minières et pétrolières"],
+vo:[["Après la 3e","Seconde puis un bac, qui mène aux études supérieures de sciences"],["Après le bac","Licence scientifique (3 ans), puis master en hydrogéologie, géosciences et exploration (2 ans)"],["Autre entrée","Diplôme d’ingénieur en géologie : 5 ans après le bac"],["Plus tard","Se spécialiser (modélisation, qualité de l’eau, géothermie…), en France ou à l’étranger"]],
+form:"Géologie, hydrologie, chimie de l’eau, cartographie et modélisation, rédaction de rapports ; l’anglais est utile pour les missions à l’étranger.",
+real:["Une grande partie du travail consiste à analyser des données, modéliser et rédiger des rapports pour aider le client à décider (Onisep)","Déplacements fréquents sur le terrain, en France et parfois à l’étranger (Onisep)","Un métier de niche : le métier voisin de géologue compte environ 7 000 personnes en France et offre peu de débouchés (Onisep)"],
+liens:[["Fiche métier : hydrogéologue",O+"ressources/univers-metier/metiers/hydrogeologue","Onisep","Le métier, les études, le salaire"],["Fiche métier : géologue",O+"ressources/univers-metier/metiers/geologue","Onisep","Un métier voisin"],["Hydrogéologue","https://www.cidj.com/s-orienter/metiers/hydrogeologue","CIDJ","Missions, employeurs et formations"]],
+verif:[["Niveau minimum d’accès bac + 5, salaire débutant 1 880 € brut, statuts fonctionnaire ou salarié","Onisep, fiche métier","sourcé"],["Salaire de début : intervalle des sources, 1 880 € (Onisep) à 2 500 € (CIDJ)","Onisep ; CIDJ (source secondaire acceptée)","sourcé"],["Missions, employeurs (BRGM, agences de l’eau, bureaux d’études, compagnies minières et pétrolières), déplacements en France et à l’étranger","Onisep, fiche métier","sourcé"],["Études : 5 ans, diplôme d’ingénieur en géologie ou master en hydrogéologie, géosciences et exploration","Onisep, fiche du géothermicien (métier voisin) ; CIDJ","sourcé"],["Recrutement : l’Onisep ne chiffre pas les débouchés de l’hydrogéologue ; pour le métier voisin de géologue, il parle de peu de débouchés (environ 7 000 géologues en France)","Onisep, fiche géologue","sourcé"],["Série de bac, licence précise : non indiquées par l’Onisep pour ce métier, donc non affichées (mention neutre « un bac qui mène aux études supérieures de sciences »)","Onisep ; choix éditorial de l’application","validé"],nia(),vid(),hdf(),lnk()],
+r:[PV],
+qd:[["Chercher","Repérer les nappes d’eau souterraines à partir de cartes et de documents scientifiques."],["Mesurer","Recueillir et analyser des données sur le terrain."],["Modéliser","Simuler les écoulements de l’eau pour prévoir leur évolution."],["Protéger","Évaluer les risques de pollution des eaux souterraines."]],
+lf:[["Master en hydrogéologie, géosciences et exploration",null,"Après la licence","université master hydrogéologie géosciences"],["Diplôme d’ingénieur en géologie",null,"Après le bac","école d’ingénieurs géologie géosciences"]],
+pi:[["b","Universités (masters de géosciences et d’hydrogéologie)","université master hydrogéologie géosciences"],["b","Écoles d’ingénieurs (géologie, géosciences)","école d’ingénieurs géologie géosciences"]],
+ian:NIAN});
+
+add({id:"urbaniste",n:"Urbaniste",e:"🏙️",d:"architecture",t:["creer","organiser","convaincre"],
+desc:"Il ou elle imagine l’organisation d’une ville ou d’un quartier, avec les élus : logements, transports, espaces publics.",
+voie:["Seconde générale et technologique, puis un bac qui mène aux études supérieures","Licence (3 ans)","Master urbanisme et aménagement, ou double cursus architecte-urbaniste"],v:"gen",nv:3,ia:"n",env:"BP",
+c:[["bac + 5","niveau minimum d’accès (Onisep)"],["2 500 à 3 000 €","brut par mois pour débuter, selon le secteur public ou privé (Onisep)"],["Plus d’un quart","des recrutements se font dans la structure du stage de fin d’études (Onisep)"],["Master","urbanisme et aménagement : 2 ans après une licence (Onisep)"]],
+ou:["Mairies, intercommunalités et autres collectivités","Cabinets d’études et agences privées d’urbanisme","À son compte, après plusieurs années d’expérience"],
+vo:[["Après la 3e","Seconde puis un bac, qui mène aux études supérieures"],["Après le bac","Licence (3 ans), puis master urbanisme et aménagement (2 ans)"],["Autre entrée","Double cursus architecte-urbaniste, ou magistère aménagement"],["Plus tard","Créer sa propre agence ou son bureau d’études en urbanisme"]],
+form:"Aménagement du territoire, droit de l’urbanisme et de l’environnement, cartographie ; les stages comptent beaucoup pour trouver un premier poste.",
+real:["Un métier au service des élus, dans le cadre de la politique publique de la Ville (Onisep)","L’urbaniste aide aussi à réhabiliter les quartiers qui n’offrent pas de bonnes conditions de vie (Onisep)","Des études longues : bac + 5 minimum, et le stage de fin d’études est la porte d’entrée vers un premier emploi (Onisep)"],
+liens:[["Fiche métier : urbaniste",O+"ressources/univers-metier/metiers/urbaniste","Onisep","Le métier, les études, le salaire"],["Double cursus architecte-urbaniste",O+"ressources/univers-formation/formations/post-bac/double-cursus-architecte-urbaniste","Onisep","Programme et établissements"]],
+verif:[["Niveau minimum d’accès bac + 5, salaire débutant à partir de 3 000 € brut (entre 2 500 et 3 000 € selon le secteur public ou privé), statuts fonctionnaire, indépendant ou salarié","Onisep, fiche métier","sourcé"],["Missions au service des élus ; réhabilitation de quartiers ; employeurs : collectivités, cabinets d’études, création d’agence","Onisep, fiche métier","sourcé"],["Études : master urbanisme et aménagement (2 ans après un bac + 3), double cursus architecte-urbaniste, magistère aménagement ; plus d’un quart des recrutements dans la structure du stage de fin d’études","Onisep, fiches métier (urbaniste, chargé d’études PLU) et formation","sourcé"],["Recrutement : aucun chiffre national propre au métier dans les sources officielles consultées ; seul l’appui de l’insertion par le stage est cité","Onisep","en cours"],nia(),vid(),hdf(),lnk()],
+r:[PV],
+qd:[["Diagnostiquer","Étudier un quartier : habitants, logements, transports, espaces publics."],["Concevoir","Imaginer comment faire évoluer la ville ou le quartier."],["Convaincre","Présenter les projets aux élus et aux habitants."],["Suivre","Accompagner la réalisation des opérations d’aménagement."]],
+lf:[["Master urbanisme et aménagement",null,"Après la licence","université master urbanisme aménagement"],["Double cursus architecte-urbaniste","ressources/univers-formation/formations/post-bac/double-cursus-architecte-urbaniste","Après le bac","école nationale supérieure d’architecture double cursus architecte urbaniste"]],
+pi:[["b","Universités (masters d’urbanisme et d’aménagement)","université master urbanisme aménagement"],["b","Écoles d’architecture (double cursus architecte-urbaniste)","école nationale supérieure d’architecture"]],
+ian:NIAN});
+
+add({id:"animation3d",n:"Animateur·rice 2D et 3D (jeu vidéo, cinéma)",e:"🎮",d:"creation",t:["creer","numerique"],
+desc:"Il ou elle donne vie à des personnages, des décors et des objets par ordinateur, pour des jeux vidéo et des films d’animation.",
+voie:["Seconde générale et technologique ou professionnelle","Bac général, STD2A ou bac pro du numérique","DN MADE animation, BUT ou bachelor animation 3D et jeux vidéo","Option : bac + 4 ou + 5 (infographie 3D temps réel, master)"],v:"techno",nv:2,ia:"r",env:"B",
+c:[["bac + 3","niveau minimum d’accès (Onisep)"],["2 000 €","brut par mois pour débuter (Onisep)"],["Portfolio","le dossier de tes travaux et une bande démo comptent beaucoup (L’Étudiant)"],["En équipe","animateurs, modeleurs 3D, graphistes et réalisateur travaillent ensemble (Onisep)"]],
+ou:["Studios de jeux vidéo","Studios de films d’animation et de l’audiovisuel","Équipes de production avec réalisateurs, chefs de projet et graphistes"],
+vo:[["Après la 3e","Seconde générale et technologique ou professionnelle, vers un bac puis des études d’arts appliqués ou du numérique"],["Après le bac","DN MADE mention animation, ou bachelor animation 3D et jeux vidéo : 3 ans"],["Plus loin","Bac + 4 : infographie 3D temps réel et jeux vidéo ; bac + 5 : master audiovisuel, médias interactifs numériques, jeux"],["Pour être recruté·e","Un portfolio et une bande démo qui montrent tes réalisations (L’Étudiant)"]],
+form:"Dessin, perspectives et volumes, logiciels d’animation 2D et 3D, travail en équipe de production.",
+real:["Un film d’animation ou un jeu vidéo est le fruit d’une équipe : animateurs, modeleurs 3D, graphistes, réalisateurs (Onisep)","La 2D demande un très bon coup de crayon ; la 3D, un sens sûr des perspectives et des volumes (Onisep)","Les métiers de l’image numérique sont très exposés à l’IA : pastille rouge, classement indicatif"],
+liens:[["Fiche métier : animateur, animatrice 2D et 3D",O+"ressources/univers-metier/metiers/animateur-animatrice-2d-et-3d","Onisep","Le métier, les études, le salaire"],["Devenir animateur 3D : métier, études, salaire","https://www.letudiant.fr/metiers/secteur/audiovisuel/animateur-3d.html","L’Étudiant","Portfolio et bande démo"]],
+verif:[["Niveau minimum d’accès bac + 3, salaire débutant 2 000 € brut ; secteurs : art et design, audiovisuel, édition, jeu vidéo","Onisep, fiche métier","sourcé"],["Formations : animation 2D, animation 3D cinéma numérique, bachelor animation 3D jeux vidéo, DN MADE animation (fiche du concepteur de jeux vidéo), bac + 4 infographie 3D temps réel, bac + 5 master audiovisuel, médias interactifs numériques, jeux","Onisep, fiches métier (animateur 2D et 3D, concepteur de jeux vidéo)","sourcé"],["Portfolio et bande démo comme clé d’accès","L’Étudiant, fiche métier (source secondaire acceptée)","sourcé"],["Recrutement : aucun chiffre propre au métier trouvé dans une source officielle ; un document de mairie évoque une majorité de contrats courts dans le cinéma d’animation (source non identifiée, non retenue)","Recherche France Travail, Dares","en cours"],["Pastille rouge choisie par l’enseignant le 13/12/2026 (métier de la création d’images, très exposé à l’IA générative) ; aucune source chiffrée propre à ce métier","Choix de l’enseignant ; classement indicatif","sourcé"],vid(),hdf(),lnk()],
+r:[PV],
+qd:[["Animer","Donner vie à des personnages, des objets et des décors."],["Collaborer","Travailler avec les modeleurs 3D, les graphistes et le réalisateur."],["Créer","Imaginer des mouvements crédibles et expressifs."],["Présenter","Montrer sa bande démo pour être recruté·e."]],
+lf:[["DN MADE mention animation",null,"Après le bac","école DN MADE animation"],["Bachelor animation 3D et jeux vidéo",null,"Après le bac","école animation 3D jeu vidéo"]],
+pi:[["b","Lycées et écoles (DN MADE animation)","lycée école DN MADE animation"],["b","Écoles d’animation 3D et de jeu vidéo","école animation 3D jeu vidéo"]],
+ian:"Classé rouge (choix de l’enseignant, 13/12/2026) : les métiers de la création d’images sont très exposés à l’IA générative. Aucune source chiffrée propre à ce métier n’a été trouvée : à valider."});
+
+add({id:"dataanalyst",n:"Data analyst (analyste de données)",e:"📊",d:"numerique",t:["numerique","science","organiser"],
+desc:"Il ou elle analyse de grandes quantités de données pour aider une entreprise à prendre de meilleures décisions.",
+voie:["Seconde générale et technologique, puis un bac qui mène aux études supérieures","BUT science des données ou licence parcours science des données (3 ans)","Option : master ou diplôme d’ingénieur en statistiques, big data et IA"],v:"gen",nv:2,ia:"r",env:"B",
+c:[["bac + 3","niveau minimum d’accès (Onisep)"],["2 900 €","brut par mois pour débuter (Onisep)"],["3 ans","pour le BUT science des données ou une licence parcours science des données (Onisep)"],["DSI","il ou elle travaille souvent à la direction des systèmes d’information d’une entreprise (Onisep)"]],
+ou:["Banque et assurance","Commerce et distribution, e-commerce","Industrie (automobile, agroalimentaire, cosmétiques…)","Santé"],
+vo:[["Après la 3e","Seconde puis un bac, qui mène aux études supérieures"],["Après le bac","BUT science des données (exploration et modélisation statistique), ou licence avec un parcours science des données : 3 ans"],["Option","Master (mathématiques et applications, par exemple) ou diplôme d’ingénieur en statistiques, big data et intelligence artificielle : bac + 5"],["Plus tard","Évoluer vers data scientist ou architecte big data (métiers voisins, Onisep)"]],
+form:"Statistiques, programmation, bases de données et présentation des résultats : les maths et l’informatique sont au cœur du métier.",
+real:["Il ou elle travaille pour des services très variés : marketing, relations clients, production, chaîne logistique (Onisep)","L’informatique est le domaine où les employeurs anticipent le plus de changements liés à l’IA d’ici 5 ans (France Travail, novembre 2026) : pastille rouge, classement indicatif"],
+liens:[["Fiche métier : data analyst",O+"ressources/univers-metier/metiers/data-analyst-analyste-de-donnees","Onisep","Le métier, les études, le salaire"],["Fiche métier : data manager (gestionnaire de données)",O+"ressources/univers-metier/metiers/data-manageur-manageuse-gestionnaire-des-donnees","Onisep","Un métier voisin"],["L’IA et les métiers à 5 ans : la vision des employeurs","https://www.francetravail.org/statistiques-analyses/entreprises/metiers/l-intelligence-artificielle-et-les-metiers-a-5-ans-la-vision-des-employeurs.html?type=article","France Travail","Étude de novembre 2026"]],
+verif:[["Niveau minimum d’accès bac + 3, salaire débutant à partir de 2 900 € brut, statut salarié ; rattachement à la DSI ; secteurs banque-assurances, commerce et distribution, industrie, santé","Onisep, fiche métier","sourcé"],["Études : 3 ans pour le BUT science des données ou une licence parcours science des données ou data sciences ; bac + 5 (ingénieur en statistiques, big data et IA) en option","Onisep, fiche métier","sourcé"],["Master mathématiques et applications : lien de la fiche formation Onisep","Onisep, fiche formation","sourcé"],["Recrutement : aucun chiffre propre au métier dans les sources officielles consultées ; contexte : embauches en CDI des 21-29 ans en recul de 28 % entre novembre 2022 et mars 2026 dans les métiers les plus exposés à l’IA générative","Banque de France et HEC Paris (LIFT), octobre 2026, relayé par Le Monde Informatique (source secondaire acceptée)","en cours"],["Pastille rouge choisie par l’enseignant le 13/12/2026 ; contexte sourcé : l’informatique est le domaine où les employeurs anticipent le plus de changements liés à l’IA","France Travail, Éclairages et synthèses n° 91 (17 novembre 2026), relayé par ChannelNews (source secondaire acceptée)","sourcé"],vid(),hdf(),lnk()],
+r:[PV],
+qd:[["Collecter","Rassembler et organiser les données de l’entreprise."],["Analyser","Repérer des tendances avec des statistiques et des outils informatiques."],["Visualiser","Présenter les résultats avec des graphiques clairs."],["Conseiller","Aider les équipes (marketing, production, logistique) à décider."]],
+lf:[["BUT science des données",null,"Après le bac","IUT BUT science des données"],["Master mathématiques et applications","ressources/univers-formation/formations/post-bac/master-mention-mathematiques-et-applications","Après la licence","université master mathématiques et applications"]],
+pi:[["b","IUT (BUT science des données)","IUT BUT science des données"],["b","Universités (licences et masters de mathématiques et de statistiques)","université licence science des données"]],
+ian:"Classé rouge (choix de l’enseignant, 13/12/2026). Contexte : l’informatique est le domaine où les employeurs anticipent le plus de changements liés à l’IA (France Travail, Éclairages et synthèses n° 91, novembre 2026) ; les embauches en CDI des 21-29 ans ont reculé de 28 % entre novembre 2022 et mars 2026 dans les métiers les plus exposés à l’IA générative (Banque de France et HEC Paris). Pas de classement propre à ce métier : à valider."});
+
+/* mélange des métiers à égalité dans le quiz, comme au chargement initial */
+(function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}})(M);
+})();
+
+/* ===== LOT I (décembre 2026) : métiers qui recrutent par département, mots simples, « Mes pistes » ===== */
+(function(){
+var css=document.createElement("style");
+css.textContent=".rgc{margin-top:12px}.rgc label{display:block;font-weight:700;margin-bottom:6px}.rgsel{width:100%;min-height:48px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:1rem}.rgseg{display:flex;gap:8px;margin-top:10px}.rgseg button{flex:1;min-height:48px;padding:8px;border-radius:14px;border:2px solid var(--violet);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer}.rgseg button[aria-pressed=\"true\"]{background:var(--violet);color:var(--onv)}.hrt{margin:14px 0 0}.hrtb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--violet);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer}.hrtb[aria-pressed=\"true\"]{background:color-mix(in srgb,var(--violet) 14%,var(--card))}.hrtb:active{transform:scale(.97)}";
+document.head.appendChild(css);
+function mt(id){return M.filter(function(x){return x.id===id})[0]}
+function nb(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u202f")}
+var D={"K":{"an":["Professionnels de l’animation socioculturelle","animateur"],"ad":["Aides à domicile et auxiliaires de vie","aes"],"ac":["Aides de cuisine et employés polyvalents de la restauration","cuisinier"],"ae":["Agents d’entretien de locaux","proprete"],"ls":["Employés de libre service","employe"],"ag":["Agriculteurs","agriculteur"],"sv":["Serveurs de cafés restaurants","serveur"],"mg":["Magasiniers et préparateurs de commandes peu qualifiés","magasinier"],"mn":["Personnels de ménage chez des particuliers",""],"as":["Aides-soignants","aidesoignant"],"ar":["Artistes (musique, danse, spectacles)",""],"jd":["Jardiniers des espaces verts et naturels","paysagiste"],"vi":["Viticulteurs, arboriculteurs",""],"se":["Agents de sécurité et de surveillance","agentsecu"],"es":["Éducateurs spécialisés et autres intervenants socio-éducatifs","educspe"],"cu":["Cuisiniers","cuisinier"],"cr":["Conducteurs routiers","conducteur"],"in":["Infirmiers et sages-femmes","infirmier"],"sb":["Secrétaires bureautiques et assimilés",""],"at":["Attachés commerciaux","commercial"],"vh":["Vendeurs en habillement et accessoires, articles de luxe, de sport, de loisirs et culturels",""],"dc":["Ouvriers de l’assainissement et du traitement des déchets",""],"am":["Assistants maternels, auxiliaires de puériculture, assistants familiaux et gardes à domicile","assmat"],"mv":["Ouvriers mécaniciens de véhicules","mecanicien"],"tv":["Télévendeurs et téléconseillers",""],"ia":["Ouvriers peu qualifiés des industries agro-alimentaires","agro"],"aa":["Agents administratifs",""],"fo":["Formateurs",""],"cl":["Conducteurs et livreurs sur courte distance (hors distribution de documents)",""],"ma":["Maraîchers et horticulteurs","maraicher"],"ca":["Caissiers",""],"mu":["Manutentionnaires et déménageurs peu qualifiés",""],"ce":["Conducteurs d’engins agricoles ou forestiers",""],"po":["Ouvriers polyvalents d’entretien du bâtiment",""],"ps":["Professeurs du secondaire",""],"eh":["Employés de l’hôtellerie",""],"mh":["Agents de maîtrise de l’hôtellerie et de la gestion des structures de loisirs",""],"oc":["Ouvriers du conditionnement, du tri et de l’emballage",""]},"Z":{"hdf":{"t":151279,"d":43,"s":71,"f":"HAUTS%20DE%20FRANCE.pdf","a":[["an",6474,45,18],["ad",6360,57,86],["ac",6121,34,66],["ae",5595,43,84],["ls",4965,27,71],["ag",4515,41,23],["sv",3651,44,43],["mg",3537,13,50],["mn",3506,49,80],["as",3484,56,78],["ar",3203,11,54],["jd",3132,41,65],["vi",3055,28,3],["se",2575,67,77],["es",2573,52,84]],"b":[["ad",5452,6360,86,57],["ae",4684,5595,84,43],["ac",4068,6121,66,34],["ls",3526,4965,71,27],["mn",2792,3506,80,49],["as",2712,3484,78,56],["es",2149,2573,84,52],["cr",2083,2314,90,51],["jd",2044,3132,65,41],["se",1989,2575,77,67],["in",1982,2508,79,42],["mg",1753,3537,50,13],["ar",1720,3203,54,11],["cu",1600,2081,77,68],["sb",1583,1673,95,38]]},"nord":{"t":68158,"d":44,"s":77,"f":"NORD.pdf","a":[["ad",3748,52,88],["an",3255,57,14],["ac",2624,44,76],["ae",2428,46,85],["mg",2330,8,35],["ls",2286,27,78],["mn",1707,46,74],["se",1441,82,96],["as",1433,58,81],["ar",1405,23,79],["es",1280,47,79],["in",1185,41,91],["sv",1036,35,62],["jd",1024,49,68],["sb",931,45,95]],"b":[["ad",3304,3748,88,52],["ae",2068,2428,85,46],["ac",2000,2624,76,44],["ls",1781,2286,78,27],["se",1378,1441,96,82],["mn",1267,1707,74,46],["as",1164,1433,81,58],["ar",1105,1405,79,23],["in",1078,1185,91,41],["es",1016,1280,79,47],["sb",881,931,95,45],["at",850,860,99,33],["mg",821,2330,35,8],["cu",799,879,91,71],["cr",753,821,92,47]]},"pdc":{"t":33660,"d":42,"s":68,"f":"PAS%20DE%20CALAIS.pdf","a":[["an",1826,22,22],["ls",1351,37,66],["ae",1266,37,72],["ag",1255,39,15],["jd",1253,41,70],["ac",1233,27,58],["ad",1149,61,79],["sv",1140,50,32],["as",914,60,69],["mn",763,54,82],["cr",746,53,95],["vh",700,18,40],["se",650,44,53],["dc",628,15,81],["es",559,73,88]],"b":[["ae",917,1266,72,37],["ad",912,1149,79,61],["ls",894,1351,66,37],["jd",874,1253,70,41],["ac",721,1233,58,27],["cr",708,746,95,53],["as",630,914,69,60],["mn",623,763,82,54],["dc",512,628,81,15],["es",493,559,88,73],["an",394,1826,22,22],["in",386,438,88,51],["mg",368,436,84,14],["am",366,392,93,59],["mv",364,374,97,85]]},"somme":{"t":16296,"d":45,"s":59,"f":"SOMME.pdf","a":[["ag",1023,50,19],["sv",670,51,26],["ia",649,22,5],["ac",610,39,45],["an",535,71,13],["ls",478,18,56],["in",477,13,32],["tv",470,95,100],["vi",445,24,1],["ad",425,82,91],["ae",376,67,91],["ar",367,6,23],["as",351,53,90],["mn",332,19,99],["aa",322,9,84]],"b":[["tv",470,470,100,95],["ad",387,425,91,82],["ae",340,376,91,67],["mn",328,332,99,19],["as",316,351,90,53],["es",290,320,91,35],["ac",275,610,45,39],["aa",271,322,84,9],["ls",269,478,56,18],["mg",199,277,72,15],["fo",198,203,98,67],["mv",194,200,97,38],["ag",192,1023,19,50],["cr",183,254,72,62],["cl",175,205,86,10]]},"aisne":{"t":13616,"d":39,"s":57,"f":"AISNE.pdf","a":[["vi",2399,29,2],["ag",1136,40,37],["ae",660,22,87],["ad",529,55,84],["an",379,9,40],["ls",359,8,82],["ac",335,23,61],["as",315,38,76],["ma",274,81,74],["ca",272,10,48],["ia",246,37,28],["mu",228,12,18],["se",209,57,34],["ce",206,27,12],["po",203,90,54]],"b":[["ae",576,660,87,22],["ad",444,529,84,55],["ag",417,1136,37,40],["ls",295,359,82,8],["as",241,315,76,38],["ma",204,274,74,81],["ac",203,335,61,23],["sb",168,179,94,23],["es",162,177,92,33],["at",152,153,99,20],["an",151,379,40,9],["jd",135,200,68,28],["ps",135,135,100,94],["ca",130,272,48,10],["cr",127,154,83,47]]},"oise":{"t":19548,"d":45,"s":72,"f":"OISE.pdf","a":[["ac",1319,22,66],["ar",1010,0,36],["ae",865,49,90],["sv",692,41,49],["mn",576,63,80],["ad",509,68,80],["eh",492,12,30],["ls",491,24,58],["an",479,50,17],["as",472,57,77],["mg",456,36,74],["jd",415,34,49],["ag",412,38,41],["vh",394,6,35],["ca",353,22,50]],"b":[["ac",868,1319,66,22],["ae",783,865,90,49],["mn",463,576,80,63],["ad",405,509,80,68],["as",361,472,77,57],["ar",360,1010,36,0],["sv",339,692,49,41],["mg",336,456,74,36],["cr",311,339,92,47],["ls",286,491,58,24],["mh",267,312,85,2],["cu",263,325,81,72],["in",243,273,89,74],["aa",239,261,92,57],["oc",227,285,80,55]]}}};
+var K=D.K,Z=D.Z;
+var ZN={hdf:["Toute la région (Hauts-de-France)","la région","de la région"],nord:["Nord","le Nord","du Nord"],pdc:["Pas-de-Calais","le Pas-de-Calais","du Pas-de-Calais"],somme:["Somme","la Somme","de la Somme"],aisne:["Aisne","l’Aisne","de l’Aisne"],oise:["Oise","l’Oise","de l’Oise"]};
+var ORD=["hdf","nord","pdc","somme","aisne","oise"];
+var zone="hdf",mode="all";
+var BASE="https://www.francetravail.org/files/live/sites/peorg-hdf/files/statistiques_analyses/entreprises/bmo/2026/";
+function row(r,md){
+  var k=K[r[0]],m=k[1]?mt(k[1]):null,inf,
+  dif=md==="all"?r[2]:r[4],sta=md==="all"?r[3]:r[3];
+  if(md==="all"){
+    inf=nb(r[1])+" projets de recrutement<br>Difficile à recruter pour les employeurs : "+dif+"\u00a0%<br>Postes stables (hors saison) : "+sta+"\u00a0%"+(sta<=35?" · surtout des jobs de saison":"");
+  }else{
+    inf=nb(r[1])+" postes stables (sur "+nb(r[2])+" projets)<br>Difficile à recruter pour les employeurs : "+dif+"\u00a0%";
+  }
+  return '<div class="card" style="margin-top:10px"><b>'+esc(k[0])+'</b><p class="note" style="margin-top:4px">'+inf+'</p>'+
+  (m?'<button class="cta alt" style="margin-top:8px" data-go="fiche" data-p="'+m.id+'">'+(m.e||"")+' Voir la fiche : '+esc(m.n)+'</button>':'<p class="note" style="margin-top:6px">Pas de fiche dans l’application pour l’instant.</p>')+'</div>';
+}
+function intro(){
+  var z=ZN[zone];
+  return mode==="all"?"Les 15 métiers pour lesquels les employeurs "+z[2]+" annoncent le plus de recrutements en 2026.":"Les 15 métiers pour lesquels les employeurs "+z[2]+" annoncent le plus de postes stables en 2026 (sans les jobs de saison).";
+}
+function body(){
+  var d=Z[zone],z=ZN[zone],rows=(mode==="all"?d.a:d.b).map(function(r){return row(r,mode)}).join("");
+  return '<div class="lim" style="margin-top:14px"><b>À lire avant</b><p style="margin:6px 0 0">Ce sont des projets de recrutement annoncés par les employeurs, pas des offres d’emploi en cours. Dans '+z[1]+' : environ '+nb(d.t)+' projets en 2026. Pour '+d.d+' % d’entre eux, les employeurs pensent qu’il sera difficile de recruter, et '+d.s+' % sont des postes stables (pas des jobs de saison). Ces chiffres peuvent évoluer chaque année. Un métier qui recrute beaucoup n’est pas forcément celui qui te plaît : pense aussi à la pénibilité, aux horaires et à tes envies.</p></div>'+
+  rows+
+  '<a class="res" href="'+BASE+d.f+'" target="_blank" rel="noopener"><b>France Travail : enquête Besoins en main-d’œuvre 2026, '+esc(z[1])+'<span class="badge">PDF</span></b><small>Source officielle, avril 2026</small></a>'+
+  '<a class="res" href="'+BASE+'E%26S_BMO2026_HDF_VF.pdf" target="_blank" rel="noopener"><b>France Travail : analyse de l’enquête 2026, Hauts-de-France<span class="badge">PDF</span></b><small>Source officielle, mai 2026</small></a>';
+}
+window.rg=function(){
+  var opts=ORD.map(function(k){return '<option value="'+k+'"'+(k===zone?" selected":"")+'>'+esc(ZN[k][0])+'</option>'}).join("");
+  return '<h2>📍 Métiers qui recrutent près de chez toi</h2>'+
+  '<p class="muted" style="margin-top:8px" id="rgintro">'+intro()+'</p>'+
+  '<div class="rgc"><label for="rgz">Où ?</label><select class="rgsel" id="rgz">'+opts+'</select>'+
+  '<div class="rgseg" role="group" aria-label="Type de postes"><button type="button" data-rgm="all" aria-pressed="'+(mode==="all")+'">Tous les postes</button><button type="button" data-rgm="stable" aria-pressed="'+(mode==="stable")+'">Postes stables</button></div></div>'+
+  '<div id="rgbody" aria-live="polite">'+body()+'</div>';
+};
+function rgRefresh(){
+  var a=document.getElementById("rgintro"),b=document.getElementById("rgbody");
+  if(a)a.textContent=intro();
+  if(b)b.innerHTML=body();
+  [].forEach.call(document.querySelectorAll("[data-rgm]"),function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-rgm")===mode))});
+}
+app.addEventListener("change",function(e){if(e.target&&e.target.id==="rgz"&&Z[e.target.value]){zone=e.target.value;rgRefresh()}});
+app.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-rgm]");if(!b)return;mode=b.getAttribute("data-rgm")==="stable"?"stable":"all";rgRefresh()});
+
+/* « Mes pistes » : liste gardée dans ce navigateur seulement, rien n’est envoyé */
+var KEY="orient-pistes",mem=[];
+function pGet(){
+  try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");if(Array.isArray(v)){mem=v.filter(function(i){return mt(i)});return mem.slice()}}catch(e){}
+  return mem.filter(function(i){return mt(i)});
+}
+function pSet(a){mem=a.slice();try{if(a.length)localStorage.setItem(KEY,JSON.stringify(a));else localStorage.removeItem(KEY)}catch(e){}}
+function heartTxt(on){return on?"❤️ Dans Mes pistes (retirer)":"🤍 Garder dans Mes pistes"}
+var _fiI=fiche;
+fiche=function(id){
+  var h=_fiI(id);
+  if(h.indexOf('<div class="stats"')<0||!mt(id))return h;
+  var on=pGet().indexOf(id)>=0;
+  return h.replace('<div class="stats"','<div class="hrt"><button type="button" class="hrtb" data-heart="'+id+'" aria-pressed="'+on+'">'+heartTxt(on)+'</button></div><div class="stats"');
+};
+app.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("button[data-heart]");
+  if(!b)return;
+  var id=b.getAttribute("data-heart"),p=pGet(),i=p.indexOf(id);
+  if(i>=0)p.splice(i,1);else p.push(id);
+  pSet(p);
+  var on=p.indexOf(id)>=0;b.setAttribute("aria-pressed",String(on));b.textContent=heartTxt(on);
+});
+function pBody(){
+  var p=pGet();
+  if(!p.length)return '<div class="card" style="margin-top:12px"><p class="note">Tu n’as encore rien gardé. Sur la fiche d’un métier, touche « Garder dans Mes pistes » pour l’ajouter ici.</p></div>';
+  return p.map(function(id){var m=mt(id);return '<div class="card" style="margin-top:10px"><b>'+(m.e||"")+' '+esc(m.n)+'</b><button class="cta alt" style="margin-top:8px" data-go="fiche" data-p="'+id+'">Voir la fiche</button><button type="button" class="cta alt" style="margin-top:8px" data-unheart="'+id+'">Retirer de Mes pistes</button></div>'}).join("")+
+  '<button type="button" class="cta alt" style="margin-top:16px" data-pclear="1">Tout effacer</button>';
+}
+window.pg=function(){
+  return '<h2>❤️ Mes pistes</h2><p class="muted" style="margin-top:8px">Les métiers que tu as gardés. Montre cette liste à ton professeur principal ou à la psychologue de l’Éducation nationale (PsyEN) pour en parler.</p>'+
+  '<div class="lim"><b>Où est enregistrée ta liste ?</b><p style="margin:6px 0 0">Uniquement dans ce navigateur, sur cet appareil. Rien n’est envoyé nulle part. Elle reste jusqu’à ce que tu l’effaces. Si tu utilises un ordinateur partagé (collège, CDI), touche « Tout effacer » avant de partir.</p></div>'+
+  '<div id="pgb" aria-live="polite">'+pBody()+'</div>';
+};
+var armT=null;
+app.addEventListener("click",function(e){
+  var u=e.target.closest&&e.target.closest("button[data-unheart]"),c=e.target.closest&&e.target.closest("button[data-pclear]");
+  if(u){var id=u.getAttribute("data-unheart");pSet(pGet().filter(function(x){return x!==id}));document.getElementById("pgb").innerHTML=pBody();return}
+  if(c){
+    if(c.getAttribute("data-armed")==="1"){clearTimeout(armT);pSet([]);document.getElementById("pgb").innerHTML=pBody();return}
+    c.setAttribute("data-armed","1");c.textContent="Confirmer : tout effacer";
+    armT=setTimeout(function(){c.setAttribute("data-armed","0");c.textContent="Tout effacer"},5000);
+  }
+});
+var _drI=draw;
+draw=function(y){
+  var s=stack[stack.length-1];
+  if(s&&s.v==="pistes"){var tp=document.getElementById("tip");if(tp)tp.classList.remove("on");app.innerHTML='<div class="view">'+topbar()+window.pg()+'</div>';window.scrollTo(0,0);var t=app.querySelector("h2");if(t){t.setAttribute("tabindex","-1");try{t.focus({preventScroll:true})}catch(x){}}return}
+  _drI(y);
+};
+var _hmI=home;
+home=function(){
+  var h=_hmI(),n=pGet().length;
+  if(!n)return h;
+  var btn='<button class="kqbtn" data-go="pistes"><span aria-hidden="true">❤️</span> Mes pistes ('+n+')</button>',i=h.indexOf('data-go="rg"');
+  if(i<0)return h;
+  var j=h.indexOf("</button>",i)+9;
+  return h.slice(0,j)+btn+h.slice(j);
+};
+})();
+
 /* ===== VERSION ÉLÈVES : pas de page de vérification, pas de mentions « à valider » ===== */
 (function(){
 var _fiS=fiche;
