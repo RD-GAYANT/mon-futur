@@ -2685,6 +2685,149 @@ home=function(){
 };
 })();
 
+/* ===== Nouvelle entrée « Je décris mon idée » : l'élève écrit (ou dicte avec le clavier de son téléphone) ce qu'il imagine, l'appli propose des métiers (13 décembre 2026, nuit) ===== */
+(function(){
+var css=document.createElement("style");
+css.textContent="#idq{font:inherit;color:inherit;width:100%;margin-top:16px;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);min-height:96px;resize:vertical;line-height:1.45}#idres small.why{color:var(--muted)}#idres .nores{margin-top:16px}";
+document.head.appendChild(css);
+var STOP=" les des aux dans pour par sur avec sans elle mes ton tes ses que qui quoi pas plus tres veux veut voudrais aimerais aime aimer faire fais fait travail travailler metier etre devenir bien beaucoup avoir suis est quelque chose truc vraiment aussi mais comme parce cest jai moi toi nous vous ils elles ceux celui cela ca ici autre autres ";
+function nz(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’'`]/g," ").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim()}
+function toks(t){return nz(t).split(" ").filter(function(w){return w.length>2&&STOP.indexOf(" "+w+" ")<0})}
+/* [étiquette affichée, débuts de mots reconnus (= : mot entier), identifiants de métiers] */
+var C=[
+["les animaux","animal animau chien chat cheval vache mouton poule ferme elevage veto","veterinaire agriculteur ecologue"],
+["soigner","soign soin sante malade hopital hopita medic docteur","infirmier aidesoignant medecin kine sagefemme pharmacien laboratoire"],
+["les enfants","enfant bebe creche maternelle ecole petits","auxpuer eje assmat prof aesh animateur"],
+["le handicap","handicap","aesh educspe aes"],
+["les personnes âgées","senior vieux vieille agees dependan domicile","aes aidesoignant infirmier"],
+["la cuisine","cuisin cuisto restaurant repas plat chef","cuisinier serveur agro boulanger"],
+["le pain et les gâteaux","pain patisser gateau boulang viennois","boulanger"],
+["la viande","viande boucher charcut","boucher"],
+["les voitures","voiture auto moteur mecani garage","mecanicien maintenance"],
+["les avions","avion aviation aerien aeroport aeronaut helicopt piste voler fusee spatial espace","aeronautique ajusteuraero pnc technidrone"],
+["piloter","pilot","pnc aeronautique technidrone train conducteur"],
+["les drones","drone","technidrone"],
+["les trains","train ferroviaire =rail sncf metro tramway","train maintrains"],
+["la mer et les bateaux","bateau navire =mer marin port ocean","marine"],
+["conduire","camion =bus =car conduire conduct livraison","conducteur busconducteur train techlogi"],
+["la logistique","colis entrepot stock logisti magasin","magasinier techlogi employe"],
+["travailler dehors","dehors exterieur =air","agriculteur paysagiste maraicher couvreur macon chantier eolien geometre"],
+["les routes et les ponts","=pont =ponts tunnel =route =routes travaux genie","chantier geometre macon dessinateur"],
+["la construction","construi batiment chantier maison immeuble","macon chantier charpentier couvreur plombier electricien peintre menuisier architecte"],
+["le bois","bois menuis meuble","menuisier charpentier"],
+["l’électricité","electric courant cable","electricien monteurreseaux spectacle"],
+["la plomberie et le chauffage","plomb chauffage chaudiere tuyau","plombier frigoriste chaudron"],
+["le froid et la climatisation","froid clim refriger","frigoriste"],
+["le métal","metal soud acier =fer","soudeur chaudron maintenance"],
+["la pierre","pierre sculpt","tailleurpierre macon"],
+["l’énergie","energie eolien nucleaire centrale renouvelable","eolien nucleaire monteurreseaux eaudechets"],
+["l’eau et l’environnement","=eau dechet recycl environnement pollu climat ecolog","eaudechets hydrogeologue ecologue proprete"],
+["la nature et les plantes","nature plante jardin fleur arbre foret legume potager agricul champ","paysagiste maraicher agriculteur ecologue"],
+["l’informatique","ordinateur code program informatique appli site web","developpeur cyber dataanalyst animation3d"],
+["les jeux vidéo","=jeux =jeu video gaming","animation3d developpeur graphiste"],
+["la cybersécurité","pirat hack cyber","cyber agentsecu"],
+["les données et les chiffres","donnee statist chiffre analys","dataanalyst comptable gestion"],
+["le dessin et l’art","dessin dessiner artist creatif creation","graphiste animation3d architecte dessinateur couturier bijoutier"],
+["la mode","mode vetement couture coudre tissu","couturier maroquinier coiffeur"],
+["les bijoux","bijou diamant joaill =or =argent orfev","bijoutier orfevre maroquinier"],
+["la coiffure et la beauté","coiff cheveux beaute esthet maquill ongle","coiffeur"],
+["la musique et le spectacle","musique concert spectacle scene theatre son lumiere","spectacle"],
+["le cinéma et l’animation","film cinema anime animation","animation3d graphiste spectacle"],
+["écrire","ecrire ecriv journal journau article reporter","journaliste traducteur bibliothecaire"],
+["les langues","langue anglais espagnol allemand etranger traduire","traducteur guideconf pnc receptionniste marine commercial"],
+["voyager","voyag touris hotel visite","receptionniste gouvernant guideconf pnc"],
+["le sport","sport foot coach entrain muscul basket rugby","sport kine animateur"],
+["la justice et la police","police justice =loi avocat tribunal enquet defendre","policier avocat surveillantpenit agentsecu"],
+["les secours","pompier secours sauver incend urgence","pompier infirmier medecin"],
+["aider les autres","aider =gens social entraide solidar","educspe aes animateur psychologue aidesoignant"],
+["écouter et comprendre","psycho ecouter emotion","psychologue educspe orthophoniste"],
+["enseigner","enseign expliquer transmettre apprendre","prof sport aesh bibliothecaire guideconf"],
+["les sciences","science recherche labo chimie physique experience","chercheur techchimie laboratoire ingenieur techqualite"],
+["les maths","math calcul","comptable dataanalyst ingenieur geometre"],
+["le travail de bureau","bureau administr gestion compta secretar","gestion comptable employe"],
+["la vente","vendre vente magasin client commerc","commercial employe opticien"],
+["les lunettes","lunette =vue =oeil yeux","opticien"],
+["la parole","parole begaie langage orthophon","orthophoniste"],
+["la ville et les plans","ville urban plan architect","urbaniste architecte geometre dessinateur"],
+["les robots","robot automat","robotique maintenance ingenieur technidrone"],
+["l’usine","usine product fabric machine industr","ingenieur agro soudeur maintenance techqualite chaudron"],
+["le nettoyage","nettoy propre entretien hygiene","proprete"],
+["les livres","livre lire biblioth","bibliothecaire journaliste"],
+["la peinture","peindre peinture decor","peintre graphiste"],
+["les toits","toit couv","couvreur charpentier"],
+["la prison","prison penitent","surveillantpenit"],
+["l’accueil","accueil reception","receptionniste gouvernant"],
+["le luxe","luxe","maroquinier bijoutier couturier orfevre"],
+["les naissances","naissance accouch","sagefemme"],
+["les médicaments","medicament pharmac","pharmacien"]
+];
+/* mots qui renvoient à un métier absent de l'application : on le dit, puis on propose des métiers proches */
+var ABS=[["pilot","pilote de ligne"],["esthet","esthéticien·ne"],["youtub","youtubeur"],["influen","influenceur"],["footbal","footballeur professionnel"],["acteur","acteur ou actrice"],["comedien","comédien·ne"],["ebenist","ébéniste"],["horlog","horloger"],["tatou","tatoueur"]];
+var idx=null;
+function build(){
+  idx=M.map(function(m){
+    var dn=(D.filter(function(d){return d.id===m.d})[0]||{n:""}).n,qd=(QD[m.id]||[]).map(function(a){return a[0]+" "+a[1]}).join(" ");
+    return {m:m,n:" "+nz(m.n),d:" "+nz(m.desc+" "+dn),q:" "+nz(qd)};
+  });
+}
+function match(t,s){return s.charAt(0)==="="?t===s.slice(1):t.indexOf(s)===0}
+function search(txt){
+  if(!idx)build();
+  var tk=toks(txt),hit={},reasons={},abs=[];
+  C.forEach(function(c){
+    var st=c[1].split(" "),ok=tk.some(function(t){return st.some(function(s){return match(t,s)})});
+    if(!ok)return;
+    c[2].split(" ").forEach(function(id){hit[id]=(hit[id]||0)+4;(reasons[id]=reasons[id]||[]).push(c[0])});
+  });
+  ABS.forEach(function(a){if(tk.some(function(t){return t.indexOf(a[0])===0}))abs.push(a[1])});
+  var out=idx.map(function(r){
+    var s=hit[r.m.id]||0,why=(reasons[r.m.id]||[]).slice(),words=[];
+    tk.forEach(function(t){
+      if(t.length<4)return;var w=t.length>4?t.replace(/[sx]$/,""):t,add=0;
+      if(r.n.indexOf(" "+w)>=0)add+=5;else if(r.d.indexOf(" "+w)>=0)add+=2;else if(r.q.indexOf(" "+w)>=0)add+=1;
+      if(add&&why.indexOf(w)<0&&!reasons[r.m.id])words.push(w);s+=add;
+    });
+    if(!why.length)why=words;
+    return {m:r.m,s:s,why:why.slice(0,3)};
+  }).filter(function(r){return r.s>=4}).sort(function(a,b){return b.s-a.s}).slice(0,8);
+  return {res:out,abs:abs,n:tk.length};
+}
+window.idee=function(){
+  return '<h2>Décris ton idée</h2><p class="muted" style="margin-top:8px">Écris ce que tu imagines : un lieu, un objet, ce que tu aimes faire… Sur téléphone, tu peux aussi dicter avec le micro 🎤 de ton clavier.</p><textarea id="idq" rows="3" maxlength="300" placeholder="Ex. : je voudrais m’occuper d’animaux, travailler dehors…" aria-label="Décris ton idée"></textarea><button class="cta" id="idgo" type="button">Voir des métiers</button><div id="idres" aria-live="polite"></div><p class="note">Ton texte est comparé aux métiers de l’application, sur ton appareil : il n’est ni enregistré ni envoyé. Ce sont des pistes, pas une réponse.</p>';
+};
+function show(){
+  var q=document.getElementById("idq"),box=document.getElementById("idres");if(!q||!box)return;
+  var r=search(q.value);
+  if(!r.n){box.innerHTML='';return}
+  var h='';
+  if(r.abs.length)h+='<p class="note" style="margin-top:16px">« '+esc(r.abs.join(", "))+' » n’est pas (encore) dans l’application : voici des métiers proches, s’il y en a.</p>';
+  if(!r.res.length){
+    h+='<div class="card nores"><b>Je n’ai rien trouvé avec ces mots.</b><p class="note" style="margin-top:6px">Essaie avec d’autres mots (un lieu, un objet, une matière, une activité), ou fais le parcours en 8 questions.</p><button class="cta" data-go="quiz" data-p="0" type="button">Je préfère répondre aux questions</button><button class="cta alt" data-go="domaines" type="button">Je choisis un domaine</button></div>';
+  }else{
+    h+='<p class="muted" style="margin-top:16px">'+r.res.length+' piste'+(r.res.length>1?'s':'')+' à regarder :</p><div class="list">'+r.res.map(function(x){
+      var row=rowM(x.m);return x.why.length?row.replace("</small>","</small><small class=\"why\">Parce que tu as parlé de : "+esc(x.why.join(", "))+"</small>"):row;
+    }).join("")+'</div><button class="cta alt" data-go="quiz" data-p="0" type="button">Je préfère répondre aux questions</button>';
+  }
+  box.innerHTML=h;
+}
+var tm=null;
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="idq"){clearTimeout(tm);tm=setTimeout(show,350)}});
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("#idgo"):null;if(b){clearTimeout(tm);show()}});
+var _drJ=draw;
+draw=function(y){
+  var s=stack[stack.length-1];
+  if(s&&s.v==="idee"){var tp=document.getElementById("tip");if(tp)tp.classList.remove("on");app.innerHTML='<div class="view">'+topbar()+window.idee()+'</div>';window.scrollTo(0,0);var t=app.querySelector("h2");if(t){t.setAttribute("tabindex","-1");try{t.focus({preventScroll:true})}catch(x){}}return}
+  _drJ(y);
+};
+var _hmJ=home;
+home=function(){
+  var b='<button class="choice" data-go="idee"><span class="ic" style="background:color-mix(in srgb,var(--sun) 28%,var(--card))">💬</span><span><b>Je décris mon idée</b><span class="s">Écris ou dicte ce que tu imagines</span></span></button>',
+  k='<button class="choice main" data-go="quiz"',h=_hmJ(),j=h.indexOf(k);
+  return j<0?h:h.slice(0,j)+b+h.slice(j);
+};
+window.__idee=search;
+})();
+
 /* ===== VERSION ÉLÈVES : pas de page de vérification, pas de mentions « à valider » ===== */
 (function(){
 var _fiS=fiche;
