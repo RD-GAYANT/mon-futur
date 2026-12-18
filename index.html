@@ -1400,10 +1400,20 @@ var FIL={v:[],n:[],a:[]},QS="";
 var _go5=go;
 go=function(v,p){if(v==="connu"){FIL={v:[],n:[],a:[]};QS=""}_go5(v,p)};
 function dname(id){var d=D.filter(function(x){return x.id===id})[0];return d?d.n:""}
+/* formes féminines : « infirmière », « serveuse », « directrice »… sont aussi cherchées au masculin (décembre 2026) */
+function FEM(a){var o=a.slice();a.forEach(function(w){var m=w,L=w.length;
+  if(L>=7&&/ere$/.test(w))m=w.replace(/ere$/,"er");
+  else if(L>=6&&/euse$/.test(w))m=w.replace(/euse$/,"eur");
+  else if(L>=7&&/trice$/.test(w))m=w.replace(/trice$/,"teur");
+  else if(L>=7&&/ienne$/.test(w))m=w.replace(/ienne$/,"ien");
+  else if(L>=8&&/(an|en)te$/.test(w))m=w.replace(/te$/,"t");
+  else if(L>=7&&/ate$/.test(w))m=w.replace(/ate$/,"at");
+  else if(L>=7&&/ive$/.test(w))m=w.replace(/ive$/,"if");
+  if(m!==w&&o.indexOf(m)<0)o.push(m)});return o}
 function filtered(){
-  var q=plain(QS.trim());
+  var q=plain(QS.trim()),qm=FEM([q])[1];
   return M.filter(function(m){
-    if(q&&plain(m.n).indexOf(q)<0&&plain(dname(m.d)).indexOf(q)<0)return false;
+    if(q&&plain(m.n).indexOf(q)<0&&(!qm||plain(m.n).indexOf(qm)<0)&&plain(dname(m.d)).indexOf(q)<0)return false;
     if(FIL.v.length&&FIL.v.indexOf(V[m.id])<0)return false;
     if(FIL.n.length&&FIL.n.indexOf(String(NV[m.id]||1))<0)return false;
     if(FIL.a.length&&FIL.a.indexOf(IAV[m.id]||"o")<0)return false;
@@ -2694,7 +2704,8 @@ ian:NIAN});
 /* ===== LOT M (décembre 2026) : 5 métiers choisis pour leurs perspectives d’embauche (immobilier, banque et finance, vente technique, restauration) ===== */
 (function(){
 function hdf(){return ["Projets de recrutement en Hauts-de-France","France Travail, BMO 2026 Hauts-de-France : volume propre à ce métier à chercher dans la base statistiques.francetravail.org/bmo ; aucune valeur affichée aux élèves","en cours"]}
-function lnkNew(n){return ["Liens Onisep de la fiche","Liens nouveaux du lot M (16/12/2026) : "+n+" liens à tester par l’enseignant dans le volet « Liens à tester »","en cours"]}
+function lnkNew(n){return ["Liens Onisep de la fiche","Liens testés par l’enseignant le 16/12/2026 dans le volet « Liens à tester » : "+n+" liens du lot M, tous OK","validé"]}
+function lnkFix(){return ["Liens Onisep de la fiche","Liens testés par l’enseignant le 16/12/2026 dans le volet « Liens à tester » : 3 liens du lot M, tous OK (l’adresse de la fiche ingénieur technico-commercial, d’abord cassée, a été corrigée puis retestée)","validé"]}
 function add(d){
   M.push({id:d.id,n:d.n,e:d.e,d:d.d,t:d.t,desc:d.desc,voie:d.voie,mat:"",exi:""});
   V[d.id]=d.v;NV[d.id]=d.nv;IAV[d.id]=d.ia;ENV[d.id]=d.env;
@@ -2753,8 +2764,8 @@ ou:["Entreprises de l’industrie (automobile, chimie, machines, emballage)","En
 vo:[["Après la 3e","Un bac (général, technologique ou professionnel), puis un BTS, un BTSA ou un BUT"],["Après le bac","BTS en 2 ans (conseil et commercialisation de solutions techniques, management commercial opérationnel) ou BTSA technico-commercial, avec plusieurs options"],["Pour aller plus loin","BUT techniques de commercialisation (3 ans) ou licence pro technico-commercial (1 an)"]],
 form:"On apprend la vente, la négociation, la relation client et les bases techniques des produits : machines, matériaux, produits agricoles ou alimentaires.",
 real:["On passe la plus grande partie du temps sur le terrain, chez les clients et les fournisseurs : il faut être mobile et disponible (Onisep)","On vend le plus souvent à des entreprises, des produits compliqués : il faut les connaître et savoir convaincre (Onisep)","Le métier est labellisé « métiers de la transition énergétique » (Onisep)"],
-liens:[["Fiche métier : technicien technico-commercial, technicienne technico-commerciale",OM+"technicien-technico-commercial-technicienne-technico-commerciale","Onisep","Le métier et les études"],["BTSA technico-commercial, option biens et services pour l’agriculture",OF+"post-bac/btsa-technico-commercial-option-biens-et-services-pour-l-agriculture","Onisep","Durée, contenu et établissements"],["Fiche métier voisin : ingénieur, ingénieure technico-commercial",OM+"ingenieur-ingenieure-technico-commercial-ingenieure-technico-commerciale","Onisep","Le métier à bac + 5"]],
-verif:[["Niveau minimum d’accès bac + 2 ; statut salarié ; BTS, BTSA, BUT et licence pro cités ; vente de produits complexes surtout entre entreprises ; label « Métiers de la transition énergétique »","Onisep, fiche « technicien technico-commercial »","sourcé"],["Salaire débutant : aucune valeur sur la fiche Onisep (la fiche du métier voisin ingénieur technico-commercial, bac + 5, donne 2 500 à 3 000 € brut) ; rien d’affiché","Onisep","en cours"],["Recrutement : le BMO 2026 donne 9 260 projets pour « technico-commerciaux », dont 44 % jugés difficiles ; la famille comprend aussi les ingénieurs technico-commerciaux",BMOSRC,"sourcé"],["Formations : BTS conseil et commercialisation de solutions techniques, BTS management commercial opérationnel, BTSA technico-commercial (5 options), BUT techniques de commercialisation, licence pro technico-commercial","Onisep","sourcé"],nia(),vid(),hdf(),lnkNew(3)],
+liens:[["Fiche métier : technicien technico-commercial, technicienne technico-commerciale",OM+"technicien-technico-commercial-technicienne-technico-commerciale","Onisep","Le métier et les études"],["BTSA technico-commercial, option biens et services pour l’agriculture",OF+"post-bac/btsa-technico-commercial-option-biens-et-services-pour-l-agriculture","Onisep","Durée, contenu et établissements"],["Fiche métier voisin : ingénieur, ingénieure technico-commercial",OM+"ingenieur-technico-commercial-ingenieure-technico-commerciale","Onisep","Le métier à bac + 5"]],
+verif:[["Niveau minimum d’accès bac + 2 ; statut salarié ; BTS, BTSA, BUT et licence pro cités ; vente de produits complexes surtout entre entreprises ; label « Métiers de la transition énergétique »","Onisep, fiche « technicien technico-commercial »","sourcé"],["Salaire débutant : aucune valeur sur la fiche Onisep (la fiche du métier voisin ingénieur technico-commercial, bac + 5, donne 2 500 à 3 000 € brut) ; rien d’affiché","Onisep","en cours"],["Recrutement : le BMO 2026 donne 9 260 projets pour « technico-commerciaux », dont 44 % jugés difficiles ; la famille comprend aussi les ingénieurs technico-commerciaux",BMOSRC,"sourcé"],["Formations : BTS conseil et commercialisation de solutions techniques, BTS management commercial opérationnel, BTSA technico-commercial (5 options), BUT techniques de commercialisation, licence pro technico-commercial","Onisep","sourcé"],nia(),vid(),hdf(),lnkFix()],
 r:[PV],
 qd:[["Prospecter","Chercher de nouveaux clients et les rencontrer."],["Conseiller","Expliquer à quoi sert un produit technique et choisir celui qui convient au client."],["Négocier","Discuter le prix et les conditions, puis signer le contrat."],["Fidéliser","Suivre régulièrement ses clients pour qu’ils restent fidèles."]],
 lf:[["BTS conseil et commercialisation de solutions techniques",null,"Après le bac","lycée BTS conseil et commercialisation de solutions techniques"],["BTSA technico-commercial, option biens et services pour l’agriculture","ressources/univers-formation/formations/post-bac/btsa-technico-commercial-option-biens-et-services-pour-l-agriculture","Après le bac","lycée agricole BTSA technico-commercial"],["BUT techniques de commercialisation",null,"Après le bac","IUT BUT techniques de commercialisation"]],
@@ -2791,6 +2802,144 @@ r:[PV],
 qd:[["Préparer","Faire les pâtes, les crèmes et les garnitures en respectant les recettes et les dosages."],["Cuire","Surveiller la cuisson dans les fours pour des desserts parfaits."],["Décorer","Décorer avec du sucre, du chocolat ou des fruits pour que le dessert donne envie."],["Innover","Créer de nouveaux desserts ou adapter les classiques."]],
 lf:[["CAP pâtissier",null,"Après la 3e","lycée professionnel CAP pâtissier"],["Bac pro boulangerie-pâtisserie, option B pâtisserie",null,"Après la 3e","lycée professionnel bac pro boulangerie pâtisserie"]],
 pi:[["3","Lycées professionnels (pâtisserie)","lycée professionnel CAP pâtissier boulangerie pâtisserie"],["3","CFA (pâtisserie, apprentissage)","CFA pâtissier boulanger apprentissage"]],
+ian:NIAN});
+
+/* mélange des métiers à égalité dans le quiz, comme au chargement initial */
+(function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}})(M);
+})();
+
+/* ===== LOT N (décembre 2026) : 7 métiers demandés par l’enseignant (développeur full stack, responsable logistique, rénovation énergétique, ingénieur IA, e-commerce, acheteur international, douanier) ===== */
+(function(){
+function hdf(){return ["Projets de recrutement en Hauts-de-France","France Travail, BMO 2026 Hauts-de-France : volume propre à ce métier à chercher dans la base statistiques.francetravail.org/bmo ; aucune valeur affichée aux élèves","en cours"]}
+function lnkTest(n){return ["Liens de la fiche","Lien de remplacement ("+n+") à tester par l’enseignant dans le volet « Liens à tester » de l’accueil ; les autres liens sont testés OK (17 décembre 2026)","en cours"]}
+function lnkOK(n){return ["Liens de la fiche","Les "+n+" liens ont été testés par l’enseignant le 17 décembre 2026 : tous OK","validé"]}
+function add(d){
+  M.push({id:d.id,n:d.n,e:d.e,d:d.d,t:d.t,desc:d.desc,voie:d.voie,mat:"",exi:""});
+  V[d.id]=d.v;NV[d.id]=d.nv;IAV[d.id]=d.ia;ENV[d.id]=d.env;
+  F[d.id]={c:d.c,ou:d.ou,voie:d.vo,form:d.form,real:d.real,liens:d.liens,verif:d.verif};
+  R[d.id]=d.r;QD[d.id]=d.qd;LF[d.id]=d.lf;PIST[d.id]=d.pi;IAN[d.id]=d.ian;
+}
+var N0="Pastille IA vide";
+var NIAN="Pastille vide : aucune information propre à ce métier trouvée (l’étude France Travail de novembre 2026 classe des familles de métiers, pas ce métier précisément).";
+var VP="ParcoursMétiers.tv, plateforme relayée par des académies de l’Éducation nationale (vidéos réalisées par des jeunes avec leurs enseignants) : lien affiché dans la fiche, à chercher par métier";
+var PV=["Vidéos","Chercher le métier sur ParcoursMétiers.tv","https://www.parcoursmetiers.tv/","Des jeunes qui parlent aux jeunes"];
+function nia(){return [N0,"Pas d’information propre à ce métier : l’étude France Travail de novembre 2026 ne le cite pas ; la pastille reste vide comme prévu par la règle de l’application","validé"]}
+function vid(){return ["Témoignages et vidéos de professionnels",VP,"sourcé"]}
+var BMOSRC="France Travail, BMO 2026 (données ouvertes, relayées par travail-industrie.com)";
+var APEC="Apec, Les métiers cadres porteurs, édition 2026 (offres cadres publiées sur apec.fr en 2025)";
+var OF=O+"ressources/univers-formation/formations/";
+var OM=O+"ressources/univers-metier/metiers/";
+
+add({id:"fullstack",n:"Développeur·se full stack",e:"🧑‍💻",d:"numerique",t:["numerique","creer","organiser"],
+desc:"Il ou elle réalise un site ou une application de A à Z : ce qu’on voit à l’écran (le « front ») et ce qui fonctionne derrière (le « back », les données).",
+voie:["Un bac général (maths, numérique) ou technologique, puis un BTS ou un BUT informatique","Ou un titre professionnel de développeur web, parfois en 1 an après un bac + 2","Option : licence, master ou diplôme d’ingénieur en informatique"],v:"techno",nv:2,ia:"n",env:"B",
+c:[["Bac + 2","niveau minimum d’accès, fiche voisine « développeur informatique » (Onisep)"],["2 830 €","brut par mois pour débuter, technicien supérieur (Onisep)"],["12 690","offres d’emploi cadres de développeur publiées en 2025 (Apec)"],["− 20 %","d’offres de développeur cadre en 2025 par rapport à 2024 (Apec)"]],
+ou:["Entreprises de services du numérique (ESN), agences web et éditeurs de logiciels","Services informatiques des banques, des assurances et des grandes entreprises","À son compte, en freelance"],
+vo:[["Après la 3e","Un bac général (spécialités maths ou numérique) ou technologique, puis 2 à 3 ans d’études après le bac"],["Après le bac","BTS services informatiques aux organisations option B (2 ans) ou BUT informatique (3 ans) ; ou titre professionnel de développeur web et web mobile"],["Pour aller plus loin","Formation « concepteur développeur web full stack » (1 an, niveau bac + 3), licence ou master d’informatique, diplôme d’ingénieur"]],
+form:"On apprend à programmer (pages web, applications, bases de données), à tester son code et à travailler en équipe sur un projet, avec l’anglais technique.",
+real:["Un développeur travaille en équipe avec des graphistes, des spécialistes de l’expérience utilisateur et de la sécurité des données (Onisep)","Les outils d’intelligence artificielle écrivent des morceaux de code : on vérifie davantage et on programme moins, il faut donc bien comprendre ce que fait le code (Onisep)","Les postes sont surtout dans les ESN, et le métier demande de se former toute sa vie aux nouveaux langages (Onisep)"],
+liens:[["Fiche métier voisine : développeur, développeuse informatique",OM+"developpeur-developpeuse-informatique","Onisep","Le métier, les études et le salaire"],["Formation : concepteur développeur web full stack",OF+"post-bac/concepteur-developpeur-web-full-stack","Onisep","Durée de 1 an, niveau bac + 3"],["Fiche métier : développeur, développeuse full stack","https://www.cidj.com/metiers/developpeur-developpeuse-full-stack","CIDJ","Missions, salaire et parcours"]],
+verif:[["Niveau minimum d’accès bac + 2 ; salaire débutant 2 830 € brut (technicien supérieur), 2 920 € pour un ingénieur débutant ; BTS SIO option B, BUT informatique, titres professionnels, licences et masters cités ; « concepteur développeur web full stack » cité parmi les formations (le lien vers la formation « développeur web full stack », cassé, a été retiré le 17 décembre 2026) ; polyvalence conseillée à cause de l’IA qui génère du code ; postes surtout dans les ESN","Onisep, fiche « développeur, développeuse informatique » (fiche voisine : l’Onisep n’a pas de fiche « full stack » dédiée)","sourcé"],["Intitulé : métier demandé par l’enseignant ; il est proche du métier « Développeur·se » déjà dans l’application (pastille rouge décidée par l’enseignant). La fiche s’appuie sur les mêmes sources ; salaire full stack débutant de 2 500 à 3 700 € brut par mois d’après le CIDJ (dans l’intervalle ci-dessus)","Choix éditorial accepté par l’enseignant ; CIDJ","validé"],["Recrutement : 12 690 offres cadres de développeur en 2025, soit − 20 % sur un an (31 330 en 2022) ; chef de projet informatique − 23 % ; data engineer + 10 % ; aucun chiffre propre au full stack. À l’inverse, le BMO 2026 compte 84 000 projets dans le numérique, 49,5 % jugés difficiles : les deux signaux divergent et sont dits dans la fiche",APEC+" ; France Travail, BMO 2026","sourcé"],["Formations : BTS SIO option B, TP développeur web et web mobile, BUT informatique (plusieurs parcours), concepteur développeur web full stack (RNCP niveau 5 ou 6, 1 an), licences, masters, diplômes d’ingénieur","Onisep","sourcé"],nia(),vid(),hdf(),lnkOK(3)],
+r:[PV],
+qd:[["Coder le visible","Réaliser les pages et les boutons qu’on voit à l’écran, sur ordinateur et sur téléphone."],["Coder le caché","Programmer ce qui travaille derrière : les données, les comptes, les paiements."],["Tester","Chercher les erreurs et corriger les bugs avant que l’utilisateur ne les voie."],["Travailler en équipe","Échanger avec le client, les graphistes et les autres développeurs."]],
+lf:[["BTS services informatiques aux organisations (option B)",null,"Après le bac","lycée BTS services informatiques aux organisations"],["BUT informatique",null,"Après le bac","IUT BUT informatique"],["Concepteur développeur web full stack","ressources/univers-formation/formations/post-bac/concepteur-developpeur-web-full-stack","Après un bac + 2","formation concepteur développeur web full stack"]],
+pi:[["b","Lycées (BTS informatique)","lycée BTS services informatiques aux organisations"],["b","IUT (BUT informatique)","IUT BUT informatique"]],
+ian:NIAN});
+
+add({id:"respolog",n:"Responsable logistique (entrepôt)",e:"📦",d:"transport",t:["organiser","bouger","construire"],
+desc:"Il ou elle dirige l’entrepôt : réception, stockage et envoi des marchandises, avec une équipe de magasiniers et de préparateurs de commandes.",
+voie:["Un bac (général, technologique ou professionnel), puis un BTS ou un titre professionnel en logistique (2 ans)","Ou un BUT management de la logistique et des transports (3 ans)","Option : titre de responsable en logistique (bac + 3) ou diplôme d’ingénieur logistique (bac + 5)"],v:"techno",nv:2,ia:"n",env:"AB",
+c:[["Bac + 2","niveau minimum d’accès, responsable d’entrepôt (Onisep)"],["94 000","projets de recrutement en 2026 dans le transport et la logistique (BMO)"],["43,5 %","de ces projets jugés difficiles, contre 43,8 % en moyenne (BMO)"],["1 416","projets en 2026 pour les responsables du magasinage et de la logistique non cadres, métiers voisins (BMO)"]],
+ou:["Entreprises de transport et de logistique","Usines et entreprises industrielles","Enseignes de distribution et sites de vente en ligne"],
+vo:[["Après la 3e","Un bac (général, technologique ou professionnel), puis 2 à 3 ans d’études après le bac"],["Après le bac","Titre professionnel de technicien supérieur en méthodes et exploitation logistique (bac + 2) ou BUT management de la logistique et des transports (3 ans)"],["Pour aller plus loin","Titre certifié de responsable en logistique (bac + 3) ; ou diplôme d’ingénieur logistique (bac + 5)"]],
+form:"On apprend à gérer les stocks, à organiser les livraisons et les équipes, à utiliser les logiciels de logistique et à respecter les règles de sécurité.",
+real:["On est toujours en mouvement entre les bureaux, les quais et les rayonnages, en lien avec les transporteurs et les fournisseurs (Onisep)","Il faut anticiper les pics d’activité, éviter les ruptures de stock et utiliser au mieux la place disponible (Onisep)","On recrute et on forme les magasiniers-caristes, les préparateurs de commandes et les chefs de quai (Onisep)"],
+liens:[["Fiche métier : responsable d’entrepôt",OM+"responsable-d-entrepot","Onisep","Le métier et les études"],["Fiche métier voisine : ingénieur, ingénieure logistique",OM+"ingenieur-ingenieure-logistique","Onisep","Le métier à bac + 5"],["Cadres de la logistique : recrutements 2026","https://travail-industrie.com/emploi/metiers-en-tension/cadres-de-la-logistique","France Travail (BMO)","Projets de recrutement et difficultés"]],
+verif:[["Niveau minimum d’accès bac + 2 ; titre de technicien supérieur en méthodes et exploitation logistique (bac + 2) ; BUT management de la logistique et des transports ; titre certifié de responsable en logistique (bac + 3) ; missions et équipes encadrées","Onisep, fiche « responsable d’entrepôt »","sourcé"],["Intitulé : la demande de l’enseignant (« responsable logistique ») est rattachée à la fiche Onisep « responsable d’entrepôt » (bac + 2) ; la fiche voisine « ingénieur logistique » (bac + 5, 3 333 € brut débutant) est proposée en lien","Choix éditorial","en cours"],["Recrutement : transport et logistique 94 000 projets, 43,5 % jugés difficiles (BMO 2026) ; famille « cadres de la logistique » 494 projets, 43 % difficiles (203e sur 217) ; famille « responsables du magasinage et de la logistique non cadres » 1 416 projets, 33 % difficiles (168e) : volume modeste pour ce métier précis",BMOSRC,"sourcé"],["Salaire débutant : la fiche Onisep « responsable d’entrepôt » ne le chiffre pas (3 333 € brut pour l’ingénieur logistique, autre métier) ; aucune valeur affichée pour ce métier","Onisep","en cours"],nia(),vid(),hdf(),lnkOK(3)],
+r:[PV],
+qd:[["Réceptionner","Contrôler les marchandises qui arrivent et les ranger au bon endroit."],["Organiser","Planifier le travail des équipes et l’utilisation de l’espace de l’entrepôt."],["Expédier","Préparer les commandes et vérifier que les livraisons partent à l’heure."],["Piloter","Suivre les stocks, les coûts et la sécurité avec des logiciels."]],
+lf:[["BUT management de la logistique et des transports",null,"Après le bac","IUT BUT management de la logistique et des transports"],["Technicien supérieur en méthodes et exploitation logistique",null,"Après le bac","formation technicien supérieur méthodes exploitation logistique"]],
+pi:[["b","IUT (BUT logistique et transports)","IUT BUT management de la logistique et des transports"],["b","Lycées et écoles (BTS et titres en logistique)","lycée BTS gestion des transports et logistique associée"]],
+ian:NIAN});
+
+add({id:"renoenergie",n:"Conseiller·ère en rénovation énergétique",e:"🏠",d:"energie",t:["science","organiser","construire"],
+desc:"Il ou elle aide les habitants à rendre leur logement moins gourmand en énergie : isolation, chauffage, aides financières. On dit aussi conseiller·ère énergie.",
+voie:["Un bac (général, technologique ou professionnel), puis un BTS fluides, énergies, domotique (2 ans)","Ou un BUT métiers de la transition et de l’efficacité énergétiques (3 ans)","Option : licence pro maîtrise de l’énergie (1 an)"],v:"techno",nv:2,ia:"n",env:"BP",
+c:[["Bac + 2","niveau minimum d’accès (Onisep)"],["1 868 €","brut par mois pour débuter (Onisep)"],["250 000","emplois supplémentaires au maximum attendus d’ici 2030 dans la rénovation énergétique des bâtiments (fourchette de 170 000 à 250 000, si les objectifs bas carbone sont tenus ; France Stratégie et Dares, 2023)"],["− 1,3 %","d’activité prévue en 2026 pour la rénovation énergétique des logements (FFB, mars 2026)"]],
+ou:["Espaces conseil France Rénov’ (réseau FAIRE) et associations de l’énergie ou de l’habitat","Agences de l’énergie, départements et intercommunalités","Entreprises et bureaux d’études de la rénovation du bâtiment"],
+vo:[["Après la 3e","Un bac (général, technologique ou professionnel), puis 2 à 3 ans d’études après le bac"],["Après le bac","BTS fluides, énergies, domotique option A génie climatique et fluidique (2 ans) ou BUT métiers de la transition et de l’efficacité énergétiques (3 ans)"],["Pour aller plus loin","Licence pro mention maîtrise de l’énergie, électricité, développement durable (1 an)"]],
+form:"On apprend la thermique du bâtiment, les énergies renouvelables, le droit et les aides financières, puis à conseiller les particuliers.",
+real:["On travaille surtout au bureau : on reçoit le public, on rédige des dossiers techniques et on oriente vers les professionnels locaux (Onisep)","Le nombre de postes de conseiller énergie est limité, mais l’Onisep le dit appelé à se développer (Onisep)","Depuis 2026, un rendez-vous avec un conseiller France Rénov’ est obligatoire avant une demande d’aide pour une rénovation d’ampleur (MaPrimeRénov’)"],
+liens:[["Fiche métier : conseiller, conseillère énergie",OM+"conseiller-conseillere-energie","Onisep","Le métier, les études et le salaire"],["Les métiers de la transition énergétique : la transition énergétique recrute","https://www.onisep.fr/metier/des-metiers-qui-recrutent/les-metiers-de-la-transition-energetique/la-transition-energetique-recrute","Onisep","250 000 emplois créés d’ici 2030"]],
+verif:[["Niveau minimum d’accès bac + 2 ; salaire débutant 1 868 € brut ; BTS fluides énergies domotique, BUT métiers de la transition et de l’efficacité énergétiques, licence pro ; label « Métiers de la transition énergétique » ; dispositif France Rénov’ (réseau FAIRE) ; nombre de postes limité mais métier appelé à se développer","Onisep, fiche « conseiller, conseillère énergie »","sourcé"],["Intitulé : la demande de l’enseignant (« professionnel de la rénovation thermique et énergétique ») est rattachée à la fiche Onisep « conseiller énergie » ; les métiers de chantier voisins (installateur thermique et climatique, technicien en génie climatique) ne sont pas dans cette fiche. Le plombier chauffagiste est déjà dans l’application","Choix éditorial","en cours"],["Perspectives : besoin de 170 000 à 250 000 emplois supplémentaires d’ici 2030 (scénario bas carbone, note de 2023) ; mais en 2026 la rénovation énergétique recule (− 1,3 % prévu, FFB) et le bâtiment a perdu 15 000 emplois en un an (FFB) : les deux signaux divergent et sont dits dans la fiche ; les aides MaPrimeRénov’ ont été réduites à plusieurs reprises","France Stratégie et Dares (2023) ; FFB (2026), relayés par Selectra et Xpair","sourcé"],["Recrutement : aucun chiffre BMO propre au métier ; le BTP compte 143 000 projets en 2026, 65 % jugés difficiles (famille large)","France Travail, BMO 2026","en cours"],nia(),vid(),hdf(),lnkOK(2)],
+r:[PV],
+qd:[["Informer","Répondre aux questions des habitants sur l’isolation, le chauffage et les économies d’énergie."],["Conseiller","Proposer des solutions concrètes, par exemple un chauffage au bois ou solaire."],["Orienter","Indiquer les artisans locaux et les aides financières auxquelles on a droit."],["Sensibiliser","Expliquer les bons gestes à la maison, à l’école ou dans une mairie."]],
+lf:[["BTS fluides, énergies, domotique (option A génie climatique)",null,"Après le bac","lycée BTS fluides énergies domotique génie climatique"],["BUT métiers de la transition et de l’efficacité énergétiques",null,"Après le bac","IUT BUT métiers de la transition et de l’efficacité énergétiques"]],
+pi:[["b","Lycées (BTS génie climatique)","lycée BTS fluides énergies domotique génie climatique"],["b","IUT (BUT efficacité énergétique)","IUT BUT métiers de la transition et de l’efficacité énergétiques"]],
+ian:NIAN});
+
+add({id:"ingia",n:"Ingénieur·e en intelligence artificielle",e:"🤖",d:"numerique",t:["numerique","science","creer"],
+desc:"Il ou elle apprend aux machines à faire des tâches qu’une personne ferait : reconnaître des images ou des voix, prévoir une panne, répondre à des questions.",
+voie:["Un bac général avec des maths et de la spécialité numérique ou informatique","5 ans d’études après le bac : diplôme d’ingénieur ou master d’informatique avec une spécialité en intelligence artificielle","Option : master sciences des données, automatique ou robotique"],v:"gen",nv:3,ia:"n",env:"B",
+c:[["Bac + 5","niveau minimum d’accès, fiche ingénieur machine learning (Onisep)"],["2 900 €","brut par mois pour débuter, jusqu’à 4 200 € (Onisep)"],["+ 10 %","d’offres cadres de data engineer en 2025, métier voisin (Apec)"],["− 15,5 %","d’offres cadres au total en 2025 par rapport à 2024 (Apec)"]],
+ou:["Entreprises de services du numérique et sociétés de l’informatique","Industrie (maintenance prédictive, contrôle des pièces, robots)","Banques, assurances, santé et grande distribution"],
+vo:[["Après la 3e","Un bac général : maths, spécialité numérique et sciences informatiques, physique-chimie"],["Après le bac","Classe préparatoire, licence d’informatique ou de maths, puis école d’ingénieur ou master (5 ans en tout)"],["Pour aller plus loin","Spécialisation en intelligence artificielle ou en science des données ; doctorat pour la recherche"]],
+form:"On apprend les mathématiques, les statistiques et la programmation, puis à entraîner des modèles avec des données et à les mettre en service.",
+real:["On commence par choisir les données, puis on écrit des programmes qui apprennent à la machine à reproduire une tâche (Onisep)","Le quotidien repose sur la recherche et le suivi des évolutions technologiques (Onisep)","On travaille avec des spécialistes des données, des statistiques et des automatismes (Onisep)"],
+liens:[["Fiche métier : ingénieur, ingénieure machine learning (apprentissage automatique)",OM+"ingenieur-ingenieure-machine-learning-apprentissage-automatique","Onisep","Le métier, les études et le salaire"],["Les métiers cadres porteurs, édition 2026","https://corporate.apec.fr/files/live/sites/corporate/files/Nos%20etudes/PDF/Les%20metiers%20cadres%20porteurs%20edition%202026.pdf","Apec","Offres cadres 2025 par métier"]],
+verif:[["Niveau minimum d’accès bac + 5 ; salaire débutant 2 900 € brut (2 900 à 4 200 € selon la région, le secteur et les compétences) ; diplôme d’ingénieur ou master d’informatique avec une spécialisation en intelligence artificielle ; masters sciences des données, automatique robotique","Onisep, fiche « ingénieur, ingénieure machine learning (apprentissage automatique) »","sourcé"],["Intitulé : « ingénieur IA » demandé par l’enseignant ; fiche Onisep de référence « ingénieur machine learning » (pas de fiche « ingénieur IA » dédiée)","Choix éditorial","validé"],["Recrutement : Apec 2026, data engineer + 10 % d’offres cadres en 2025 (1 920 offres), mais ensemble des offres cadres − 15,5 % ; les intentions de recrutement de cadres sont au plus bas depuis 2020. Environ 4 868 offres « ingénieur / développeur IA » en ligne fin novembre 2026 d’après un agrégateur privé : chiffre non repris, source non acceptée","Apec ; presse économique","sourcé"],["Recrutement : aucun chiffre BMO ni Dares propre au métier","France Travail ; Dares","en cours"],nia(),vid(),hdf(),lnkOK(2)],
+r:[PV],
+qd:[["Choisir les données","Sélectionner et préparer les informations dont la machine a besoin pour apprendre."],["Programmer","Écrire les algorithmes qui permettent à la machine de réaliser une tâche."],["Entraîner et tester","Mesurer la qualité des réponses et corriger les erreurs du modèle."],["Mettre en service","Intégrer le modèle dans une application ou une machine utilisée par des personnes."]],
+lf:[["Diplôme d’ingénieur du CNAM, science de la donnée et intelligence artificielle","ressources/univers-formation/formations/post-bac/diplome-d-ingenieur-du-cnam-specialite-science-de-la-donnee-et-intelligence-artificielle-en-convention-avec-l-universite-de-poitiers","Après un bac + 2 ou + 3","école d’ingénieur intelligence artificielle"],["Master informatique ou sciences des données",null,"Après la licence","université master informatique intelligence artificielle"]],
+pi:[["b","Écoles d’ingénieurs (informatique, IA)","école d’ingénieur informatique intelligence artificielle"],["b","Universités (masters en IA et sciences des données)","université master intelligence artificielle sciences des données"]],
+ian:NIAN});
+
+add({id:"ecommerce",n:"Responsable e-commerce",e:"🛒",d:"commerce",t:["convaincre","numerique","organiser"],
+desc:"Il ou elle dirige la vente en ligne d’une entreprise : boutique sur internet, promotions, livraison, suivi des clients et des chiffres de vente.",
+voie:["Un bac général ou technologique (STMG), puis 5 ans d’études après le bac","Master marketing, vente ou diplôme d’école de commerce","Option : mastère spécialisé manager marketing data et commerce électronique (bac + 6)"],v:"gen",nv:3,ia:"n",env:"B",
+c:[["Bac + 5","niveau minimum d’accès (Onisep)"],["2 500 €","brut par mois à partir de (L’Étudiant)"],["+ 7 %","de ventes en ligne en 2025, soit 196,4 milliards d’euros (Fevad, relayé par SKEMA)"],["Faible","recrutement et volume d’emplois de ce métier selon L’Étudiant"]],
+ou:["Sites et boutiques en ligne, marques et enseignes de distribution","Entreprises industrielles qui vendent directement sur internet","Agences et entreprises spécialisées dans la vente à distance"],
+vo:[["Après la 3e","Un bac général ou technologique (STMG), puis 5 ans d’études après le bac"],["Après le bac","Master mention marketing, vente ; ou école de commerce en 5 ans"],["Pour aller plus loin","Mastère spécialisé manager marketing data et commerce électronique (bac + 6)"]],
+form:"On apprend le marketing, la vente, la gestion de projet et l’analyse de données (visites, achats, satisfaction), pour piloter un site marchand.",
+real:["On suit les habitudes des internautes (fréquence des visites, rythme d’achat, produits recherchés) pour fidéliser les clients (Onisep)","On propose de nouvelles options de livraison, on renforce la sécurité des paiements et on facilite le lien avec le service après-vente (Onisep)","On dirige une équipe, avec de la réactivité et le goût de l’analyse de chiffres (Onisep)"],
+liens:[["Fiche métier : responsable e-commerce",OM+"responsable-e-commerce","Onisep","Le métier et les études"],["Fiche métier : responsable e-commerce","https://www.letudiant.fr/metiers/secteur/commerce-distribution/responsable-e-commerce.html","L’Étudiant","Études, salaire et recrutement"],["Mastère spécialisé manager marketing data et commerce électronique",OF+"post-bac/mastere-spe.-manager-marketing-data-et-commerce-electronique","Onisep","Durée, contenu et établissements"]],
+verif:[["Niveau minimum d’accès bac + 5 ; master marketing, vente ou école de commerce ; mastère spécialisé bac + 6 ; missions (stratégie marketing digitale, objectifs de vente, expérience utilisateur, livraison, paiement, SAV) ; la fiche ne donne pas de salaire","Onisep, fiche « responsable e-commerce »","sourcé"],["Salaire : à partir de 2 500 € brut par mois ; 74 % des profils sur les offres ont bac + 5 ; recrutement « faible » et volume d’emplois « faible » (la fiche le dit aux élèves)","L’Étudiant (source secondaire acceptée)","sourcé"],["Marché : 196,4 milliards d’euros de ventes en ligne en 2025 (+ 7 %) et 212 000 emplois salariés directs en 2024, d’après la Fevad relayée par une page de SKEMA ; ces emplois couvrent tout le secteur, pas ce métier précis","Fevad, relayée par SKEMA","validé"],["Recrutement : aucune enquête BMO ni classement Dares propre au métier","France Travail ; Dares","en cours"],nia(),vid(),hdf(),lnkOK(3)],
+r:[PV],
+qd:[["Vendre en ligne","Gérer la boutique : produits, prix, promotions et jeux-concours."],["Analyser","Lire les statistiques de visites et d’achats pour comprendre les clients."],["Améliorer","Proposer de nouvelles options de livraison et de paiement, et un meilleur suivi après-vente."],["Diriger","Coordonner l’équipe qui fait vivre le site et atteindre les objectifs de vente."]],
+lf:[["Master marketing, vente",null,"Après la licence","université master marketing vente"],["Mastère spécialisé manager marketing data et commerce électronique","ressources/univers-formation/formations/post-bac/mastere-spe.-manager-marketing-data-et-commerce-electronique","Après un bac + 5","école de commerce mastère marketing data commerce électronique"]],
+pi:[["b","Universités (masters marketing et vente)","université master marketing vente"],["b","Écoles de commerce","école de commerce marketing digital"]],
+ian:NIAN});
+
+add({id:"acheteurint",n:"Acheteur·se international·e",e:"🌍",d:"commerce",t:["convaincre","organiser","langues"],
+desc:"Il ou elle choisit les fournisseurs, souvent à l’étranger, et négocie les prix, les quantités et les délais pour son entreprise.",
+voie:["Un bac général ou technologique, puis une licence pro en achats ou un diplôme d’école de commerce (3 ans)","Ou un BTS commerce international (2 ans), complété par quelques années d’expérience","Option : master, diplôme d’ingénieur ou mastère spécialisé en achats internationaux (bac + 6)"],v:"techno",nv:2,ia:"n",env:"BD",
+c:[["Bac + 3","niveau minimum d’accès, fiche acheteur (Onisep)"],["2 083 €","brut par mois pour débuter, jusqu’à 2 830 € (Onisep)"],["6 326","projets de recrutement en 2026 pour les cadres commerciaux, acheteurs et cadres de la mercatique, contre 7 368 en 2025 (BMO)"],["30 %","de ces projets jugés difficiles, contre 43 % en moyenne (BMO)"]],
+ou:["Industrie, grande distribution et centrales d’achats","Entreprises de services, PME de plus de 200 salariés et secteur public","Mode, agroalimentaire, énergie, BTP"],
+vo:[["Après la 3e","Un bac général ou technologique, puis 2 à 5 ans d’études après le bac"],["Après le bac","Licence pro gestion des achats et des approvisionnements, licence langues étrangères appliquées ou école de commerce (3 ans) ; ou BTS commerce international (2 ans)"],["Pour aller plus loin","Master gestion de production, logistique, achats ; mastère spécialisé gestion des achats internationaux et supply chain (bac + 6)"]],
+form:"On apprend la négociation, le droit des contrats, la gestion des approvisionnements et surtout l’anglais, parfois une deuxième langue.",
+real:["On négocie point après point : prix, volume, qualité, délais de livraison (Onisep)","Les déplacements sont fréquents, parfois imprévus, et à l’international si les fournisseurs sont à l’étranger (Onisep)","Les jeunes diplômés débutent souvent comme assistants, et les contrats peuvent engager des centaines de milliers d’euros, donc une forte pression (Onisep)"],
+liens:[["Fiche métier : acheteur, acheteuse",OM+"acheteur-acheteuse","Onisep","Le métier, les études et le salaire"],["Fiche métier voisine : responsable des achats",OM+"responsable-des-achats","Onisep","Le métier après quelques années"],["Fiche métier : acheteur, acheteuse","https://www.cidj.com/metiers/acheteur-acheteuse","CIDJ","Missions, formations (dont l’international) et salaire"],["Cadres commerciaux, acheteurs et cadres de la mercatique : recrutements 2026","https://travail-industrie.com/emploi/metiers-en-tension/cadres-commerciaux-acheteurs-et-cadres-de-la-mercatique","France Travail (BMO)","Projets de recrutement et difficultés"]],
+verif:[["Niveau minimum d’accès bac + 3 ; salaire débutant 2 083 € brut (2 083 à 2 830 €) ; licences pro, écoles de commerce, BTS commerce international, masters, mastère spécialisé achats internationaux ; anglais indispensable ; déplacements ; débute souvent comme assistant","Onisep, fiche « acheteur, acheteuse » (fiche voisine : l’Onisep n’a pas de fiche « acheteur international » dédiée)","sourcé"],["Intitulé : « acheteur international » demandé par l’enseignant ; l’Onisep traite l’international comme une possibilité du métier d’acheteur ; le CIDJ précise que l’acheteur international a suivi une formation de commerce international en école ou à l’université ; salaire débutant 2 400 € brut par mois (CIDJ)","Choix éditorial ; CIDJ","validé"],["Recrutement : BMO 2026, famille « cadres commerciaux, acheteurs et cadres de la mercatique » 6 326 projets (7 368 en 2025), 30 % jugés difficiles ; famille « professions intermédiaires commerciales des achats » 427 projets, 18 % difficiles (208e sur 217) : peu de tension, volume modeste (dit dans la fiche)",BMOSRC,"sourcé"],["Salaire d’un acheteur international confirmé : chiffres d’un site privé non retenus","—","en cours"],nia(),vid(),hdf(),lnkOK(4)],
+r:[PV],
+qd:[["Chercher","Trouver et choisir des fournisseurs, en France ou à l’étranger."],["Négocier","Obtenir le meilleur rapport qualité-prix, avec les bons délais."],["Suivre","Contrôler que les commandes arrivent à l’heure et que la marchandise est conforme."],["Voyager","Rencontrer les fournisseurs et visiter des salons professionnels."]],
+lf:[["Licence pro gestion des achats et des approvisionnements",null,"Après un bac + 2","licence pro gestion des achats et des approvisionnements"],["BTS commerce international",null,"Après le bac","lycée BTS commerce international"]],
+pi:[["b","Lycées (BTS commerce international)","lycée BTS commerce international"],["b","Universités et écoles (achats et approvisionnements)","université licence pro gestion des achats approvisionnements"]],
+ian:NIAN});
+
+add({id:"douanier",n:"Douanier·ère (agent de constatation des douanes)",e:"🛂",d:"justice",t:["justice","organiser","aider"],
+desc:"Il ou elle contrôle les voyageurs et les marchandises aux frontières, dans les ports, les gares et les aéroports, pour lutter contre la fraude et les trafics.",
+voie:["Le brevet (DNB) ou un diplôme de niveau CAP suffit pour passer le concours","Concours commun de catégorie C des ministères économiques et financiers, puis 1 an de formation","Option : concours de contrôleur (niveau bac) ou d’inspecteur (bac + 3)"],v:"pro",nv:1,ia:"n",env:"DP",
+c:[["CAP ou DNB","niveau minimum d’accès, puis concours (Onisep)"],["2 588 €","brut par mois pour débuter, jusqu’à 2 818 € selon la branche, primes incluses (Onisep)"],["1 an","de formation après le concours, avant l’affectation (Onisep)"],["Concours","la douane recrute chaque année par concours, avec des postes partout en France (Douane)"]],
+ou:["Ports, gares, aéroports et frontières","Brigades de surveillance et contrôles routiers","Bureaux de la branche administrative (commerce international, taxes)"],
+vo:[["Après la 3e","DNB ou diplôme de niveau CAP, puis concours d’agent de constatation des douanes"],["Après le concours","1 an de formation théorique et pratique, avant l’affectation dans la branche surveillance ou administrative"],["Avec de l’expérience","Contrôleur ou contrôleuse des douanes par concours interne ou promotion ; spécialités : maître-chien, marin des douanes, technicien radio"]],
+form:"Après le concours, on apprend le droit des douanes, les techniques de contrôle et de détection, avec une formation à l’École nationale des douanes.",
+real:["Dans la branche surveillance, l’uniforme et l’arme de service sont obligatoires, avec du travail de nuit, le week-end et des changements d’affectation (Onisep)","Le concours suscite de nombreuses candidatures, et certaines années une seule des deux branches offre des postes (Onisep)","Il faut de l’attention, du sang-froid, de la diplomatie et une parfaite intégrité (Onisep)"],
+liens:[["Fiche métier : agent, agente de constatation des douanes",OM+"agent-agente-de-constatation-des-douanes","Onisep","Le métier, le concours et le salaire"],["Fiche métier : agent de constatation des douanes","https://www.douane.gouv.fr/fiche/agent-de-constatation-des-douanes","Direction générale des douanes","Missions, concours et conditions"],["Recrutement en douane par concours","https://www.douane.gouv.fr/fiche/recrutement-en-douane-par-concours-interne","Direction générale des douanes","Calendrier des concours internes et externes"],["Fiche métier : contrôleur, contrôleuse des douanes et droits indirects",OM+"controleur-controleuse-des-douanes-et-droits-indirects","Onisep","Le grade suivant, niveau bac"]],
+verif:[["Niveau minimum d’accès « 3e » (DNB ou CAP) puis concours ; salaire débutant 2 588 à 2 656 € brut (branche administrative) et 2 752 à 2 818 € (branche surveillance), primes incluses ; formation théorique et pratique de 1 an ; deux branches ; uniforme et arme de service en surveillance ; spécialisations possibles","Onisep, fiche « agent, agente de constatation des douanes » (une ancienne fiche « …douanes et droits directs » affiche 2 266 € : fiche à jour retenue)","sourcé"],["Concours : la douane recrute chaque année par concours internes et externes de catégories A, B et C ; en 2026, seule la branche surveillance offre des postes au concours commun de catégorie C ; école à Tourcoing ; aucune limite d’âge","Direction générale des douanes (douane.gouv.fr, mises à jour d’avril à novembre 2026)","sourcé"],["Recrutement : nombre de postes de catégorie C non publié sur les pages consultées ; l’État est hors du champ de l’enquête BMO ; aucune valeur chiffrée affichée","France Travail ; douane.gouv.fr","en cours"],["Voie : classé en voie professionnelle (accès dès le DNB ou le CAP), à la différence du policier et du surveillant pénitentiaire (concours au niveau bac)","Choix éditorial","en cours"],nia(),vid(),hdf(),lnkOK(4)],
+r:[PV],
+qd:[["Contrôler","Vérifier les voyageurs, les bagages et les marchandises aux frontières."],["Détecter","Repérer les comportements douteux et les produits interdits ou contrefaits."],["Protéger","Lutter contre les trafics : contrefaçons, espèces protégées, marchandises prohibées."],["Percevoir","Vérifier les documents et collecter les taxes sur les marchandises."]],
+lf:[["Préparation au concours de catégorie C (fonction publique)",null,"Avant le concours","préparation concours fonction publique catégorie C"],["École nationale des douanes (formation après le concours)",null,"Après le concours","École nationale des douanes Tourcoing"]],
+pi:[["b","Préparations aux concours de la fonction publique","préparation concours fonction publique catégorie C"],["3","Lycées professionnels (CAP, bac pro)","lycée professionnel CAP"]],
 ian:NIAN});
 
 /* mélange des métiers à égalité dans le quiz, comme au chargement initial */
@@ -2954,20 +3103,20 @@ var C=[
 ["les trains","train ferroviaire =rail sncf metro tramway tgv alstom =ratp =rer =ter","train maintrains maintrains"],
 ["la mer et les bateaux","bateau navire =mer marin port ocean","marine"],
 ["conduire","camion =bus =car conduire conduct livraison","conducteur busconducteur train techlogi"],
-["la logistique","colis entrepot stock logisti magasin","magasinier techlogi employe"],
+["la logistique","colis entrepot stock logisti magasin approvisionn","magasinier techlogi employe respolog"],
 ["travailler dehors","dehors exterieur =air","agriculteur paysagiste maraicher couvreur macon chantier eolien geometre"],
 ["les routes et les ponts","=pont =ponts tunnel =route =routes travaux genie","chantier geometre macon dessinateur"],
-["la construction","construi batiment chantier maison immeuble","macon chantier charpentier couvreur plombier electricien peintre menuisier architecte"],
+["la construction","construi batiment chantier maison immeuble","macon chantier charpentier couvreur plombier electricien peintre menuisier architecte renoenergie"],
 ["le bois","bois menuis meuble","menuisier charpentier"],
 ["l’électricité","electric courant cable","electricien monteurreseaux spectacle automatismes"],
 ["la plomberie et le chauffage","plomb chauffage chaudiere tuyau","plombier frigoriste chaudron"],
 ["le froid et la climatisation","froid clim refriger","frigoriste"],
 ["le métal","metal soud acier =fer","soudeur chaudron maintenance"],
 ["la pierre","pierre sculpt","tailleurpierre macon"],
-["l’énergie","energie eolien nucleaire centrale renouvelable","eolien nucleaire monteurreseaux eaudechets"],
+["l’énergie","energie eolien nucleaire centrale renouvelable","eolien nucleaire monteurreseaux eaudechets renoenergie"],
 ["l’eau et l’environnement","=eau dechet recycl environnement pollu climat ecolog","eaudechets hydrogeologue ecologue proprete ingrisques mecavi"],
 ["la nature et les plantes","nature plante jardin fleur arbre foret legume potager agricul champ","paysagiste maraicher agriculteur ecologue"],
-["l’informatique","ordinateur code program informatique appli site web","developpeur cyber dataanalyst animation3d"],
+["l’informatique","ordinateur code program informatique appli site web stack javascript python","developpeur cyber dataanalyst animation3d fullstack ingia"],
 ["les jeux vidéo","=jeux =jeu video gaming playstation xbox nintendo minecraft fortnite roblox esport pokemon mario","animation3d developpeur graphiste"],
 ["la cybersécurité","pirat hack cyber","cyber agentsecu"],
 ["les données et les chiffres","donnee statist chiffre analys","dataanalyst comptable gestion"],
@@ -2978,10 +3127,10 @@ var C=[
 ["la musique et le spectacle","musique concert spectacle scene theatre son lumiere","spectacle"],
 ["le cinéma et l’animation","film cinema anime animation","animation3d graphiste spectacle"],
 ["écrire","ecrire ecriv journal journau article reporter","journaliste traducteur bibliothecaire"],
-["les langues","langue anglais espagnol allemand etranger traduire","traducteur guideconf pnc receptionniste marine commercial"],
+["les langues","langue anglais espagnol allemand etranger traduire","traducteur guideconf pnc receptionniste marine commercial acheteurint"],
 ["voyager","voyag touris hotel visite","receptionniste gouvernant guideconf pnc dirhotel"],
 ["le sport","sport foot coach entrain muscul basket rugby psg olympique =nike =adidas stade","sport kine animateur"],
-["la justice et la police","police justice =loi avocat tribunal enquet defendre","policier avocat surveillantpenit agentsecu"],
+["la justice et la police","police justice =loi avocat tribunal enquet defendre","policier avocat surveillantpenit agentsecu douanier"],
 ["les secours","pompier secours sauver incend urgence","pompier infirmier medecin"],
 ["aider les autres","aider =gens social entraide solidar","educspe aes animateur psychologue aidesoignant"],
 ["écouter et comprendre","psycho ecouter emotion","psychologue educspe orthophoniste"],
@@ -2989,11 +3138,11 @@ var C=[
 ["les sciences","science recherche labo chimie physique experience","chercheur techchimie laboratoire ingenieur techqualite ingrisques"],
 ["les maths","math calcul","comptable dataanalyst ingenieur geometre automatismes"],
 ["le travail de bureau","bureau administr gestion compta secretar","gestion comptable employe"],
-["la vente","vendre vente magasin client commerc","commercial employe opticien technicocom"],
+["la vente","vendre vente magasin client commerc","commercial employe opticien technicocom ecommerce"],
 ["les lunettes","lunette =vue =oeil yeux","opticien"],
 ["la parole","parole begaie langage orthophon","orthophoniste"],
 ["la ville et les plans","ville urban plan architect","urbaniste architecte geometre dessinateur"],
-["les robots","robot automat","robotique maintenance ingenieur technidrone automatismes pilotelig"],
+["les robots","robot automat","robotique maintenance ingenieur technidrone automatismes pilotelig ingia"],
 ["l’usine","usine product fabric machine industr","ingenieur agro soudeur maintenance techqualite chaudron automatismes pilotelig"],
 ["le nettoyage","nettoy propre entretien hygiene","proprete"],
 ["les livres","livre lire biblioth","bibliothecaire journaliste"],
@@ -3007,7 +3156,7 @@ var C=[
 ["les marques de voitures","renault peugeot citroen toyota dacia volkswagen bmw mercedes =audi tesla =ford =fiat =opel nissan hyundai =kia suzuki skoda =seat alpine porsche ferrari lamborghini stellantis concessionnaire carrosserie volvo =mini","mecanicien commercial ingenieur techqualite"],
 ["les camions et les engins","camion poids =pl semi remorque scania iveco =daf =man trucks tracteur tractopelle pelleteuse engin benne volvo","mecavi conducteur maintenance chantier"],
 ["les réseaux sociaux et les vidéos","tiktok instagram snapchat youtube twitch facebook streaming podcast","graphiste journaliste animation3d developpeur"],
-["les géants du numérique","apple samsung google microsoft amazon =meta openai chatgpt netflix spotify artificiel","developpeur cyber dataanalyst robotique"],
+["les géants du numérique","apple samsung google microsoft amazon =meta openai chatgpt netflix spotify artificiel","developpeur cyber dataanalyst robotique ingia fullstack"],
 ["les enseignes de magasins","leclerc carrefour auchan lidl intermarche =casino decathlon ikea leroy castorama primark monoprix =zara =fnac =darty supermarch hypermarch","commercial employe magasinier"],
 ["la restauration rapide","mcdo mcdonald burger =kfc =quick pizza kebab tacos sandwich snack =fast","cuisinier serveur dirresto"],
 ["les hôtels et les vacances","ibis =accor sofitel novotel mercure campanile camping resort gite auberge palace vacances","dirhotel receptionniste gouvernant guideconf"],
@@ -3028,7 +3177,12 @@ var C=[
 ["les restaurants et les cafés","brasserie cafe bistro traiteur cafeteria gerant restaurateur","dirresto serveur cuisinier"],
 ["les logements et les immeubles","immeuble copropriet =syndic locataire =bail location locatif proprietaire =hlm","adminbiens commercial notaire"],
 ["l’argent et les placements","placement epargne investir investiss patrimoine fiscalit impot retraite =finance =finances fortune","gestpatri comptable commercial"],
-["la vente aux entreprises","technico negoci prospect =b2b representant demarch fournisseur grossiste","technicocom commercial"]
+["la vente aux entreprises","technico negoci prospect =b2b representant demarch fournisseur grossiste","technicocom commercial acheteurint"],
+["l’intelligence artificielle","intelligence algorithm learning","ingia dataanalyst developpeur robotique"],
+["la vente sur internet","ecommerce internet marchand shopify cdiscount vinted","ecommerce commercial"],
+["les achats et l’import-export","achat achet importer exporter importation exportation =import =export","acheteurint douanier technicocom commercial"],
+["les douanes et les frontières","douan frontier contrebande fraude trafic aeroport =port =gare","douanier policier"],
+["la rénovation des logements","renov isolat thermi chauffage passoire","renoenergie plombier electricien"]
 ];
 /* mots qui renvoient à un métier absent de l'application : on le dit, puis on propose des métiers proches */
 var ABS=[["pilot","pilote d’avion de ligne"],["youtub","youtubeur"],["influen","influenceur"],["footbal","footballeur professionnel"],["acteur","acteur ou actrice"],["comedien","comédien·ne"],["ebenist","ébéniste"],["horlog","horloger"],["tatou","tatoueur"]];
@@ -3040,9 +3194,19 @@ function build(){
   });
 }
 function match(t,s){return s.charAt(0)==="="?t===s.slice(1):t.indexOf(s)===0}
+/* formes féminines : « infirmière », « serveuse », « directrice »… sont aussi cherchées au masculin (décembre 2026) */
+function FEM(a){var o=a.slice();a.forEach(function(w){var m=w,L=w.length;
+  if(L>=7&&/ere$/.test(w))m=w.replace(/ere$/,"er");
+  else if(L>=6&&/euse$/.test(w))m=w.replace(/euse$/,"eur");
+  else if(L>=7&&/trice$/.test(w))m=w.replace(/trice$/,"teur");
+  else if(L>=7&&/ienne$/.test(w))m=w.replace(/ienne$/,"ien");
+  else if(L>=8&&/(an|en)te$/.test(w))m=w.replace(/te$/,"t");
+  else if(L>=7&&/ate$/.test(w))m=w.replace(/ate$/,"at");
+  else if(L>=7&&/ive$/.test(w))m=w.replace(/ive$/,"if");
+  if(m!==w&&o.indexOf(m)<0)o.push(m)});return o}
 function search(txt){
   if(!idx)build();
-  var tk=toks(txt),hit={},reasons={},abs=[];
+  var tk0=toks(txt),tk=FEM(tk0),hit={},reasons={},abs=[];
   C.forEach(function(c){
     var st=c[1].split(" "),ok=tk.some(function(t){return st.some(function(s){return match(t,s)})});
     if(!ok)return;
@@ -3059,7 +3223,7 @@ function search(txt){
     if(!why.length)why=words;
     return {m:r.m,s:s,why:why.slice(0,3)};
   }).filter(function(r){return r.s>=4}).sort(function(a,b){return b.s-a.s}).slice(0,8);
-  return {res:out,abs:abs,n:tk.length};
+  return {res:out,abs:abs,n:tk0.length};
 }
 window.idee=function(){
   return '<h2>Décris ton idée</h2><p class="muted" style="margin-top:8px">Écris ce que tu imagines : un lieu, un objet, ce que tu aimes faire… Sur téléphone, tu peux aussi dicter avec le micro 🎤 de ton clavier.</p><textarea id="idq" rows="3" maxlength="300" placeholder="Ex. : je voudrais m’occuper d’animaux, travailler dehors…" aria-label="Décris ton idée"></textarea><button class="cta" id="idgo" type="button">Voir des métiers</button><div id="idres" aria-live="polite"></div><p class="note">Ton texte est comparé aux métiers de l’application, sur ton appareil : il n’est ni enregistré ni envoyé. Ce sont des pistes, pas une réponse.</p>';
@@ -3108,6 +3272,9 @@ var _feS=fe;fe=function(){return _feS().replace(/<button[^>]*data-go="fev"[^>]*>
 var _fcS=fsCard;fsCard=function(f,full){return _fcS(f,full).replace(/<span class="badge"[^>]*>à vérifier<\/span>/,"")};
 verif=fsv=fev=function(){return home()};
 })();
+
+/* ===== Signature en bas de l’accueil ===== */
+(function(){var _hmR=home;home=function(){return _hmR()+'<p class="note">Réalisé par M. Derbal et développé par IA</p>'};})();
 go("home");
 </script>
 </body>
