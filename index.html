@@ -8,7 +8,7 @@
 <meta name="description" content="Découvre des métiers qui te ressemblent et le chemin pour y arriver, de la 3e jusqu’au diplôme : un outil gratuit, sans inscription, pour les élèves de 4e et de 3e.">
 <style>.cta.map{background:#FFD3CD;color:#16163A;border:2px solid var(--coral)}.capmap{background:#FFE4E0;border-color:var(--coral)}.capform{background:#ECEAFF;border-color:var(--violet)}.capmap,.capmap h3,.capmap b,.capform,.capform h3,.capform b,.capform .chip{color:#16163A}.capmap input,.capmap select{width:100%;margin-top:8px;padding:12px;border-radius:14px;border:2px solid #E1DFF5;font-size:1rem;background:#fff;color:#16163A}.capmap input::placeholder{color:#5B5B80}.capmap .res,.capform .res{background:#fff;color:#16163A}.capmap .res{border-color:var(--coral)}.capform .res{border-color:var(--violet)}.capmap .res small,.capmap .note,.capform .note,.capform .res small{color:#4A4A6A}.capmap .lim{background:#FFF1C9;color:#16163A}.capmap .lim b{color:#16163A}.ico{width:22px;height:22px;vertical-align:-5px;flex:none}.icomap{width:30px;height:30px;vertical-align:-9px}.hand .ico{width:26px;height:26px;color:var(--coral)}.rip{transform-box:fill-box;transform-origin:center;animation:rip 1.3s ease-out infinite}.rip2{animation-delay:.45s}@keyframes rip{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.6);opacity:0}}@keyframes tap{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,5px)}}.mapi{display:inline-block;animation:mapb 1.6s ease-in-out infinite}.hand{display:inline-block;margin-left:8px;vertical-align:middle}.hand .ico{animation:tap 1.1s ease-in-out infinite}.hl{background:var(--sun);color:#16163A;padding:0 8px;border-radius:8px;animation:blink 1.1s steps(2,start) infinite}@keyframes mapb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes handp{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}@keyframes blink{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.mapi,.hand .ico,.rip,.hl{animation:none}}
 .pas{margin-left:auto;display:flex;align-items:center;gap:4px;flex-shrink:0}.nv{width:11px;height:11px;border-radius:50%;border:2px solid var(--muted);display:inline-block}.nv.on{background:var(--ink,#2b2b3a);border-color:var(--ink,#2b2b3a)}.ia{width:26px;height:26px;border-radius:50%;display:inline-block;vertical-align:middle;margin-left:4px;color:#fff;font-weight:700;font-size:.62rem;line-height:26px;text-align:center}.pas{gap:10px}.pg{display:flex;flex-direction:column;align-items:center;gap:3px}.rg{display:flex;gap:4px;height:26px;align-items:center}.pg .lb{font-size:.58rem;color:var(--muted);line-height:1}.pg .ia{margin-left:0}.ia.g{background:#2e9e5b}.ia.o{background:#f0900f}.ia.r{background:#d63a3a}
-
+F
 :root{--bg:#F6F5FF;--ink:#16163A;--muted:#5B5B80;--card:#fff;--line:#E1DFF5;--violet:#5B4BFF;--coral:#FF6A5C;--mint:#18A98A;--sun:#FFC83D;--onv:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12112B;--ink:#F2F1FF;--muted:#A9A8CC;--card:#1C1B3D;--line:#34325E;--violet:#8A7DFF;--onv:#12112B;color-scheme:dark}}
@@ -309,6 +309,17 @@ box-shadow:inset 0 10px 16px rgba(0,0,0,.32),inset 0 -4px 6px rgba(255,255,255,.
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .encours{color:#FFD27A}}
 :root[data-theme="dark"] .encours{color:#FFD27A}
 .rens{background:color-mix(in srgb,var(--sun) 24%,var(--card));border-radius:12px;padding:8px 10px}
+
+/* Résultats du quiz : pastille de proximité (carte de chaleur) */
+.prox{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.85rem;line-height:1.2}
+.prox .proxg{display:inline-flex;gap:3px;flex:none;padding:0;border:0;background:none;box-shadow:none}
+.prox .proxg span{display:block;width:18px;height:8px;min-width:0;padding:0;border-radius:4px;background:var(--line)}
+.prox b{color:var(--ink)}
+.prox.lv4 .proxg span:nth-child(-n+4){background:var(--coral)}
+.prox.lv3 .proxg span:nth-child(-n+3){background:#FF9A3C}
+.prox.lv2 .proxg span:nth-child(-n+2){background:var(--sun)}
+.prox.lv1 .proxg span:nth-child(-n+1){background:var(--mint)}
+.proxleg{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1122,7 +1133,7 @@ TAGS.langues=["🗣️","Langues"];
 ["traducteur","guideconf","receptionniste","prof","journaliste","commercial","marine"].forEach(function(id){M.filter(function(m){return m.id===id})[0].t.push("langues")});
 var ENV={"infirmier": "P", "aidesoignant": "P", "avocat": "BP", "policier": "DP", "electricien": "AD", "maintenance": "A", "developpeur": "B", "cyber": "B", "graphiste": "B", "journaliste": "BD", "ecologue": "D", "veterinaire": "PD", "commercial": "P", "gestion": "B", "comptable": "B", "educspe": "P", "laboratoire": "AB", "agriculteur": "D", "dessinateur": "B", "macon": "AD", "conducteur": "D", "soudeur": "A", "paysagiste": "D", "cuisinier": "A", "boulanger": "A", "mecanicien": "A", "coiffeur": "P", "employe": "P", "prof": "PB", "sport": "PD", "aes": "P", "proprete": "DP", "magasinier": "A", "serveur": "P", "agentsecu": "PD", "plombier": "AD", "menuisier": "A", "couvreur": "D", "agro": "A", "chaudron": "A", "animateur": "PD", "chantier": "DA", "maraicher": "D", "techchimie": "A", "techlogi": "BA", "pharmacien": "P", "ingenieur": "BA", "eolien": "D", "eaudechets": "DA", "aeronautique": "A", "train": "D", "marine": "D", "kine": "P", "orthophoniste": "P", "opticien": "P", "psychologue": "P", "pompier": "DP", "bibliothecaire": "PB", "spectacle": "AP", "guideconf": "DP", "traducteur": "B", "chercheur": "AB", "architecte": "BD", "geometre": "DB", "maroquinier": "A", "bijoutier": "A", "receptionniste": "PB", "eje": "P", "sagefemme": "P", "medecin": "P"},E1=["B","D","A","P"],E4=["D","A","B","P"];
 function rankM(a){var tally={};a.forEach(function(k,i){Q[i].o[k][2].forEach(function(t){tally[t]=(tally[t]||0)+1})});var e4=E4[a[3]],e1=E1[a[0]];return M.map(function(m){var raw=0;m.t.forEach(function(t){raw+=tally[t]||0});var s=raw/Math.sqrt(m.t.length),ev=ENV[m.id]||"";s+=ev.indexOf(e4)>-1?3:-5;if(ev.indexOf(e1)>-1)s+=1;return {m:m,s:s}}).sort(function(x,y){return y.s-x.s})}
-resultats=function(){var tally={};ans.forEach(function(a,i){Q[i].o[a][2].forEach(function(t){tally[t]=(tally[t]||0)+1})});var tk=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]}).slice(0,3);var sc=rankM(ans).slice(0,4);return '<h2>Voici des pistes pour toi</h2><p class="muted" style="margin-top:8px">Tu as montré de l’intérêt pour :</p><div class="chips">'+tk.map(function(t){return '<span class="chip">'+TAGS[t][0]+' '+TAGS[t][1]+'</span>'}).join("")+'</div><div class="list">'+sc.map(function(x){return rowM(x.m)}).join("")+'</div><p class="note">Ce ne sont pas des résultats définitifs : ce sont des pistes à explorer.</p><button class="cta alt" data-go="domaines">Voir tous les domaines</button><button class="cta alt" data-restart>Recommencer</button>'};
+resultats=function(){var tally={};ans.forEach(function(a,i){Q[i].o[a][2].forEach(function(t){tally[t]=(tally[t]||0)+1})});var tk=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a]}).slice(0,3);var sc=rankM(ans).slice(0,8);return '<h2>Voici des pistes pour toi</h2><p class="muted" style="margin-top:8px">Tu as montré de l’intérêt pour :</p><div class="chips">'+tk.map(function(t){return '<span class="chip">'+TAGS[t][0]+' '+TAGS[t][1]+'</span>'}).join("")+'</div><div class="list">'+sc.map(function(x){return rowM(x.m)}).join("")+'</div><p class="note">Ce ne sont pas des résultats définitifs : ce sont des pistes à explorer.</p><button class="cta alt" data-go="domaines">Voir tous les domaines</button><button class="cta alt" data-restart>Recommencer</button>'};
 var _qz=quiz;quiz=function(i){var h=_qz(i);if(+i===0){h=h.replace("samedi",'<span class="hl">samedi</span>').replace("</h2>",'</h2><p class="note" style="margin:6px 0 0">Pense à ce que tu aimes faire pour te détendre, pas forcément à ton futur métier.</p>')}return h};
 (function(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}})(M);
 
@@ -3085,82 +3096,82 @@ css.textContent="#idq{font:inherit;color:inherit;width:100%;margin-top:16px;padd
 document.head.appendChild(css);
 var STOP=" les des aux dans pour par sur avec sans elle mes ton tes ses que qui quoi pas plus tres veux veut voudrais aimerais aime aimer faire fais fait travail travailler metier etre devenir bien beaucoup avoir suis est quelque chose truc vraiment aussi mais comme parce cest jai moi toi nous vous ils elles ceux celui cela ca ici autre autres ";
 function nz(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’'`]/g," ").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim()}
-function toks(t){return nz(t).split(" ").filter(function(w){return w.length>2&&STOP.indexOf(" "+w+" ")<0})}
+function toks(t){return nz(t).split(" ").filter(function(w){return (w.length>2||" 3d ia pc tv bd rh ".indexOf(" "+w+" ")>=0)&&STOP.indexOf(" "+w+" ")<0})}
 /* [étiquette affichée, débuts de mots reconnus (= : mot entier), identifiants de métiers] */
 var C=[
-["les animaux","animal animau chien chat cheval vache mouton poule ferme elevage veto","veterinaire agriculteur ecologue"],
-["soigner","soign soin sante malade hopital hopita medic docteur","infirmier aidesoignant medecin kine sagefemme pharmacien laboratoire"],
-["les enfants","enfant bebe creche maternelle ecole petits","auxpuer eje assmat prof aesh animateur"],
+["les animaux","animal animau chien =chat cheval vache mouton poule ferme elevage veto chevaux poney equitation lapin oiseau poisson zoo dresseu =chiot =chiots chaton =chats veterin","veterinaire agriculteur ecologue"],
+["soigner","soign soin sante malade hopital hopita medic docteur chirurg urgentist dentist =dents =dent","infirmier aidesoignant medecin kine sagefemme pharmacien laboratoire medecin infirmier aidesoignant"],
+["les enfants","enfant bebe creche maternelle ecole petits gosse gamin gamine mome garderie nounou babysit =ados adolescen","auxpuer eje assmat prof aesh animateur"],
 ["le handicap","handicap","aesh educspe aes"],
 ["les personnes âgées","senior vieux vieille agees dependan domicile","aes aidesoignant infirmier"],
-["la cuisine","cuisin cuisto restaurant repas plat chef","cuisinier serveur agro boulanger dirresto"],
+["la cuisine","cuisin cuisto restaurant repas plat chef manger =mange bouffe recette gastronom nourriture","cuisinier serveur agro boulanger dirresto"],
 ["le pain et les gâteaux","pain patisser gateau boulang viennois patissi","boulanger patissier"],
 ["la viande","viande boucher charcut","boucher"],
-["les voitures","voiture =auto automobil moteur mecani garage","mecanicien maintenance mecavi"],
-["les avions","avion aviation aerien aeroport aeronaut helicopt piste voler fusee spatial espace airbus boeing dassault safran thales ariane spacex","aeronautique ajusteuraero pnc technidrone automatismes"],
+["les voitures","voiture =auto automobil moteur mecani garage moto =motos scooter bagnole mecano pneu vidange","mecanicien maintenance mecavi"],
+["les avions","avion aviation aerien aeroport aeronaut helicopt piste voler fusee spatial espace airbus boeing dassault safran thales ariane spacex volent =voles","aeronautique ajusteuraero pnc technidrone automatismes"],
 ["piloter","pilot","pnc aeronautique technidrone train conducteur"],
 ["les drones","drone","technidrone"],
 ["les trains","train ferroviaire =rail sncf metro tramway tgv alstom =ratp =rer =ter","train maintrains maintrains"],
 ["la mer et les bateaux","bateau navire =mer marin port ocean","marine"],
-["conduire","camion =bus =car conduire conduct livraison","conducteur busconducteur train techlogi"],
-["la logistique","colis entrepot stock logisti magasin approvisionn","magasinier techlogi employe respolog"],
-["travailler dehors","dehors exterieur =air","agriculteur paysagiste maraicher couvreur macon chantier eolien geometre"],
+["conduire","camion =bus =car conduire conduct livraison livreu =route =routes rouler roul roulage trajet deplac transport","conducteur busconducteur train techlogi magasinier"],
+["la logistique","colis entrepot stock logisti magasin approvisionn preparat stockage marchandis","magasinier techlogi employe respolog"],
+["travailler dehors","dehors exterieur =air plein exterieurs campagne","agriculteur paysagiste maraicher couvreur macon chantier eolien geometre"],
 ["les routes et les ponts","=pont =ponts tunnel =route =routes travaux genie","chantier geometre macon dessinateur"],
 ["la construction","construi batiment chantier maison immeuble","macon chantier charpentier couvreur plombier electricien peintre menuisier architecte renoenergie"],
 ["le bois","bois menuis meuble","menuisier charpentier"],
-["l’électricité","electric courant cable","electricien monteurreseaux spectacle automatismes"],
-["la plomberie et le chauffage","plomb chauffage chaudiere tuyau","plombier frigoriste chaudron"],
+["l’électricité","electric courant cable =elec electron","electricien monteurreseaux spectacle automatismes"],
+["la plomberie et le chauffage","plomb chauffage chaudiere tuyau robinet fuite sanitaire","plombier frigoriste chaudron"],
 ["le froid et la climatisation","froid clim refriger","frigoriste"],
 ["le métal","metal soud acier =fer","soudeur chaudron maintenance"],
 ["la pierre","pierre sculpt","tailleurpierre macon"],
-["l’énergie","energie eolien nucleaire centrale renouvelable","eolien nucleaire monteurreseaux eaudechets renoenergie"],
+["l’énergie","energie eolien nucleaire centrale renouvelable solaire panneaux eolienne","eolien nucleaire monteurreseaux eaudechets renoenergie"],
 ["l’eau et l’environnement","=eau dechet recycl environnement pollu climat ecolog","eaudechets hydrogeologue ecologue proprete ingrisques mecavi"],
-["la nature et les plantes","nature plante jardin fleur arbre foret legume potager agricul champ","paysagiste maraicher agriculteur ecologue"],
-["l’informatique","ordinateur code program informatique appli site web stack javascript python","developpeur cyber dataanalyst animation3d fullstack ingia"],
-["les jeux vidéo","=jeux =jeu video gaming playstation xbox nintendo minecraft fortnite roblox esport pokemon mario","animation3d developpeur graphiste"],
+["la nature et les plantes","nature plante jardin fleur arbre foret legume potager agricul champ montagne vegetal cultiv =terre labour recolt","paysagiste maraicher agriculteur ecologue"],
+["l’informatique","ordinateur code program informati appli site web stack javascript python ordi ordis =tech =tic numeriq","developpeur cyber dataanalyst animation3d fullstack ingia"],
+["les jeux vidéo","=jeux =jeu video gaming playstation xbox nintendo minecraft fortnite roblox esport pokemon mario =3d manette console gamer","animation3d developpeur graphiste fullstack"],
 ["la cybersécurité","pirat hack cyber","cyber agentsecu"],
 ["les données et les chiffres","donnee statist chiffre analys","dataanalyst comptable gestion"],
-["le dessin et l’art","dessin dessiner artist creatif creation","graphiste animation3d architecte dessinateur couturier bijoutier"],
-["la mode","mode vetement couture coudre tissu","couturier maroquinier coiffeur"],
-["les bijoux","bijou diamant joaill =or =argent orfev","bijoutier orfevre maroquinier"],
-["la coiffure et la beauté","coiff cheveux beaute esthet maquill ongle sephora loreal =nocibe marionnaud parfum cosmetique visage peau epilation manucure =institut =instituts","coiffeur esthet"],
-["la musique et le spectacle","musique concert spectacle scene theatre son lumiere","spectacle"],
+["le dessin et l’art","dessin dessiner artist creatif creation affiche logo publicit flyer typograph design","graphiste animation3d architecte dessinateur couturier bijoutier"],
+["la mode","mode vetement couture coudre tissu styliste defile =fringue =fringues","couturier maroquinier coiffeur"],
+["les bijoux","bijou diamant joaill =or =argent orfev brill =brille =brillent","bijoutier orfevre maroquinier"],
+["la coiffure et la beauté","coiff cheveux beaute esthet maquill ongle sephora loreal =nocibe marionnaud parfum cosmetique visage peau epilation manucure =institut =instituts coifur coifeu","coiffeur esthet"],
+["la musique et le spectacle","musique concert spectacle scene theatre son lumiere chant chanter guitare piano =rap instrument orchestre humoriste cirque acteu actric comedi","spectacle"],
 ["le cinéma et l’animation","film cinema anime animation","animation3d graphiste spectacle"],
-["écrire","ecrire ecriv journal journau article reporter","journaliste traducteur bibliothecaire"],
-["les langues","langue anglais espagnol allemand etranger traduire","traducteur guideconf pnc receptionniste marine commercial acheteurint"],
-["voyager","voyag touris hotel visite","receptionniste gouvernant guideconf pnc dirhotel"],
-["le sport","sport foot coach entrain muscul basket rugby psg olympique =nike =adidas stade","sport kine animateur"],
-["la justice et la police","police justice =loi avocat tribunal enquet defendre","policier avocat surveillantpenit agentsecu douanier"],
+["écrire","ecrire ecriv journal journau article reporter media medias television =tv radio presse","journaliste traducteur bibliothecaire graphiste animation3d"],
+["les langues","langue anglais espagnol allemand etranger traduire chinois japonais arabe =italien =russe polyglotte","traducteur guideconf pnc receptionniste marine commercial acheteurint"],
+["voyager","voyag touris hotel visite =pays","receptionniste gouvernant guideconf pnc dirhotel"],
+["le sport","sport foot coach entrain muscul basket rugby psg olympique =nike =adidas stade muscu fitness =gym natation tennis boxe judo karate handball volley escalade running cyclis athlet","sport kine animateur"],
+["la justice et la police","police justice =loi avocat tribunal enquet defendre voleur criminel crime delinqu securit surveill gardien gardiennag","policier avocat surveillantpenit agentsecu douanier"],
 ["les secours","pompier secours sauver incend urgence","pompier infirmier medecin"],
-["aider les autres","aider =gens social entraide solidar","educspe aes animateur psychologue aidesoignant"],
-["écouter et comprendre","psycho ecouter emotion","psychologue educspe orthophoniste"],
-["enseigner","enseign expliquer transmettre apprendre","prof sport aesh bibliothecaire guideconf"],
-["les sciences","science recherche labo chimie physique experience","chercheur techchimie laboratoire ingenieur techqualite ingrisques"],
-["les maths","math calcul","comptable dataanalyst ingenieur geometre automatismes"],
-["le travail de bureau","bureau administr gestion compta secretar","gestion comptable employe"],
-["la vente","vendre vente magasin client commerc","commercial employe opticien technicocom ecommerce"],
+["aider les autres","aider =gens social entraide solidar aide benevol humanitair difficult","educspe aes animateur psychologue aidesoignant"],
+["écouter et comprendre","psycho ecouter emotion =psy psychiatr conseil psycol","psychologue educspe orthophoniste"],
+["enseigner","enseign expliquer transmettre apprendre professeur =prof =profs maitre maitresse instit pedagog soutien devoirs","prof sport aesh bibliothecaire guideconf"],
+["les sciences","science recherche labo chimie physique experience scientifi invent biolog =svt fonctionn","chercheur techchimie laboratoire ingenieur techqualite ingrisques"],
+["les maths","math calcul geometri algebr equation","comptable dataanalyst ingenieur geometre automatismes"],
+["le travail de bureau","bureau administr gestion compta secretar papier =dossier =dossiers paperasse","gestion comptable employe"],
+["la vente","vendre vente magasin client commerc boutique vendeu caiss","commercial employe opticien technicocom ecommerce"],
 ["les lunettes","lunette =vue =oeil yeux","opticien"],
 ["la parole","parole begaie langage orthophon","orthophoniste"],
 ["la ville et les plans","ville urban plan architect","urbaniste architecte geometre dessinateur"],
 ["les robots","robot automat","robotique maintenance ingenieur technidrone automatismes pilotelig ingia"],
-["l’usine","usine product fabric machine industr","ingenieur agro soudeur maintenance techqualite chaudron automatismes pilotelig"],
-["le nettoyage","nettoy propre entretien hygiene","proprete"],
-["les livres","livre lire biblioth","bibliothecaire journaliste"],
+["l’usine","usine product fabric machine industr ouvrier =ouvriers","ingenieur agro soudeur maintenance techqualite chaudron automatismes pilotelig"],
+["le nettoyage","nettoy proprete menage entretien hygiene","proprete"],
+["les livres","=livre =livres lire biblioth","bibliothecaire journaliste"],
 ["la peinture","peindre peinture decor","peintre graphiste"],
-["les toits","toit couv","couvreur charpentier"],
-["la prison","prison penitent","surveillantpenit"],
-["l’accueil","accueil reception","receptionniste gouvernant dirhotel"],
+["les toits","toit couv hauteur echafaud echelle","couvreur charpentier"],
+["la prison","prison penitent detenu detention carceral","surveillantpenit"],
+["l’accueil","accueil reception accueillir","receptionniste gouvernant dirhotel"],
 ["le luxe","luxe chanel dior vuitton hermes cartier gucci","maroquinier bijoutier couturier orfevre esthet"],
 ["les naissances","naissance accouch","sagefemme"],
-["les médicaments","medicament pharmac","pharmacien pilotelig"],
+["les médicaments","medicament pharmac pharmas","pharmacien pilotelig"],
 ["les marques de voitures","renault peugeot citroen toyota dacia volkswagen bmw mercedes =audi tesla =ford =fiat =opel nissan hyundai =kia suzuki skoda =seat alpine porsche ferrari lamborghini stellantis concessionnaire carrosserie volvo =mini","mecanicien commercial ingenieur techqualite"],
 ["les camions et les engins","camion poids =pl semi remorque scania iveco =daf =man trucks tracteur tractopelle pelleteuse engin benne volvo","mecavi conducteur maintenance chantier"],
-["les réseaux sociaux et les vidéos","tiktok instagram snapchat youtube twitch facebook streaming podcast","graphiste journaliste animation3d developpeur"],
+["les réseaux sociaux et les vidéos","tiktok instagram snapchat youtube twitch facebook streaming podcast influen streame vlog contenu createur creatrice","graphiste journaliste animation3d developpeur ecommerce"],
 ["les géants du numérique","apple samsung google microsoft amazon =meta openai chatgpt netflix spotify artificiel","developpeur cyber dataanalyst robotique ingia fullstack"],
 ["les enseignes de magasins","leclerc carrefour auchan lidl intermarche =casino decathlon ikea leroy castorama primark monoprix =zara =fnac =darty supermarch hypermarch","commercial employe magasinier"],
 ["la restauration rapide","mcdo mcdonald burger =kfc =quick pizza kebab tacos sandwich snack =fast","cuisinier serveur dirresto"],
 ["les hôtels et les vacances","ibis =accor sofitel novotel mercure campanile camping resort gite auberge palace vacances","dirhotel receptionniste gouvernant guideconf"],
-["diriger et gérer","directeur direction dirige diriger manager managem gerer =patron =gerant","dirhotel gestion chantier dirresto"],
+["diriger et gérer","directeur direction dirige diriger manager managem gerer =patron =gerant entrepren =boss","dirhotel gestion chantier dirresto commercial gestion"],
 ["les actes et les contrats","notaire notariat =acte =actes testament heritage succession donation pacs signature justice juridi juriste =droit =loi","notaire avocat"],
 ["l’immobilier","immobilier appartement logement loyer =syndic copropriet gestionnaire","notaire commercial architecte urbaniste adminbiens"],
 ["les risques industriels","risque seveso chimique accident explosion pollu catastrophe prevention","ingrisques techchimie techqualite pompier eaudechets"],
@@ -3172,20 +3183,40 @@ var C=[
 ["les laboratoires et la pharmacie","sanofi pfizer pharma","laboratoire techchimie pharmacien chercheur"],
 ["les jeux et les films","disney pixar ubisoft marvel","animation3d developpeur graphiste spectacle"],
 ["la gendarmerie","gendarm militaire","policier agentsecu"],
-["le bien-être","=spa thalasso massage relaxation detente","esthet kine sport"],
+["le bien-être","=spa thalasso massage relaxation detente relax","esthet kine sport"],
 ["les gâteaux et les desserts","chocolat macaron =eclair =eclairs tarte viennoiserie croissant confiserie glace bonbon sucre dessert","patissier boulanger cuisinier"],
 ["les restaurants et les cafés","brasserie cafe bistro traiteur cafeteria gerant restaurateur","dirresto serveur cuisinier"],
 ["les logements et les immeubles","immeuble copropriet =syndic locataire =bail location locatif proprietaire =hlm","adminbiens commercial notaire"],
 ["l’argent et les placements","placement epargne investir investiss patrimoine fiscalit impot retraite =finance =finances fortune","gestpatri comptable commercial"],
 ["la vente aux entreprises","technico negoci prospect =b2b representant demarch fournisseur grossiste","technicocom commercial acheteurint"],
-["l’intelligence artificielle","intelligence algorithm learning","ingia dataanalyst developpeur robotique"],
+["l’intelligence artificielle","intelligence algorithm learning =ia =gpt mistral","ingia dataanalyst developpeur robotique"],
 ["la vente sur internet","ecommerce internet marchand shopify cdiscount vinted","ecommerce commercial"],
 ["les achats et l’import-export","achat achet importer exporter importation exportation =import =export","acheteurint douanier technicocom commercial"],
-["les douanes et les frontières","douan frontier contrebande fraude trafic aeroport =port =gare","douanier policier"],
-["la rénovation des logements","renov isolat thermi chauffage passoire","renoenergie plombier electricien"]
+["les douanes et les frontières","douan frontier contrebande fraude trafic aeroport =port =gare =douane =douaniers passepor =visa valise bagage","douanier policier"],
+["la rénovation des logements","renov isolat thermi chauffage passoire","renoenergie plombier electricien"],
+["réparer et bricoler","repare reparer reparat bricol bidouill depann demont cass assembl","mecanicien electricien plombier menuisier macon peintre maintenance"],
+["le travail manuel","=main =mains manuel manuelle artisan artisanat","menuisier macon plombier electricien soudeur charpentier couvreur peintre boulanger coiffeur mecanicien tailleurpierre maroquinier bijoutier orfevre"],
+["gagner de l’argent","gagner salaire =riche =riches rapporte millionnaire fortune =paye =paie remunere","gestpatri avocat medecin notaire commercial ingia dirhotel dirresto pilotelig"],
+["travailler à son compte","=patron =patronne independant =compte freelance","boulanger coiffeur agriculteur maraicher menuisier electricien plombier macon paysagiste esthet patissier commercial"],
+["la photo et la vidéo","photo photograph camera filmer montage","graphiste animation3d journaliste spectacle"],
+["la danse","danse danser danseu choregraph","sport spectacle animateur"],
+["le contact avec les gens","contact tchat tchatch bavard relationnel =sociable","commercial receptionniste employe technicocom serveur animateur dirhotel"],
+["les dents et les soins","dentist =dents =dent orthodon","medecin infirmier aidesoignant pharmacien"],
+["les taxis et les chauffeurs","taxi =vtc chauffeur uber","conducteur busconducteur"],
+["la rééducation et le corps","osteopath kinesi reeduc ergotherap psychomotric podolog dietetic nutrition","kine orthophoniste sport aidesoignant"],
+["ranger et classer","ranger classer =tri trier archiv","bibliothecaire magasinier gestion comptable techlogi"],
+["la précision et les détails","minutieu precis precision detail patient soigneu","bijoutier orfevre couturier maroquinier laboratoire techqualite comptable"],
+["protéger les autres","proteg defend sauver secourir =autres","policier pompier agentsecu infirmier avocat surveillantpenit"],
+["résoudre des problèmes","probleme resoudre enigme logique reflechir","ingenieur maintenance developpeur chercheur mecanicien dataanalyst cyber"],
+["convaincre et négocier","convaincre persuad =debat debattre","commercial technicocom avocat acheteurint"],
+["un métier calme","calme tranquille paisible silencieu","bibliothecaire traducteur comptable gestion"],
+["l’action et l’aventure","action adrenalin sensation aventure","pompier policier sport agentsecu pnc marine"],
+["mesurer et cartographier","mesur topograph cadastre =gps carte cartograph","geometre urbaniste architecte dessinateur"],
+["les juges et la loi","juge magistrat greffier huissier commissaire","avocat notaire policier"],
+["l’usinage et les machines","usinage tourneur fraiseur mecatron machine","maintenance automatismes soudeur chaudron robotique"]
 ];
 /* mots qui renvoient à un métier absent de l'application : on le dit, puis on propose des métiers proches */
-var ABS=[["pilot","pilote d’avion de ligne"],["youtub","youtubeur"],["influen","influenceur"],["footbal","footballeur professionnel"],["acteur","acteur ou actrice"],["comedien","comédien·ne"],["ebenist","ébéniste"],["horlog","horloger"],["tatou","tatoueur"]];
+var ABS=[["streame","streamer ou streameuse"],["dentist","dentiste"],["chirurg","chirurgien·ne"],["osteopath","ostéopathe"],["ergotherap","ergothérapeute"],["dieteti","diététicien·ne"],["podolog","podologue"],["photograph","photographe"],["danseu","danseur ou danseuse"],["chanteu","chanteur ou chanteuse"],["musicien","musicien·ne"],["mannequin","mannequin"],["maquilleu","maquilleur ou maquilleuse"],["stylist","styliste"],["fleurist","fleuriste"],["taxi","chauffeur de taxi ou de VTC"],["chauffeur","chauffeur"],["magistrat","magistrat·e"],["commissaire","commissaire de police"],["gamer","joueur ou joueuse de jeux vidéo professionnel·le"],["esport","joueur ou joueuse d’esport"],["humorist","humoriste"],["cascadeu","cascadeur ou cascadeuse"],["electronici","électronicien·ne"],["pilot","pilote d’avion de ligne"],["youtub","youtubeur"],["influen","influenceur"],["footbal","footballeur professionnel"],["acteur","acteur ou actrice"],["comedien","comédien·ne"],["ebenist","ébéniste"],["horlog","horloger"],["tatou","tatoueur"]];
 var idx=null;
 function build(){
   idx=M.map(function(m){
@@ -3193,7 +3224,16 @@ function build(){
     return {m:m,n:" "+nz(m.n),d:" "+nz(m.desc+" "+dn),q:" "+nz(qd)};
   });
 }
-function match(t,s){return s.charAt(0)==="="?t===s.slice(1):t.indexOf(s)===0}
+function dl1(a,b){var la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;var i=0;while(i<la&&i<lb&&a.charAt(i)===b.charAt(i))i++;if(i===la&&i===lb)return true;
+  if(la===lb){if(a.slice(i+1)===b.slice(i+1))return true;if(i+1<la&&a.charAt(i)===b.charAt(i+1)&&a.charAt(i+1)===b.charAt(i)&&a.slice(i+2)===b.slice(i+2))return true;return false}
+  if(la>lb)return a.slice(i+1)===b.slice(i);return b.slice(i+1)===a.slice(i)}
+function match(t,s){if(s.charAt(0)==="=")return t===s.slice(1);if(t.indexOf(s)===0)return true;
+  /* fautes de frappe : un seul caractère de différence, pour les mots de 7 lettres et plus qui commencent par la même lettre */
+  return s.length>=7&&t.length>=7&&t.charAt(0)===s.charAt(0)&&(dl1(t.slice(0,s.length),s)||dl1(t.slice(0,s.length-1),s)||dl1(t.slice(0,s.length+1),s))}
+/* phrases reconnues telles quelles : [phrases, étiquette affichée, identifiants de métiers] */
+var PH=[[["propre patron", "propre compte", "mon compte", "a mon compte", "etre mon patron", "etre son patron", "propre chef", "propre boss", "propre entreprise"], "travailler à son compte", "boulanger coiffeur agriculteur maraicher menuisier electricien plombier macon paysagiste esthet patissier commercial"], [["avec mes mains", "avec les mains", "de mes mains", "mes mains", "mes dix doigts"], "le travail manuel", "menuisier macon plombier electricien soudeur charpentier couvreur peintre boulanger coiffeur mecanicien tailleurpierre maroquinier bijoutier orfevre"], [["reseaux sociaux", "reseau social"], "les réseaux sociaux", "graphiste journaliste animation3d developpeur ecommerce"], [["contact avec les gens", "contact avec le public", "avec les gens", "parler aux gens", "rencontrer des gens", "voir du monde", "voir des gens"], "le contact avec les gens", "commercial receptionniste employe technicocom serveur animateur dirhotel"], [["argent"], "gagner de l’argent", "gestpatri avocat medecin notaire commercial ingia dirhotel dirresto pilotelig"], [["pas l ecole", "pas trop l ecole", "pas aime l ecole", "aime pas l ecole", "nul a l ecole", "nul en classe", "deteste l ecole", "deteste les cours", "pas les etudes", "pas faire d etudes", "pas etudier", "arreter l ecole", "apres la troisieme", "apres la 3e", "apres le college", "vite travailler", "travailler vite", "alternance", "apprentissage", "apprenti", "en alternance"], "un métier accessible tôt", "macon menuisier boulanger cuisinier coiffeur serveur magasinier employe peintre plombier electricien mecanicien soudeur couvreur agriculteur patissier boucher charpentier maraicher paysagiste esthet proprete agentsecu"], [["prendre la route", "sur la route", "sur les routes", "aimer la route", "aime la route", "etre sur la route", "vivre sur la route", "passer ma vie sur la route", "rouler"], "la route et les déplacements", "conducteur busconducteur train mecavi techlogi pnc marine", "bouger"], [["bouger", "bouger tout le temps", "besoin de bouger", "etre en mouvement", "en mouvement", "pas rester assis", "pas rester enferme", "ne pas rester assis", "ne pas rester enferme", "pas rester en place", "j aime bouger", "aime bouger"], "bouger et ne pas rester assis", "pompier sport conducteur busconducteur pnc marine agriculteur techlogi magasinier", "bouger"], [["la vitesse", "aimer la vitesse", "aime la vitesse", "adrenaline", "sensations fortes"], "la vitesse et l’action", "pilotelig mecavi pompier policier sport conducteur", "bouger"], [["prendre l avion", "prendre le train", "prendre le bateau", "prendre le bus", "prendre les transports"], "les transports", "pnc pilotelig train busconducteur marine conducteur", "bouger"], [["pas de bureau", "pas travailler dans un bureau", "pas rester dans un bureau", "pas rester a la maison", "pas etre assis", "pas un travail de bureau"], "un métier sans bureau", "pompier agriculteur macon couvreur conducteur busconducteur paysagiste maraicher sport electricien plombier", "bouger"], [["vitesse", "de vitesse"], "la vitesse et l’action", "pilotelig mecavi pompier policier sport conducteur", "bouger"], [["avenir", "d avenir", "metier d avenir", "qui a de l avenir"], "un métier d’avenir", "ingia cyber renoenergie eolien dataanalyst robotique", ""], [["utile", "metier utile", "rendre service", "servir a quelque chose", "sert a quelque chose", "etre utile"], "un métier utile aux autres", "infirmier pompier aidesoignant aes prof ecologue policier", "aider"], [["changer le monde", "sauver le monde", "rendre le monde meilleur"], "changer le monde", "ecologue chercheur educspe avocat prof ingia", "aider"], [["la nuit", "de nuit", "travailler la nuit", "travail de nuit"], "travailler la nuit", "infirmier aidesoignant pompier policier agentsecu boulanger", ""], [["metier physique", "travail physique", "physiquement", "un metier physique", "metier ou on bouge"], "un métier physique", "macon couvreur pompier sport agriculteur charpentier soudeur", "bouger"], [["entoure de monde", "beaucoup de monde", "du monde au travail", "etre entoure", "pas rester seul", "pas travailler seul"], "le contact avec les gens", "commercial receptionniste employe technicocom serveur animateur dirhotel", "aider"], [["travailler seul", "etre seul", "tout seul", "en autonomie", "dans mon coin"], "travailler en autonomie", "agriculteur maraicher developpeur comptable traducteur bibliothecaire conducteur", ""], [["a rien faire", "rester a rien faire", "rien faire de mes journees"], "ne pas rester sans rien faire", "pompier sport agriculteur conducteur magasinier macon", "bouger"], [["surveiller les gens", "surveiller des gens", "surveiller le public", "surveiller des personnes"], "surveiller", "agentsecu surveillantpenit policier"], [["faire respecter l ordre", "maintenir l ordre", "respecter l ordre", "faire regner l ordre"], "l’ordre public", "policier agentsecu surveillantpenit"], [["beaucoup de vacances", "plein de vacances", "des vacances", "vacances scolaires"], "beaucoup de vacances", "prof animateur"], [["dans le monde", "autour du monde", "tour du monde", "a l etranger", "vivre a l etranger", "voir le monde", "decouvrir le monde", "voir du pays"], "voyager", "pnc guideconf receptionniste marine traducteur acheteurint"]];
+/* mots qui évoquent un thème du quiz : servent à compléter la liste avec des métiers « dans le même esprit » */
+var TAGW={bouger:"route routes roul roulage voyag deplac boug mouvement dynamique vitesse aventure exterieur terrain enferm parcour courir marcher debout actif sportif energi =physique =sport =sillonner",aider:"aider aide soutenir ecouter soigner accompagn entraide solidar bienveill secour =soin =soins =utile =service servir =humain =social proteg defend rassur soulag douleur confiance empath compassion generos =autres =prochain",science:"science experience recherche comprendre decouvr curieu laboratoire analys scientifi fonctionn probleme resoudre enigme logique reflechir demont =pourquoi =comment biolog",transmettre:"expliquer transmettre apprendre enseign partager conseill former pedagog montrer =cours",convaincre:"convaincre vendre vente negoci debat persuad commerc charism =parler =public =confiance =oral =oralement",organiser:"perfection organis planifi gerer gestion diriger coordonn ranger classer methodi minutieu =rigoureux rigueur =planning serieu applique =ordre decision decid responsab =chef equipe",numerique:"numeriq ordinateur informati internet applicat =jeux technolog =web ecran codage",creer:"creer creat dessin imagin invent artist design brill couleur original =beau =belle",nature:"nature animau plante environnement foret =air espace libre campagne ocean =mer planete",construire:"construi fabriqu repar bricol manuel outil chantier concret demont assembl cass =monter",justice:"justice =loi securit ordre police regle droit juste defend proteg"};
 /* formes féminines : « infirmière », « serveuse », « directrice »… sont aussi cherchées au masculin (décembre 2026) */
 function FEM(a){var o=a.slice();a.forEach(function(w){var m=w,L=w.length;
   if(L>=7&&/ere$/.test(w))m=w.replace(/ere$/,"er");
@@ -3206,7 +3246,10 @@ function FEM(a){var o=a.slice();a.forEach(function(w){var m=w,L=w.length;
   if(m!==w&&o.indexOf(m)<0)o.push(m)});return o}
 function search(txt){
   if(!idx)build();
-  var tk0=toks(txt),tk=FEM(tk0),hit={},reasons={},abs=[];
+  var tk0=toks(txt),n0=tk0.length,nt=" "+nz(txt)+" ",hit={},reasons={},abs=[],tv={};
+  PH.forEach(function(p){var f=false;p[0].forEach(function(ph){if(nt.indexOf(" "+ph+" ")>=0){f=true;ph.split(" ").forEach(function(w){var k=tk0.indexOf(w);while(k>=0){tk0.splice(k,1);k=tk0.indexOf(w)}})}});
+    if(f){p[2].split(" ").forEach(function(id){hit[id]=(hit[id]||0)+4;(reasons[id]=reasons[id]||[]).push(p[1])});if(p[3])p[3].split(" ").forEach(function(g){tv[g]=(tv[g]||0)+3})}});
+  var tk=FEM(tk0);
   C.forEach(function(c){
     var st=c[1].split(" "),ok=tk.some(function(t){return st.some(function(s){return match(t,s)})});
     if(!ok)return;
@@ -3218,16 +3261,32 @@ function search(txt){
     tk.forEach(function(t){
       if(t.length<4)return;var w=t.length>4?t.replace(/[sx]$/,""):t,add=0;
       if(r.n.indexOf(" "+w)>=0)add+=5;else if(r.d.indexOf(" "+w)>=0)add+=2;else if(r.q.indexOf(" "+w)>=0)add+=1;
+      else if(w.length>=9&&r.n.trim().split(" ").some(function(x){return x.charAt(0)===w.charAt(0)&&(dl1(w,x.slice(0,w.length))||dl1(w,x))}))add+=4;
+      if(!add&&w.length>=7&&/(er|ir|re)$/.test(w)){var v=w.slice(0,-2);if(r.n.indexOf(" "+v)>=0)add+=4;else if(r.d.indexOf(" "+v)>=0)add+=2;else if(r.q.indexOf(" "+v)>=0)add+=1}
       if(add&&why.indexOf(w)<0&&!reasons[r.m.id])words.push(w);s+=add;
     });
     if(!why.length)why=words;
     return {m:r.m,s:s,why:why.slice(0,3)};
   }).filter(function(r){return r.s>=4}).sort(function(a,b){return b.s-a.s}).slice(0,8);
-  return {res:out,abs:abs,n:tk0.length};
+  /* résultats « dans le même esprit » : métiers qui partagent les thèmes du quiz évoqués par la phrase */
+  var near=[];
+  {
+    var tvv={},lex={};for(var g in tv)tvv[g]=tv[g];
+    Object.keys(TAGW).forEach(function(g){if(TAGW[g].split(" ").some(function(s){return tk.some(function(t){return match(t,s)})}))tvv[g]=(tvv[g]||0)+2});
+    for(var g2 in tvv)lex[g2]=1;
+    out.slice(0,3).forEach(function(x){x.m.t.forEach(function(g){if(TAGS[g])tvv[g]=(tvv[g]||0)+1})});
+    var have={},doms={};out.forEach(function(x,i){have[x.m.id]=1;if(i<3)doms[x.m.d]=1});
+    near=M.filter(function(m){return !have[m.id]}).map(function(m){
+      var s=0,bg="",bv=0,cm=0;m.t.forEach(function(g){var v=tvv[g]||0;s+=v;if(v>0)cm++;if(v>bv&&TAGS[g]){bv=v;bg=g}});
+      if(out.length&&m.d===out[0].m.d)s+=1;
+      return {m:m,s:s,cm:cm,why:bg?TAGS[bg][0]+" "+TAGS[bg][1]:""}}).filter(function(x){return x.s>=2&&x.why&&(x.cm>=2||(x.cm>=1&&doms[x.m.d])||x.m.t.some(function(g){return lex[g]}))}).sort(function(a,b){return b.s-a.s}).slice(0,Math.max(8-out.length,3));
+  }
+  return {res:out,abs:abs,n:n0,near:near};
 }
 window.idee=function(){
   return '<h2>Décris ton idée</h2><p class="muted" style="margin-top:8px">Écris ce que tu imagines : un lieu, un objet, ce que tu aimes faire… Sur téléphone, tu peux aussi dicter avec le micro 🎤 de ton clavier.</p><textarea id="idq" rows="3" maxlength="300" placeholder="Ex. : je voudrais m’occuper d’animaux, travailler dehors…" aria-label="Décris ton idée"></textarea><button class="cta" id="idgo" type="button">Voir des métiers</button><div id="idres" aria-live="polite"></div><p class="note">Ton texte est comparé aux métiers de l’application, sur ton appareil : il n’est ni enregistré ni envoyé. Ce sont des pistes, pas une réponse.</p>';
 };
+function nearH(r){if(!r.near||!r.near.length)return "";return '<p class="muted" style="margin-top:16px">Dans le même esprit :</p><div class="list">'+r.near.map(function(x){var row=rowM(x.m);return row.replace("</small>","</small><small class=\"why\">Même esprit : "+esc(x.why)+"</small>")}).join("")+'</div>'}
 function show(){
   var q=document.getElementById("idq"),box=document.getElementById("idres");if(!q||!box)return;
   var r=search(q.value);
@@ -3235,11 +3294,11 @@ function show(){
   var h='';
   if(r.abs.length)h+='<p class="note" style="margin-top:16px">« '+esc(r.abs.join(", "))+' » n’est pas (encore) dans l’application : voici des métiers proches, s’il y en a.</p>';
   if(!r.res.length){
-    h+='<div class="card nores"><b>Je n’ai rien trouvé avec ces mots.</b><p class="note" style="margin-top:6px">Essaie avec d’autres mots (un lieu, un objet, une matière, une activité), ou fais le parcours en 8 questions.</p><button class="cta" data-go="quiz" data-p="0" type="button">Je préfère répondre aux questions</button><button class="cta alt" data-go="domaines" type="button">Je choisis un domaine</button></div>';
+    h+='<div class="card nores"><b>Je n’ai rien trouvé avec ces mots.</b><p class="note" style="margin-top:6px">Essaie avec d’autres mots (un lieu, un objet, une matière, une activité), ou fais le parcours en 8 questions.</p><button class="cta" data-go="quiz" data-p="0" type="button">Je préfère répondre aux questions</button><button class="cta alt" data-go="domaines" type="button">Je choisis un domaine</button></div>'+nearH(r);
   }else{
     h+='<p class="muted" style="margin-top:16px">'+r.res.length+' piste'+(r.res.length>1?'s':'')+' à regarder :</p><div class="list">'+r.res.map(function(x){
       var row=rowM(x.m);return x.why.length?row.replace("</small>","</small><small class=\"why\">Parce que tu as parlé de : "+esc(x.why.join(", "))+"</small>"):row;
-    }).join("")+'</div><button class="cta alt" data-go="quiz" data-p="0" type="button">Je préfère répondre aux questions</button>';
+    }).join("")+'</div>'+nearH(r)+'<button class="cta alt" data-go="quiz" data-p="0" type="button">Je préfère répondre aux questions</button>';
   }
   box.innerHTML=h;
 }
@@ -3274,7 +3333,28 @@ verif=fsv=fev=function(){return home()};
 })();
 
 /* ===== Signature en bas de l’accueil ===== */
-(function(){var _hmR=home;home=function(){return _hmR()+'<p class="note">Réalisé par M. Derbal et développé par IA</p>'};})();
+(function(){var _hmR=home;home=function(){return _hmR()+'<p class="note">Réalisé par M. Derbal développé par IA</p>'};})();
+
+/* ===== Résultats du quiz : 8 métiers classés du plus proche au plus éloigné, avec pastille de proximité ===== */
+(function(){
+var _rsH=resultats;
+resultats=function(){
+  var h=_rsH(),rk=rankM(ans),sc={};rk.forEach(function(x){sc[x.m.id]=x.s});
+  var s1=rk[0].s,t=document.createElement("div");t.innerHTML=h;
+  var L=[["Très proche",0.35,4],["Proche",0.75,3],["Assez proche",1.25,2],["Plus éloigné",99,1]];
+  [].forEach.call(t.querySelectorAll(".list > .row"),function(r){
+    var id=r.getAttribute("data-p"),d=s1-(sc[id]||0),lv=L[3];
+    for(var i=0;i<L.length;i++){if(d<=L[i][1]){lv=L[i];break}}
+    var sp=r.children[1],sm=sp&&sp.querySelector("small");
+    var html='<span class="prox lv'+lv[2]+'" role="img" aria-label="Proximité avec tes réponses : '+lv[0].toLowerCase()+'"><span class="proxg" aria-hidden="true"><span></span><span></span><span></span><span></span></span><b>'+lv[0]+'</b></span>';
+    if(sm)sm.insertAdjacentHTML("afterend",html);else if(sp)sp.insertAdjacentHTML("beforeend",html);
+  });
+  var l=t.querySelector(".list");
+  if(l)l.insertAdjacentHTML("beforebegin",'<p class="proxleg">Classés du plus proche au plus éloigné de tes réponses.</p>');
+  return t.innerHTML;
+};
+})();
+
 go("home");
 </script>
 </body>
